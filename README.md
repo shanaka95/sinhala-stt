@@ -29,7 +29,7 @@ This repository lets you check every number in the paper.
 | `paper/` | LaTeX source; every number comes from `paper/tables/numbers.tex` |
 | `SHA256SUMS` | Checksums of the released model files |
 
-The second-pass SiWild review file (`pass2_items.json`) is withheld until the second pass is finished, because it holds the key to the blinded system order.
+SiWild references come from the blind second pass (`eval/ytnoisy/adjudicated.json`; `pass2_items.json` holds what the annotator saw and the hidden system order). `adjudicated.as_saved.json` is the file as saved; one entry, a verbatim copy of a system line with a non-word, was reverted to the pass-1 text on re-listening.
 
 ## Regenerating the paper's numbers (no GPU needed)
 ```

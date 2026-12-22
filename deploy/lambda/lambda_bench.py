@@ -5,7 +5,7 @@ Per call: client round trip from this machine, Lambda Duration / Init Duration /
 import sys, os, json, time, base64, re, uuid, subprocess, boto3, concurrent.futures as cf
 from botocore.config import Config
 out, layers, mem, cold_n = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]); burst = int(sys.argv[5]) if len(sys.argv) > 5 else 0
-F = f"sinhala-stt-{layers}"; L = boto3.client("lambda", region_name="ap-south-1", config=Config(max_pool_connections=64, read_timeout=300))
+F = os.environ.get("FUNCTION", f"sinhala-stt-{layers}"); L = boto3.client("lambda", region_name="ap-south-1", config=Config(max_pool_connections=64, read_timeout=300))
 E = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../eval")
 rows = [json.loads(l) for l in open(f"{E}/ytnoisy/manifest.jsonl", encoding="utf8")]
 WAV = {os.path.basename(r["path"]): base64.b64encode(subprocess.run(["ffmpeg", "-v", "error", "-i", f"{E}/ytnoisy/clips/" + os.path.basename(r["path"]), "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le", "-f", "wav", "-"],
@@ -19,7 +19,8 @@ def call(clip, kind, lm=True):
     assert "text" in b, (b, log[-600:])
     return dict(layers=int(layers), memory_mb=mem, kind=kind, clip=clip, lm=b["lm"], rtt_ms=round(rtt, 1), duration_ms=g("Duration"), billed_ms=g("Billed Duration"), init_ms=g("Init Duration"),
                 max_mem_mb=(lambda m: int(m.group(1)) if m else None)(re.search(r"Max Memory Used: (\d+) MB", log)), cold=b["cold"], asr_ms=round(b["asr_ms"], 1),
-                audio_s=round(b["audio_s"], 3), cpus=b["cpus"], handler_init_ms=round(b["init_ms"], 1), text=b["text"], payload_kb=round(len(WAV[clip]) / 1024, 1))
+                audio_s=round(b["audio_s"], 3), cpus=b["cpus"], handler_init_ms=round(b.get("init_ms") or 0, 1), text=b["text"], payload_kb=round(len(WAV[clip]) / 1024, 1), function=F,
+                **{k: b.get(k) for k in ("wait_ms", "load_ms", "warmup_ms", "threads")})
 f = open(out, "a"); clips = list(WAV); mid = sorted(clips, key=lambda c: len(WAV[c]))[len(clips) // 2]   # median-length clip for cold starts
 for k in range(cold_n):
     config(); r = call(mid, "cold"); f.write(json.dumps(r, ensure_ascii=False) + "\n"); f.flush(); print("cold", r["rtt_ms"], r["init_ms"], r["duration_ms"], flush=True)

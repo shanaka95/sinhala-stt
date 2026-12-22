@@ -204,8 +204,10 @@ if os.path.exists(ADJ):
     ks = ORDER["siwild"]; P("\n## Reference change between first and second pass: CER % against each\n"); P("| System | first pass | second pass |"); P("|---|---|---|")
     for s in main:
         p1 = 100 * sum(L.distance(norm(PASS1[k]), norm(H[s][k])) for k in ks) / sum(len(norm(PASS1[k])) for k in ks)
-        P(f"| {nm(s)} | {p1:.1f} | {score(s, ks)[0]:.1f} |")
-    ch = sum(norm(PASS1[k]) != norm(REF[k]) for k in ks); P(f"\nClips whose transcript changed in the second pass: {ch} of {len(ks)}; letters changed: "
+        P(f"| {nm(s)} | {p1:.1f} | {score(s, ks)[0]:.1f} |"); out.setdefault("adj", {"p1": {}})["p1"][s] = p1
+    ch = sum(norm(PASS1[k]) != norm(REF[k]) for k in ks)
+    out["adj"].update(changed=ch, n=len(ks), letters=100 * sum(L.distance(norm(PASS1[k]), norm(REF[k])) for k in ks) / sum(len(norm(PASS1[k])) for k in ks),
+                      unusable=sum(v["status"] == "unusable" for v in adj.values())); P(f"\nClips whose transcript changed in the second pass: {ch} of {len(ks)}; letters changed: "
         f"{100 * sum(L.distance(norm(PASS1[k]), norm(REF[k])) for k in ks) / sum(len(norm(PASS1[k])) for k in ks):.1f}% of the first-pass text")
 
 # ---------- T8 determinism ----------
