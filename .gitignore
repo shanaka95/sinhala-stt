@@ -1,0 +1,17 @@
+*.onnx
+*.safetensors
+lm.bin
+lm_words.txt
+*.pem
+.env
+.venv/
+__pycache__/
+*.wav
+*.flac
+*.mp3
+*.aux
+*.log
+!eval/results/*.log
+*.blg
+eval/ytnoisy/pass2_items.json
+eval/ytnoisy/adjudicated.json

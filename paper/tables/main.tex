@@ -1,0 +1,24 @@
+\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{4.5pt}
+\caption{CER \% on every test set (pooled over clips; lower is better; best per column in bold). Left: sets no system is known to have trained on. Right: full public test splits; $^\dagger$ marks a system known, or stated by its model card, to have trained on that test set's speakers and sentences (SA-B) or on other clips of the same videos (YouTube). SA-B clean: the 7,810 SinhalaASR-Bench clips whose sentence shares no five-word run with our word-model corpus. WM: our word model. --: not run. Qwen3 on Omni: audio split at 28\,s like every other system (whole clips, as its card runs it: 35.0\%). WER and the beam-search runs are in the supplement.}\label{tab:main}
+\begin{tabular}{lr ccc ccccc}\toprule
+ & & \multicolumn{3}{c}{Independent} & \multicolumn{5}{c}{Public test splits} \\ \cmidrule(lr){3-5}\cmidrule(lr){6-10}
+System & Params (M) & \siwild & Bank & SVAB & SA-B & SA-B clean & YouTube & CS & Omni \\ \midrule
+Ours + word model & 316 & 11.7 & 4.3 & 8.8 & -- & -- & -- & -- & -- \\
+Ours, greedy & 316 & 12.6 & 7.6 & 11.3 & 6.6 & 6.6 & \textbf{13.2}$^\dagger$ & \textbf{4.3} & \textbf{8.5} \\
+Ours int8 CPU + WM & 316 & 11.7 & 4.3 & \textbf{8.6} & -- & -- & -- & -- & -- \\
+Ours 12-layer int8 + WM & 164 & 16.8 & 6.3 & 13.2 & -- & -- & -- & -- & -- \\
+Ours, stage 1 only & 316 & 15.5 & 9.9 & 14.4 & 8.9 & 9.0 & 17.7$^\dagger$ & 7.2 & 10.6 \\ \midrule
+omniASR-CTC-300M (base) & 326 & 23.6 & 11.1 & 37.8 & 75.8 & 79.2 & 34.4 & 58.5 & 12.6 \\
+omniASR-CTC-1B & 976 & 19.9 & 8.9 & 41.0 & -- & -- & -- & -- & -- \\
+omniASR-LLM-300M & 1638 & 22.8 & 6.5 & 43.9 & -- & -- & -- & -- & -- \\ \midrule
+SPEAK-ASR Whisper-medium & 764 & \textbf{8.7} & 6.0 & 21.9 & -- & -- & -- & -- & -- \\
+kasunw Whisper-large-v3 & 1544 & 23.2 & 7.4 & 28.5 & -- & -- & -- & -- & -- \\
+SinhaSpeech Whisper-small & 242 & 25.2 & 6.6 & 37.7 & -- & -- & -- & -- & -- \\
+heymeowcat Whisper-small & 242 & 34.1 & 6.9 & 41.7 & -- & -- & -- & -- & -- \\
+Lingalingeswaran Whisper-small & 242 & 49.4 & 11.2 & 36.9 & -- & -- & -- & -- & -- \\ \midrule
+janiduchamika XLS-R & 316 & 20.7 & 6.0 & 42.6 & 6.5$^\dagger$ & 7.2$^\dagger$ & 30.3 & 65.5 & 12.9 \\
+janiduchamika XLS-R + WM & 316 & 18.4 & \textbf{3.2} & 41.3 & -- & -- & -- & -- & -- \\
+TriLinSL w2v-BERT 2.0 & 606 & 20.5 & 6.0 & 39.7 & 5.3 & 5.4 & 30.7 & 61.7 & 12.4 \\
+TriLinSL w2v-BERT 2.0 + WM & 606 & 19.5 & 3.7 & 39.4 & -- & -- & -- & -- & -- \\ \midrule
+Qwen3-ASR-0.6B Sinhala & 782 & 18.8 & 6.7 & 11.2 & \textbf{4.6} & \textbf{4.7} & 16.2$^\dagger$ & 10.0 & 13.0 \\
+\bottomrule\end{tabular}\end{table*}

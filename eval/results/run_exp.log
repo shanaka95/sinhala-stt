@@ -1,0 +1,516 @@
+>> results_det.json own runs/t2best own-t2-rerun
+## own-t2-rerun 315.6 M 804 MB
+   siwild {'n': 82, 'wer': 38.1, 'cer': 12.6, 'cer_nospace': 12.7, 'skel_cer': 8.1, 'latin_recall': 40.0, 'rtf': 0.0027, 'p95_s': 0.04}
+>> results_beam.json whisper_lora SPEAK-ASR/whisper-si-exp-10-medium-all SPEAK-ASR-beam5 openai/whisper-medium
+## SPEAK-ASR-beam5 763.9 M 2376 MB
+   bank {'n': 100, 'wer': 25.7, 'cer': 5.9, 'cer_nospace': 5.7, 'skel_cer': 3.8, 'latin_recall': None, 'rtf': 0.3123, 'p95_s': 3.0}
+   svab {'n': 56, 'wer': 34.0, 'cer': 24.0, 'cer_nospace': 26.8, 'skel_cer': 3.6, 'latin_recall': 41.7, 'rtf': 0.4658, 'p95_s': 1.97}
+   siwild {'n': 82, 'wer': 22.6, 'cer': 8.7, 'cer_nospace': 9.1, 'skel_cer': 6.7, 'latin_recall': 75.7, 'rtf': 0.3861, 'p95_s': 6.67}
+>> results_beam.json whisper kasunw/whisper-large-v3-sinhala kasunw-beam5
+## kasunw-beam5 1543.5 M 4462 MB
+   bank {'n': 100, 'wer': 34.9, 'cer': 7.2, 'cer_nospace': 7.0, 'skel_cer': 3.7, 'latin_recall': None, 'rtf': 0.4592, 'p95_s': 4.25}
+   svab {'n': 56, 'wer': 43.8, 'cer': 28.0, 'cer_nospace': 31.1, 'skel_cer': 3.7, 'latin_recall': 37.1, 'rtf': 0.7061, 'p95_s': 3.01}
+   siwild {'n': 82, 'wer': 52.1, 'cer': 21.4, 'cer_nospace': 22.5, 'skel_cer': 9.9, 'latin_recall': 3.5, 'rtf': 0.6085, 'p95_s': 9.87}
+>> results_s12.json own_int8 runs/si12int8 own-s12-int8-cpu
+## own-s12-int8-cpu 0.0 M 0 MB
+   bank {'n': 100, 'wer': 45.0, 'cer': 10.1, 'cer_nospace': 9.9, 'skel_cer': 7.1, 'latin_recall': None, 'rtf': 0.048, 'p95_s': 0.49}
+   svab {'n': 56, 'wer': 44.7, 'cer': 14.9, 'cer_nospace': 15.9, 'skel_cer': 9.3, 'latin_recall': 36.4, 'rtf': 0.0428, 'p95_s': 0.18}
+   siwild {'n': 82, 'wer': 48.6, 'cer': 16.4, 'cer_nospace': 16.5, 'skel_cer': 11.2, 'latin_recall': 21.7, 'rtf': 0.0533, 'p95_s': 0.83}
+>> LM results_grid.json 0.3,0 0.3,0.5 0.3,1 0.3,2 0.5,0 0.5,0.5 0.5,1 0.5,2 0.7,0 0.7,0.5 0.7,1 0.7,2 1,0 1,0.5 1,1 1,2 
+own-t2+LM@a0.3b0 {'bank': {'cer': 4.5, 'wer': 18.1}, 'svab': {'cer': 9.1, 'wer': 19.9}, 'siwild': {'cer': 11.3, 'wer': 29.0}}
+own-t2+LM@a0.3b0.5 {'bank': {'cer': 4.5, 'wer': 18.4}, 'svab': {'cer': 9.0, 'wer': 19.9}, 'siwild': {'cer': 11.3, 'wer': 29.2}}
+own-t2+LM@a0.3b1 {'bank': {'cer': 4.5, 'wer': 19.3}, 'svab': {'cer': 9.4, 'wer': 21.3}, 'siwild': {'cer': 11.1, 'wer': 29.2}}
+own-t2+LM@a0.3b2 {'bank': {'cer': 4.6, 'wer': 20.9}, 'svab': {'cer': 9.5, 'wer': 23.2}, 'siwild': {'cer': 11.0, 'wer': 30.6}}
+own-t2+LM@a0.5b0 {'bank': {'cer': 4.3, 'wer': 16.6}, 'svab': {'cer': 8.8, 'wer': 18.3}, 'siwild': {'cer': 11.7, 'wer': 28.5}}
+own-t2+LM {'bank': {'cer': 4.3, 'wer': 17.2}, 'svab': {'cer': 8.8, 'wer': 18.7}, 'siwild': {'cer': 11.7, 'wer': 28.6}}
+own-t2+LM@a0.5b1 {'bank': {'cer': 4.3, 'wer': 17.9}, 'svab': {'cer': 8.8, 'wer': 19.0}, 'siwild': {'cer': 11.3, 'wer': 28.2}}
+own-t2+LM@a0.5b2 {'bank': {'cer': 4.4, 'wer': 18.8}, 'svab': {'cer': 8.8, 'wer': 20.8}, 'siwild': {'cer': 11.1, 'wer': 29.0}}
+own-t2+LM@a0.7b0 {'bank': {'cer': 4.3, 'wer': 16.6}, 'svab': {'cer': 10.1, 'wer': 21.5}, 'siwild': {'cer': 13.2, 'wer': 30.9}}
+own-t2+LM@a0.7b0.5 {'bank': {'cer': 4.3, 'wer': 17.5}, 'svab': {'cer': 9.9, 'wer': 20.6}, 'siwild': {'cer': 13.1, 'wer': 30.6}}
+own-t2+LM@a0.7b1 {'bank': {'cer': 4.2, 'wer': 17.2}, 'svab': {'cer': 9.2, 'wer': 18.7}, 'siwild': {'cer': 12.5, 'wer': 29.7}}
+own-t2+LM@a0.7b2 {'bank': {'cer': 4.3, 'wer': 17.6}, 'svab': {'cer': 8.9, 'wer': 18.0}, 'siwild': {'cer': 12.1, 'wer': 29.4}}
+own-t2+LM@a1b0 {'bank': {'cer': 4.7, 'wer': 19.3}, 'svab': {'cer': 12.7, 'wer': 31.6}, 'siwild': {'cer': 17.7, 'wer': 45.4}}
+own-t2+LM@a1b0.5 {'bank': {'cer': 4.6, 'wer': 19.0}, 'svab': {'cer': 12.5, 'wer': 30.7}, 'siwild': {'cer': 17.0, 'wer': 43.1}}
+own-t2+LM@a1b1 {'bank': {'cer': 4.6, 'wer': 18.7}, 'svab': {'cer': 12.0, 'wer': 29.3}, 'siwild': {'cer': 16.4, 'wer': 40.4}}
+own-t2+LM@a1b2 {'bank': {'cer': 4.4, 'wer': 18.2}, 'svab': {'cer': 11.5, 'wer': 26.2}, 'siwild': {'cer': 15.2, 'wer': 37.3}}
+TriLinSL+LM@a0.3b0 {'bank': {'cer': 4.1, 'wer': 21.0}, 'svab': {'cer': 38.6, 'wer': 55.5}, 'siwild': {'cer': 18.8, 'wer': 43.5}}
+TriLinSL+LM@a0.3b0.5 {'bank': {'cer': 3.9, 'wer': 20.2}, 'svab': {'cer': 38.2, 'wer': 55.0}, 'siwild': {'cer': 18.6, 'wer': 43.3}}
+TriLinSL+LM@a0.3b1 {'bank': {'cer': 4.0, 'wer': 20.5}, 'svab': {'cer': 38.2, 'wer': 54.6}, 'siwild': {'cer': 18.7, 'wer': 43.3}}
+TriLinSL+LM@a0.3b2 {'bank': {'cer': 4.2, 'wer': 23.3}, 'svab': {'cer': 38.0, 'wer': 57.4}, 'siwild': {'cer': 18.5, 'wer': 43.1}}
+TriLinSL+LM@a0.5b0 {'bank': {'cer': 3.8, 'wer': 20.1}, 'svab': {'cer': 40.3, 'wer': 57.6}, 'siwild': {'cer': 19.8, 'wer': 44.5}}
+TriLinSL+LM {'bank': {'cer': 3.7, 'wer': 19.0}, 'svab': {'cer': 39.4, 'wer': 55.5}, 'siwild': {'cer': 19.5, 'wer': 43.3}}
+TriLinSL+LM@a0.5b1 {'bank': {'cer': 3.6, 'wer': 19.0}, 'svab': {'cer': 38.9, 'wer': 54.1}, 'siwild': {'cer': 19.3, 'wer': 43.1}}
+TriLinSL+LM@a0.5b2 {'bank': {'cer': 3.7, 'wer': 20.0}, 'svab': {'cer': 38.2, 'wer': 53.6}, 'siwild': {'cer': 18.8, 'wer': 42.2}}
+TriLinSL+LM@a0.7b0 {'bank': {'cer': 4.2, 'wer': 21.9}, 'svab': {'cer': 42.1, 'wer': 61.6}, 'siwild': {'cer': 21.4, 'wer': 49.7}}
+TriLinSL+LM@a0.7b0.5 {'bank': {'cer': 4.2, 'wer': 21.3}, 'svab': {'cer': 41.7, 'wer': 60.2}, 'siwild': {'cer': 20.6, 'wer': 47.5}}
+TriLinSL+LM@a0.7b1 {'bank': {'cer': 4.1, 'wer': 21.3}, 'svab': {'cer': 41.6, 'wer': 60.2}, 'siwild': {'cer': 20.3, 'wer': 46.0}}
+TriLinSL+LM@a0.7b2 {'bank': {'cer': 3.9, 'wer': 21.0}, 'svab': {'cer': 39.8, 'wer': 56.2}, 'siwild': {'cer': 20.0, 'wer': 44.6}}
+TriLinSL+LM@a1b0 {'bank': {'cer': 6.1, 'wer': 31.2}, 'svab': {'cer': 46.8, 'wer': 79.2}, 'siwild': {'cer': 25.7, 'wer': 68.2}}
+TriLinSL+LM@a1b0.5 {'bank': {'cer': 5.6, 'wer': 28.6}, 'svab': {'cer': 46.0, 'wer': 76.3}, 'siwild': {'cer': 25.2, 'wer': 65.6}}
+TriLinSL+LM@a1b1 {'bank': {'cer': 5.2, 'wer': 26.0}, 'svab': {'cer': 45.7, 'wer': 75.4}, 'siwild': {'cer': 24.2, 'wer': 62.2}}
+TriLinSL+LM@a1b2 {'bank': {'cer': 4.8, 'wer': 24.9}, 'svab': {'cer': 45.1, 'wer': 71.0}, 'siwild': {'cer': 23.6, 'wer': 57.7}}
+janiduchamika+LM@a0.3b0 {'bank': {'cer': 3.5, 'wer': 17.2}, 'svab': {'cer': 41.5, 'wer': 55.3}, 'siwild': {'cer': 18.4, 'wer': 40.2}}
+janiduchamika+LM@a0.3b0.5 {'bank': {'cer': 3.5, 'wer': 17.2}, 'svab': {'cer': 41.8, 'wer': 57.6}, 'siwild': {'cer': 18.4, 'wer': 40.3}}
+janiduchamika+LM@a0.3b1 {'bank': {'cer': 3.5, 'wer': 17.4}, 'svab': {'cer': 41.9, 'wer': 59.0}, 'siwild': {'cer': 18.4, 'wer': 40.2}}
+janiduchamika+LM@a0.3b2 {'bank': {'cer': 3.6, 'wer': 18.5}, 'svab': {'cer': 42.7, 'wer': 64.2}, 'siwild': {'cer': 18.5, 'wer': 42.8}}
+janiduchamika+LM@a0.5b0 {'bank': {'cer': 3.3, 'wer': 16.1}, 'svab': {'cer': 41.2, 'wer': 50.1}, 'siwild': {'cer': 18.4, 'wer': 39.3}}
+janiduchamika+LM {'bank': {'cer': 3.2, 'wer': 15.9}, 'svab': {'cer': 41.3, 'wer': 50.6}, 'siwild': {'cer': 18.4, 'wer': 38.8}}
+janiduchamika+LM@a0.5b1 {'bank': {'cer': 3.3, 'wer': 16.5}, 'svab': {'cer': 41.9, 'wer': 55.7}, 'siwild': {'cer': 18.2, 'wer': 38.6}}
+janiduchamika+LM@a0.5b2 {'bank': {'cer': 3.3, 'wer': 16.8}, 'svab': {'cer': 41.9, 'wer': 59.7}, 'siwild': {'cer': 18.4, 'wer': 39.9}}
+janiduchamika+LM@a0.7b0 {'bank': {'cer': 3.5, 'wer': 18.1}, 'svab': {'cer': 41.1, 'wer': 49.4}, 'siwild': {'cer': 19.4, 'wer': 42.9}}
+janiduchamika+LM@a0.7b0.5 {'bank': {'cer': 3.5, 'wer': 18.4}, 'svab': {'cer': 41.4, 'wer': 49.2}, 'siwild': {'cer': 19.3, 'wer': 42.0}}
+janiduchamika+LM@a0.7b1 {'bank': {'cer': 3.4, 'wer': 17.8}, 'svab': {'cer': 41.2, 'wer': 48.5}, 'siwild': {'cer': 18.9, 'wer': 40.9}}
+janiduchamika+LM@a0.7b2 {'bank': {'cer': 3.3, 'wer': 17.7}, 'svab': {'cer': 41.1, 'wer': 51.8}, 'siwild': {'cer': 18.8, 'wer': 39.9}}
+janiduchamika+LM@a1b0 {'bank': {'cer': 4.4, 'wer': 23.6}, 'svab': {'cer': 43.4, 'wer': 60.7}, 'siwild': {'cer': 22.2, 'wer': 56.4}}
+janiduchamika+LM@a1b0.5 {'bank': {'cer': 4.2, 'wer': 22.4}, 'svab': {'cer': 42.9, 'wer': 59.3}, 'siwild': {'cer': 21.6, 'wer': 53.3}}
+janiduchamika+LM@a1b1 {'bank': {'cer': 4.1, 'wer': 21.7}, 'svab': {'cer': 43.1, 'wer': 58.8}, 'siwild': {'cer': 21.3, 'wer': 50.8}}
+janiduchamika+LM@a1b2 {'bank': {'cer': 3.7, 'wer': 19.8}, 'svab': {'cer': 42.4, 'wer': 56.7}, 'siwild': {'cer': 20.6, 'wer': 47.9}}
+>> results_curve.json own runs/t2best own-t2
+## own-t2 315.6 M 746 MB
+   noise20_s0_bank {'n': 100, 'wer': 36.6, 'cer': 8.3, 'cer_nospace': 8.2, 'skel_cer': 5.2, 'latin_recall': None, 'rtf': 0.0046, 'p95_s': 0.04}
+   noise20_s0_svab {'n': 56, 'wer': 34.9, 'cer': 12.2, 'cer_nospace': 12.9, 'skel_cer': 8.9, 'latin_recall': 56.1, 'rtf': 0.0085, 'p95_s': 0.03}
+   noise10_s0_bank {'n': 100, 'wer': 39.3, 'cer': 9.6, 'cer_nospace': 9.6, 'skel_cer': 6.5, 'latin_recall': None, 'rtf': 0.0037, 'p95_s': 0.03}
+   noise10_s0_svab {'n': 56, 'wer': 35.6, 'cer': 13.5, 'cer_nospace': 14.5, 'skel_cer': 10.7, 'latin_recall': 59.8, 'rtf': 0.0058, 'p95_s': 0.02}
+   noise5_s0_bank {'n': 100, 'wer': 43.9, 'cer': 10.9, 'cer_nospace': 10.9, 'skel_cer': 7.7, 'latin_recall': None, 'rtf': 0.0037, 'p95_s': 0.03}
+   noise5_s0_svab {'n': 56, 'wer': 41.9, 'cer': 16.0, 'cer_nospace': 16.9, 'skel_cer': 12.9, 'latin_recall': 50.0, 'rtf': 0.0058, 'p95_s': 0.02}
+   noise0_s0_bank {'n': 100, 'wer': 50.9, 'cer': 14.9, 'cer_nospace': 15.6, 'skel_cer': 13.2, 'latin_recall': None, 'rtf': 0.0037, 'p95_s': 0.03}
+   noise0_s0_svab {'n': 56, 'wer': 51.8, 'cer': 22.5, 'cer_nospace': 24.1, 'skel_cer': 20.0, 'latin_recall': 39.4, 'rtf': 0.0059, 'p95_s': 0.02}
+   music20_s0_bank {'n': 100, 'wer': 35.2, 'cer': 7.9, 'cer_nospace': 7.7, 'skel_cer': 4.5, 'latin_recall': None, 'rtf': 0.0037, 'p95_s': 0.03}
+   music20_s0_svab {'n': 56, 'wer': 34.9, 'cer': 12.1, 'cer_nospace': 12.7, 'skel_cer': 8.8, 'latin_recall': 56.8, 'rtf': 0.0059, 'p95_s': 0.02}
+   music10_s0_bank {'n': 100, 'wer': 40.3, 'cer': 10.2, 'cer_nospace': 10.3, 'skel_cer': 6.9, 'latin_recall': None, 'rtf': 0.0037, 'p95_s': 0.03}
+   music10_s0_svab {'n': 56, 'wer': 38.6, 'cer': 14.3, 'cer_nospace': 15.0, 'skel_cer': 9.8, 'latin_recall': 53.8, 'rtf': 0.0059, 'p95_s': 0.02}
+   music5_s0_bank {'n': 100, 'wer': 42.0, 'cer': 11.2, 'cer_nospace': 11.5, 'skel_cer': 9.0, 'latin_recall': None, 'rtf': 0.0037, 'p95_s': 0.03}
+   music5_s0_svab {'n': 56, 'wer': 46.6, 'cer': 16.8, 'cer_nospace': 17.9, 'skel_cer': 13.9, 'latin_recall': 50.8, 'rtf': 0.0059, 'p95_s': 0.02}
+   music0_s0_bank {'n': 100, 'wer': 54.1, 'cer': 17.6, 'cer_nospace': 18.3, 'skel_cer': 15.4, 'latin_recall': None, 'rtf': 0.0037, 'p95_s': 0.03}
+   music0_s0_svab {'n': 56, 'wer': 59.0, 'cer': 24.4, 'cer_nospace': 26.5, 'skel_cer': 22.4, 'latin_recall': 37.9, 'rtf': 0.0059, 'p95_s': 0.02}
+   babble20_s0_bank {'n': 100, 'wer': 36.8, 'cer': 8.5, 'cer_nospace': 8.4, 'skel_cer': 5.0, 'latin_recall': None, 'rtf': 0.0037, 'p95_s': 0.03}
+   babble20_s0_svab {'n': 56, 'wer': 37.7, 'cer': 12.5, 'cer_nospace': 13.1, 'skel_cer': 9.0, 'latin_recall': 53.8, 'rtf': 0.006, 'p95_s': 0.02}
+   babble10_s0_bank {'n': 100, 'wer': 43.0, 'cer': 11.2, 'cer_nospace': 11.4, 'skel_cer': 8.3, 'latin_recall': None, 'rtf': 0.0037, 'p95_s': 0.03}
+   babble10_s0_svab {'n': 56, 'wer': 41.9, 'cer': 14.4, 'cer_nospace': 15.1, 'skel_cer': 11.0, 'latin_recall': 54.5, 'rtf': 0.006, 'p95_s': 0.02}
+   babble5_s0_bank {'n': 100, 'wer': 54.1, 'cer': 17.0, 'cer_nospace': 17.7, 'skel_cer': 15.7, 'latin_recall': None, 'rtf': 0.0038, 'p95_s': 0.03}
+   babble5_s0_svab {'n': 56, 'wer': 55.5, 'cer': 24.2, 'cer_nospace': 26.1, 'skel_cer': 20.3, 'latin_recall': 40.2, 'rtf': 0.006, 'p95_s': 0.02}
+   babble0_s0_bank {'n': 100, 'wer': 76.9, 'cer': 34.6, 'cer_nospace': 36.8, 'skel_cer': 33.8, 'latin_recall': None, 'rtf': 0.0038, 'p95_s': 0.03}
+   babble0_s0_svab {'n': 56, 'wer': 78.0, 'cer': 42.3, 'cer_nospace': 45.0, 'skel_cer': 38.7, 'latin_recall': 15.9, 'rtf': 0.006, 'p95_s': 0.02}
+   noise20_s1_bank {'n': 100, 'wer': 35.2, 'cer': 8.1, 'cer_nospace': 8.0, 'skel_cer': 4.5, 'latin_recall': None, 'rtf': 0.0038, 'p95_s': 0.03}
+   noise20_s1_svab {'n': 56, 'wer': 36.5, 'cer': 12.4, 'cer_nospace': 13.1, 'skel_cer': 9.1, 'latin_recall': 54.5, 'rtf': 0.006, 'p95_s': 0.02}
+   noise10_s1_bank {'n': 100, 'wer': 39.3, 'cer': 9.7, 'cer_nospace': 9.6, 'skel_cer': 6.8, 'latin_recall': None, 'rtf': 0.0038, 'p95_s': 0.03}
+   noise10_s1_svab {'n': 56, 'wer': 38.6, 'cer': 13.2, 'cer_nospace': 13.9, 'skel_cer': 9.9, 'latin_recall': 53.8, 'rtf': 0.006, 'p95_s': 0.02}
+   noise5_s1_bank {'n': 100, 'wer': 44.8, 'cer': 11.5, 'cer_nospace': 11.7, 'skel_cer': 8.7, 'latin_recall': None, 'rtf': 0.0038, 'p95_s': 0.03}
+   noise5_s1_svab {'n': 56, 'wer': 43.8, 'cer': 15.9, 'cer_nospace': 16.8, 'skel_cer': 13.8, 'latin_recall': 48.5, 'rtf': 0.006, 'p95_s': 0.02}
+   noise0_s1_bank {'n': 100, 'wer': 48.5, 'cer': 14.4, 'cer_nospace': 15.1, 'skel_cer': 12.9, 'latin_recall': None, 'rtf': 0.0038, 'p95_s': 0.03}
+   noise0_s1_svab {'n': 56, 'wer': 45.4, 'cer': 19.6, 'cer_nospace': 20.9, 'skel_cer': 16.5, 'latin_recall': 48.5, 'rtf': 0.006, 'p95_s': 0.02}
+   music20_s1_bank {'n': 100, 'wer': 36.3, 'cer': 8.3, 'cer_nospace': 8.1, 'skel_cer': 5.0, 'latin_recall': None, 'rtf': 0.0038, 'p95_s': 0.03}
+   music20_s1_svab {'n': 56, 'wer': 36.3, 'cer': 12.2, 'cer_nospace': 12.7, 'skel_cer': 8.1, 'latin_recall': 55.3, 'rtf': 0.006, 'p95_s': 0.02}
+   music10_s1_bank {'n': 100, 'wer': 40.4, 'cer': 9.9, 'cer_nospace': 10.0, 'skel_cer': 7.1, 'latin_recall': None, 'rtf': 0.0038, 'p95_s': 0.03}
+   music10_s1_svab {'n': 56, 'wer': 38.6, 'cer': 12.8, 'cer_nospace': 13.4, 'skel_cer': 9.5, 'latin_recall': 53.0, 'rtf': 0.006, 'p95_s': 0.02}
+   music5_s1_bank {'n': 100, 'wer': 45.1, 'cer': 12.5, 'cer_nospace': 12.8, 'skel_cer': 9.8, 'latin_recall': None, 'rtf': 0.0038, 'p95_s': 0.03}
+   music5_s1_svab {'n': 56, 'wer': 45.0, 'cer': 17.3, 'cer_nospace': 18.6, 'skel_cer': 13.7, 'latin_recall': 42.4, 'rtf': 0.006, 'p95_s': 0.03}
+   music0_s1_bank {'n': 100, 'wer': 55.6, 'cer': 18.7, 'cer_nospace': 19.3, 'skel_cer': 17.2, 'latin_recall': None, 'rtf': 0.0038, 'p95_s': 0.03}
+   music0_s1_svab {'n': 56, 'wer': 60.4, 'cer': 28.1, 'cer_nospace': 30.3, 'skel_cer': 23.6, 'latin_recall': 28.0, 'rtf': 0.006, 'p95_s': 0.02}
+   babble20_s1_bank {'n': 100, 'wer': 36.3, 'cer': 8.4, 'cer_nospace': 8.3, 'skel_cer': 5.2, 'latin_recall': None, 'rtf': 0.0038, 'p95_s': 0.03}
+   babble20_s1_svab {'n': 56, 'wer': 37.5, 'cer': 12.7, 'cer_nospace': 13.3, 'skel_cer': 9.6, 'latin_recall': 55.3, 'rtf': 0.0061, 'p95_s': 0.03}
+   babble10_s1_bank {'n': 100, 'wer': 46.0, 'cer': 11.8, 'cer_nospace': 12.0, 'skel_cer': 9.0, 'latin_recall': None, 'rtf': 0.0038, 'p95_s': 0.03}
+   babble10_s1_svab {'n': 56, 'wer': 42.2, 'cer': 14.7, 'cer_nospace': 15.5, 'skel_cer': 10.5, 'latin_recall': 52.3, 'rtf': 0.006, 'p95_s': 0.02}
+   babble5_s1_bank {'n': 100, 'wer': 54.7, 'cer': 16.8, 'cer_nospace': 17.4, 'skel_cer': 14.6, 'latin_recall': None, 'rtf': 0.0038, 'p95_s': 0.03}
+   babble5_s1_svab {'n': 56, 'wer': 54.6, 'cer': 22.0, 'cer_nospace': 23.5, 'skel_cer': 19.0, 'latin_recall': 40.9, 'rtf': 0.0061, 'p95_s': 0.03}
+   babble0_s1_bank {'n': 100, 'wer': 78.9, 'cer': 36.8, 'cer_nospace': 38.7, 'skel_cer': 35.5, 'latin_recall': None, 'rtf': 0.0038, 'p95_s': 0.03}
+   babble0_s1_svab {'n': 56, 'wer': 83.4, 'cer': 44.6, 'cer_nospace': 47.6, 'skel_cer': 41.5, 'latin_recall': 15.9, 'rtf': 0.0062, 'p95_s': 0.03}
+   noise20_s2_bank {'n': 100, 'wer': 35.8, 'cer': 7.8, 'cer_nospace': 7.6, 'skel_cer': 4.3, 'latin_recall': None, 'rtf': 0.0039, 'p95_s': 0.03}
+   noise20_s2_svab {'n': 56, 'wer': 36.1, 'cer': 12.2, 'cer_nospace': 12.7, 'skel_cer': 8.1, 'latin_recall': 56.1, 'rtf': 0.0062, 'p95_s': 0.03}
+   noise10_s2_bank {'n': 100, 'wer': 38.9, 'cer': 9.1, 'cer_nospace': 9.1, 'skel_cer': 5.9, 'latin_recall': None, 'rtf': 0.0039, 'p95_s': 0.03}
+   noise10_s2_svab {'n': 56, 'wer': 38.2, 'cer': 13.6, 'cer_nospace': 14.6, 'skel_cer': 10.5, 'latin_recall': 55.3, 'rtf': 0.0063, 'p95_s': 0.03}
+   noise5_s2_bank {'n': 100, 'wer': 43.9, 'cer': 11.5, 'cer_nospace': 11.7, 'skel_cer': 9.2, 'latin_recall': None, 'rtf': 0.004, 'p95_s': 0.03}
+   noise5_s2_svab {'n': 56, 'wer': 44.0, 'cer': 18.0, 'cer_nospace': 19.3, 'skel_cer': 14.3, 'latin_recall': 49.2, 'rtf': 0.0063, 'p95_s': 0.03}
+   noise0_s2_bank {'n': 100, 'wer': 48.5, 'cer': 14.6, 'cer_nospace': 15.3, 'skel_cer': 12.5, 'latin_recall': None, 'rtf': 0.004, 'p95_s': 0.03}
+   noise0_s2_svab {'n': 56, 'wer': 53.6, 'cer': 23.8, 'cer_nospace': 25.3, 'skel_cer': 20.8, 'latin_recall': 42.4, 'rtf': 0.0065, 'p95_s': 0.03}
+   music20_s2_bank {'n': 100, 'wer': 36.4, 'cer': 8.2, 'cer_nospace': 8.0, 'skel_cer': 4.8, 'latin_recall': None, 'rtf': 0.004, 'p95_s': 0.03}
+   music20_s2_svab {'n': 56, 'wer': 36.1, 'cer': 11.7, 'cer_nospace': 12.2, 'skel_cer': 8.3, 'latin_recall': 54.5, 'rtf': 0.0065, 'p95_s': 0.03}
+   music10_s2_bank {'n': 100, 'wer': 38.9, 'cer': 9.3, 'cer_nospace': 9.4, 'skel_cer': 6.6, 'latin_recall': None, 'rtf': 0.004, 'p95_s': 0.03}
+   music10_s2_svab {'n': 56, 'wer': 38.4, 'cer': 13.3, 'cer_nospace': 14.1, 'skel_cer': 9.9, 'latin_recall': 53.8, 'rtf': 0.0063, 'p95_s': 0.03}
+   music5_s2_bank {'n': 100, 'wer': 44.5, 'cer': 11.3, 'cer_nospace': 11.4, 'skel_cer': 8.9, 'latin_recall': None, 'rtf': 0.004, 'p95_s': 0.03}
+   music5_s2_svab {'n': 56, 'wer': 45.2, 'cer': 18.7, 'cer_nospace': 20.0, 'skel_cer': 15.3, 'latin_recall': 47.7, 'rtf': 0.0062, 'p95_s': 0.03}
+   music0_s2_bank {'n': 100, 'wer': 56.6, 'cer': 19.3, 'cer_nospace': 20.0, 'skel_cer': 16.9, 'latin_recall': None, 'rtf': 0.004, 'p95_s': 0.03}
+   music0_s2_svab {'n': 56, 'wer': 56.0, 'cer': 25.4, 'cer_nospace': 27.4, 'skel_cer': 21.8, 'latin_recall': 35.6, 'rtf': 0.0065, 'p95_s': 0.03}
+   babble20_s2_bank {'n': 100, 'wer': 36.5, 'cer': 8.3, 'cer_nospace': 8.1, 'skel_cer': 4.8, 'latin_recall': None, 'rtf': 0.004, 'p95_s': 0.03}
+   babble20_s2_svab {'n': 56, 'wer': 36.5, 'cer': 12.4, 'cer_nospace': 13.1, 'skel_cer': 8.9, 'latin_recall': 56.8, 'rtf': 0.0064, 'p95_s': 0.03}
+   babble10_s2_bank {'n': 100, 'wer': 45.0, 'cer': 11.5, 'cer_nospace': 11.6, 'skel_cer': 8.7, 'latin_recall': None, 'rtf': 0.004, 'p95_s': 0.03}
+   babble10_s2_svab {'n': 56, 'wer': 42.9, 'cer': 14.9, 'cer_nospace': 15.9, 'skel_cer': 12.1, 'latin_recall': 50.0, 'rtf': 0.0065, 'p95_s': 0.03}
+   babble5_s2_bank {'n': 100, 'wer': 55.2, 'cer': 16.6, 'cer_nospace': 17.4, 'skel_cer': 14.6, 'latin_recall': None, 'rtf': 0.0041, 'p95_s': 0.03}
+   babble5_s2_svab {'n': 56, 'wer': 52.9, 'cer': 21.1, 'cer_nospace': 22.7, 'skel_cer': 16.8, 'latin_recall': 45.5, 'rtf': 0.0063, 'p95_s': 0.03}
+   babble0_s2_bank {'n': 100, 'wer': 78.7, 'cer': 36.8, 'cer_nospace': 38.3, 'skel_cer': 35.2, 'latin_recall': None, 'rtf': 0.0039, 'p95_s': 0.03}
+   babble0_s2_svab {'n': 56, 'wer': 80.8, 'cer': 42.5, 'cer_nospace': 45.5, 'skel_cer': 37.7, 'latin_recall': 12.1, 'rtf': 0.0065, 'p95_s': 0.03}
+>> results_curve.json own runs/teacher24full own-teacher24
+## own-teacher24 315.6 M 746 MB
+   noise20_s0_bank {'n': 100, 'wer': 50.7, 'cer': 11.5, 'cer_nospace': 11.1, 'skel_cer': 7.6, 'latin_recall': None, 'rtf': 0.0047, 'p95_s': 0.04}
+   noise20_s0_svab {'n': 56, 'wer': 45.2, 'cer': 15.2, 'cer_nospace': 16.1, 'skel_cer': 9.4, 'latin_recall': 45.5, 'rtf': 0.0086, 'p95_s': 0.03}
+   noise10_s0_bank {'n': 100, 'wer': 53.7, 'cer': 13.8, 'cer_nospace': 13.7, 'skel_cer': 9.8, 'latin_recall': None, 'rtf': 0.0038, 'p95_s': 0.03}
+   noise10_s0_svab {'n': 56, 'wer': 46.6, 'cer': 16.7, 'cer_nospace': 17.9, 'skel_cer': 12.6, 'latin_recall': 47.0, 'rtf': 0.006, 'p95_s': 0.03}
+   noise5_s0_bank {'n': 100, 'wer': 60.7, 'cer': 16.4, 'cer_nospace': 16.4, 'skel_cer': 12.9, 'latin_recall': None, 'rtf': 0.0038, 'p95_s': 0.03}
+   noise5_s0_svab {'n': 56, 'wer': 56.2, 'cer': 22.5, 'cer_nospace': 24.0, 'skel_cer': 16.3, 'latin_recall': 43.2, 'rtf': 0.0062, 'p95_s': 0.03}
+   noise0_s0_bank {'n': 100, 'wer': 68.5, 'cer': 23.3, 'cer_nospace': 24.1, 'skel_cer': 21.0, 'latin_recall': None, 'rtf': 0.0039, 'p95_s': 0.03}
+   noise0_s0_svab {'n': 56, 'wer': 66.0, 'cer': 30.6, 'cer_nospace': 32.5, 'skel_cer': 25.6, 'latin_recall': 30.3, 'rtf': 0.0062, 'p95_s': 0.03}
+   music20_s0_bank {'n': 100, 'wer': 50.1, 'cer': 11.5, 'cer_nospace': 11.1, 'skel_cer': 7.1, 'latin_recall': None, 'rtf': 0.0039, 'p95_s': 0.03}
+   music20_s0_svab {'n': 56, 'wer': 44.3, 'cer': 15.2, 'cer_nospace': 16.1, 'skel_cer': 9.4, 'latin_recall': 48.5, 'rtf': 0.0062, 'p95_s': 0.03}
+   music10_s0_bank {'n': 100, 'wer': 56.0, 'cer': 13.9, 'cer_nospace': 13.8, 'skel_cer': 10.6, 'latin_recall': None, 'rtf': 0.004, 'p95_s': 0.03}
+   music10_s0_svab {'n': 56, 'wer': 50.1, 'cer': 17.9, 'cer_nospace': 18.9, 'skel_cer': 12.3, 'latin_recall': 47.0, 'rtf': 0.0063, 'p95_s': 0.03}
+   music5_s0_bank {'n': 100, 'wer': 64.0, 'cer': 18.5, 'cer_nospace': 18.7, 'skel_cer': 15.1, 'latin_recall': None, 'rtf': 0.004, 'p95_s': 0.03}
+   music5_s0_svab {'n': 56, 'wer': 56.0, 'cer': 22.0, 'cer_nospace': 23.5, 'skel_cer': 16.9, 'latin_recall': 42.4, 'rtf': 0.0064, 'p95_s': 0.03}
+   music0_s0_bank {'n': 100, 'wer': 75.0, 'cer': 30.0, 'cer_nospace': 31.0, 'skel_cer': 27.2, 'latin_recall': None, 'rtf': 0.0041, 'p95_s': 0.03}
+   music0_s0_svab {'n': 56, 'wer': 72.8, 'cer': 34.9, 'cer_nospace': 36.8, 'skel_cer': 28.8, 'latin_recall': 26.5, 'rtf': 0.0065, 'p95_s': 0.03}
+   babble20_s0_bank {'n': 100, 'wer': 50.8, 'cer': 11.9, 'cer_nospace': 11.8, 'skel_cer': 8.1, 'latin_recall': None, 'rtf': 0.004, 'p95_s': 0.03}
+   babble20_s0_svab {'n': 56, 'wer': 45.0, 'cer': 15.7, 'cer_nospace': 16.6, 'skel_cer': 10.5, 'latin_recall': 50.8, 'rtf': 0.0065, 'p95_s': 0.03}
+   babble10_s0_bank {'n': 100, 'wer': 67.6, 'cer': 20.9, 'cer_nospace': 21.5, 'skel_cer': 15.9, 'latin_recall': None, 'rtf': 0.0041, 'p95_s': 0.03}
+   babble10_s0_svab {'n': 56, 'wer': 56.2, 'cer': 21.0, 'cer_nospace': 22.4, 'skel_cer': 15.7, 'latin_recall': 44.7, 'rtf': 0.0064, 'p95_s': 0.03}
+   babble5_s0_bank {'n': 100, 'wer': 87.3, 'cer': 38.5, 'cer_nospace': 39.9, 'skel_cer': 34.0, 'latin_recall': None, 'rtf': 0.0041, 'p95_s': 0.03}
+   babble5_s0_svab {'n': 56, 'wer': 73.8, 'cer': 37.4, 'cer_nospace': 39.9, 'skel_cer': 31.8, 'latin_recall': 21.2, 'rtf': 0.0066, 'p95_s': 0.03}
+   babble0_s0_bank {'n': 100, 'wer': 115.3, 'cer': 72.9, 'cer_nospace': 75.7, 'skel_cer': 62.8, 'latin_recall': None, 'rtf': 0.0041, 'p95_s': 0.03}
+   babble0_s0_svab {'n': 56, 'wer': 96.0, 'cer': 59.3, 'cer_nospace': 63.2, 'skel_cer': 53.4, 'latin_recall': 3.8, 'rtf': 0.0065, 'p95_s': 0.03}
+   noise20_s1_bank {'n': 100, 'wer': 48.4, 'cer': 10.8, 'cer_nospace': 10.6, 'skel_cer': 6.5, 'latin_recall': None, 'rtf': 0.004, 'p95_s': 0.03}
+   noise20_s1_svab {'n': 56, 'wer': 47.5, 'cer': 15.4, 'cer_nospace': 16.2, 'skel_cer': 9.0, 'latin_recall': 44.7, 'rtf': 0.0066, 'p95_s': 0.03}
+   noise10_s1_bank {'n': 100, 'wer': 54.3, 'cer': 13.3, 'cer_nospace': 13.0, 'skel_cer': 9.3, 'latin_recall': None, 'rtf': 0.0041, 'p95_s': 0.03}
+   noise10_s1_svab {'n': 56, 'wer': 50.1, 'cer': 17.2, 'cer_nospace': 18.2, 'skel_cer': 11.7, 'latin_recall': 46.2, 'rtf': 0.0066, 'p95_s': 0.03}
+   noise5_s1_bank {'n': 100, 'wer': 59.3, 'cer': 16.3, 'cer_nospace': 16.5, 'skel_cer': 13.3, 'latin_recall': None, 'rtf': 0.0041, 'p95_s': 0.03}
+   noise5_s1_svab {'n': 56, 'wer': 54.1, 'cer': 21.6, 'cer_nospace': 22.9, 'skel_cer': 16.9, 'latin_recall': 45.5, 'rtf': 0.0064, 'p95_s': 0.03}
+   noise0_s1_bank {'n': 100, 'wer': 68.3, 'cer': 23.8, 'cer_nospace': 24.9, 'skel_cer': 21.6, 'latin_recall': None, 'rtf': 0.0041, 'p95_s': 0.03}
+   noise0_s1_svab {'n': 56, 'wer': 62.1, 'cer': 26.4, 'cer_nospace': 28.3, 'skel_cer': 21.7, 'latin_recall': 41.7, 'rtf': 0.0065, 'p95_s': 0.03}
+   music20_s1_bank {'n': 100, 'wer': 49.8, 'cer': 11.4, 'cer_nospace': 11.1, 'skel_cer': 7.3, 'latin_recall': None, 'rtf': 0.0041, 'p95_s': 0.03}
+   music20_s1_svab {'n': 56, 'wer': 46.1, 'cer': 15.6, 'cer_nospace': 16.5, 'skel_cer': 9.6, 'latin_recall': 50.8, 'rtf': 0.0065, 'p95_s': 0.03}
+   music10_s1_bank {'n': 100, 'wer': 57.8, 'cer': 14.6, 'cer_nospace': 14.6, 'skel_cer': 11.1, 'latin_recall': None, 'rtf': 0.0041, 'p95_s': 0.03}
+   music10_s1_svab {'n': 56, 'wer': 49.6, 'cer': 17.1, 'cer_nospace': 18.2, 'skel_cer': 11.2, 'latin_recall': 47.0, 'rtf': 0.0066, 'p95_s': 0.03}
+   music5_s1_bank {'n': 100, 'wer': 63.2, 'cer': 18.7, 'cer_nospace': 19.1, 'skel_cer': 16.5, 'latin_recall': None, 'rtf': 0.0041, 'p95_s': 0.03}
+   music5_s1_svab {'n': 56, 'wer': 58.8, 'cer': 22.7, 'cer_nospace': 23.9, 'skel_cer': 18.1, 'latin_recall': 37.1, 'rtf': 0.0064, 'p95_s': 0.03}
+   music0_s1_bank {'n': 100, 'wer': 77.6, 'cer': 33.6, 'cer_nospace': 34.8, 'skel_cer': 29.5, 'latin_recall': None, 'rtf': 0.0041, 'p95_s': 0.03}
+   music0_s1_svab {'n': 56, 'wer': 73.3, 'cer': 37.3, 'cer_nospace': 39.5, 'skel_cer': 31.1, 'latin_recall': 24.2, 'rtf': 0.0064, 'p95_s': 0.03}
+   babble20_s1_bank {'n': 100, 'wer': 51.1, 'cer': 11.9, 'cer_nospace': 11.8, 'skel_cer': 7.8, 'latin_recall': None, 'rtf': 0.0042, 'p95_s': 0.03}
+   babble20_s1_svab {'n': 56, 'wer': 45.4, 'cer': 15.2, 'cer_nospace': 16.0, 'skel_cer': 10.0, 'latin_recall': 48.5, 'rtf': 0.0065, 'p95_s': 0.03}
+   babble10_s1_bank {'n': 100, 'wer': 65.0, 'cer': 20.2, 'cer_nospace': 20.8, 'skel_cer': 16.7, 'latin_recall': None, 'rtf': 0.0041, 'p95_s': 0.03}
+   babble10_s1_svab {'n': 56, 'wer': 58.1, 'cer': 21.3, 'cer_nospace': 22.6, 'skel_cer': 14.4, 'latin_recall': 42.4, 'rtf': 0.0065, 'p95_s': 0.03}
+   babble5_s1_bank {'n': 100, 'wer': 88.3, 'cer': 39.9, 'cer_nospace': 41.1, 'skel_cer': 35.1, 'latin_recall': None, 'rtf': 0.0042, 'p95_s': 0.03}
+   babble5_s1_svab {'n': 56, 'wer': 71.9, 'cer': 34.0, 'cer_nospace': 36.4, 'skel_cer': 29.0, 'latin_recall': 28.8, 'rtf': 0.0064, 'p95_s': 0.03}
+   babble0_s1_bank {'n': 100, 'wer': 115.1, 'cer': 74.1, 'cer_nospace': 77.1, 'skel_cer': 65.6, 'latin_recall': None, 'rtf': 0.0041, 'p95_s': 0.03}
+   babble0_s1_svab {'n': 56, 'wer': 100.7, 'cer': 62.3, 'cer_nospace': 65.5, 'skel_cer': 55.4, 'latin_recall': 3.8, 'rtf': 0.0066, 'p95_s': 0.03}
+   noise20_s2_bank {'n': 100, 'wer': 49.0, 'cer': 10.6, 'cer_nospace': 10.2, 'skel_cer': 6.1, 'latin_recall': None, 'rtf': 0.0041, 'p95_s': 0.03}
+   noise20_s2_svab {'n': 56, 'wer': 43.3, 'cer': 14.4, 'cer_nospace': 15.2, 'skel_cer': 9.3, 'latin_recall': 52.3, 'rtf': 0.0066, 'p95_s': 0.03}
+   noise10_s2_bank {'n': 100, 'wer': 53.5, 'cer': 12.9, 'cer_nospace': 13.0, 'skel_cer': 9.2, 'latin_recall': None, 'rtf': 0.0041, 'p95_s': 0.03}
+   noise10_s2_svab {'n': 56, 'wer': 48.5, 'cer': 17.1, 'cer_nospace': 18.0, 'skel_cer': 12.0, 'latin_recall': 50.8, 'rtf': 0.0066, 'p95_s': 0.03}
+   noise5_s2_bank {'n': 100, 'wer': 59.7, 'cer': 16.7, 'cer_nospace': 17.0, 'skel_cer': 14.4, 'latin_recall': None, 'rtf': 0.0041, 'p95_s': 0.03}
+   noise5_s2_svab {'n': 56, 'wer': 57.8, 'cer': 23.9, 'cer_nospace': 25.5, 'skel_cer': 18.7, 'latin_recall': 37.1, 'rtf': 0.0065, 'p95_s': 0.03}
+   noise0_s2_bank {'n': 100, 'wer': 65.7, 'cer': 21.3, 'cer_nospace': 22.0, 'skel_cer': 19.2, 'latin_recall': None, 'rtf': 0.0041, 'p95_s': 0.03}
+   noise0_s2_svab {'n': 56, 'wer': 69.1, 'cer': 31.6, 'cer_nospace': 33.1, 'skel_cer': 26.5, 'latin_recall': 29.5, 'rtf': 0.0064, 'p95_s': 0.03}
+   music20_s2_bank {'n': 100, 'wer': 50.8, 'cer': 11.4, 'cer_nospace': 11.2, 'skel_cer': 7.0, 'latin_recall': None, 'rtf': 0.0041, 'p95_s': 0.03}
+   music20_s2_svab {'n': 56, 'wer': 43.6, 'cer': 15.1, 'cer_nospace': 15.9, 'skel_cer': 10.0, 'latin_recall': 49.2, 'rtf': 0.0066, 'p95_s': 0.03}
+   music10_s2_bank {'n': 100, 'wer': 56.9, 'cer': 14.4, 'cer_nospace': 14.4, 'skel_cer': 10.5, 'latin_recall': None, 'rtf': 0.0041, 'p95_s': 0.03}
+   music10_s2_svab {'n': 56, 'wer': 47.8, 'cer': 16.5, 'cer_nospace': 17.6, 'skel_cer': 10.7, 'latin_recall': 43.9, 'rtf': 0.0066, 'p95_s': 0.03}
+   music5_s2_bank {'n': 100, 'wer': 63.2, 'cer': 19.2, 'cer_nospace': 19.7, 'skel_cer': 16.5, 'latin_recall': None, 'rtf': 0.0041, 'p95_s': 0.03}
+   music5_s2_svab {'n': 56, 'wer': 57.8, 'cer': 25.0, 'cer_nospace': 26.5, 'skel_cer': 19.5, 'latin_recall': 41.7, 'rtf': 0.0065, 'p95_s': 0.03}
+   music0_s2_bank {'n': 100, 'wer': 76.6, 'cer': 33.3, 'cer_nospace': 34.6, 'skel_cer': 29.9, 'latin_recall': None, 'rtf': 0.004, 'p95_s': 0.03}
+   music0_s2_svab {'n': 56, 'wer': 72.8, 'cer': 35.9, 'cer_nospace': 37.8, 'skel_cer': 30.4, 'latin_recall': 28.8, 'rtf': 0.0066, 'p95_s': 0.03}
+   babble20_s2_bank {'n': 100, 'wer': 51.3, 'cer': 12.4, 'cer_nospace': 12.1, 'skel_cer': 8.0, 'latin_recall': None, 'rtf': 0.0041, 'p95_s': 0.03}
+   babble20_s2_svab {'n': 56, 'wer': 45.2, 'cer': 15.8, 'cer_nospace': 16.8, 'skel_cer': 9.8, 'latin_recall': 51.5, 'rtf': 0.0066, 'p95_s': 0.03}
+   babble10_s2_bank {'n': 100, 'wer': 63.8, 'cer': 19.9, 'cer_nospace': 20.4, 'skel_cer': 16.3, 'latin_recall': None, 'rtf': 0.0041, 'p95_s': 0.03}
+   babble10_s2_svab {'n': 56, 'wer': 58.1, 'cer': 22.0, 'cer_nospace': 23.2, 'skel_cer': 17.4, 'latin_recall': 42.4, 'rtf': 0.0066, 'p95_s': 0.03}
+   babble5_s2_bank {'n': 100, 'wer': 86.4, 'cer': 35.8, 'cer_nospace': 37.3, 'skel_cer': 31.3, 'latin_recall': None, 'rtf': 0.0041, 'p95_s': 0.03}
+   babble5_s2_svab {'n': 56, 'wer': 73.5, 'cer': 33.2, 'cer_nospace': 35.0, 'skel_cer': 26.5, 'latin_recall': 26.5, 'rtf': 0.0065, 'p95_s': 0.03}
+   babble0_s2_bank {'n': 100, 'wer': 111.4, 'cer': 69.5, 'cer_nospace': 72.6, 'skel_cer': 61.6, 'latin_recall': None, 'rtf': 0.0041, 'p95_s': 0.03}
+   babble0_s2_svab {'n': 56, 'wer': 101.4, 'cer': 62.1, 'cer_nospace': 65.5, 'skel_cer': 56.5, 'latin_recall': 5.3, 'rtf': 0.0065, 'p95_s': 0.03}
+>> results_curve.json omni_ctc hf-audio/omniasr-ctc-300m-v2
+## hf-audio/omniasr-ctc-300m-v2 326.0 M 767 MB
+   noise20_s0_bank {'n': 100, 'wer': 55.6, 'cer': 13.8, 'cer_nospace': 13.4, 'skel_cer': 9.0, 'latin_recall': None, 'rtf': 0.0049, 'p95_s': 0.04}
+   noise20_s0_svab {'n': 56, 'wer': 63.0, 'cer': 37.9, 'cer_nospace': 41.7, 'skel_cer': 9.0, 'latin_recall': 7.6, 'rtf': 0.0089, 'p95_s': 0.03}
+   noise10_s0_bank {'n': 100, 'wer': 57.6, 'cer': 14.9, 'cer_nospace': 14.7, 'skel_cer': 10.4, 'latin_recall': None, 'rtf': 0.004, 'p95_s': 0.03}
+   noise10_s0_svab {'n': 56, 'wer': 63.2, 'cer': 39.1, 'cer_nospace': 43.0, 'skel_cer': 13.3, 'latin_recall': 5.3, 'rtf': 0.0064, 'p95_s': 0.03}
+   noise5_s0_bank {'n': 100, 'wer': 63.7, 'cer': 18.9, 'cer_nospace': 19.3, 'skel_cer': 14.6, 'latin_recall': None, 'rtf': 0.0039, 'p95_s': 0.03}
+   noise5_s0_svab {'n': 56, 'wer': 73.1, 'cer': 42.8, 'cer_nospace': 46.8, 'skel_cer': 16.8, 'latin_recall': 4.5, 'rtf': 0.0063, 'p95_s': 0.03}
+   noise0_s0_bank {'n': 100, 'wer': 71.8, 'cer': 28.1, 'cer_nospace': 29.6, 'skel_cer': 21.8, 'latin_recall': None, 'rtf': 0.004, 'p95_s': 0.03}
+   noise0_s0_svab {'n': 56, 'wer': 79.4, 'cer': 49.4, 'cer_nospace': 53.1, 'skel_cer': 25.4, 'latin_recall': 3.8, 'rtf': 0.0065, 'p95_s': 0.03}
+   music20_s0_bank {'n': 100, 'wer': 54.8, 'cer': 13.3, 'cer_nospace': 12.7, 'skel_cer': 7.3, 'latin_recall': None, 'rtf': 0.004, 'p95_s': 0.03}
+   music20_s0_svab {'n': 56, 'wer': 61.8, 'cer': 38.3, 'cer_nospace': 42.3, 'skel_cer': 10.0, 'latin_recall': 6.8, 'rtf': 0.0065, 'p95_s': 0.03}
+   music10_s0_bank {'n': 100, 'wer': 60.7, 'cer': 16.7, 'cer_nospace': 16.8, 'skel_cer': 11.1, 'latin_recall': None, 'rtf': 0.0041, 'p95_s': 0.03}
+   music10_s0_svab {'n': 56, 'wer': 66.3, 'cer': 41.1, 'cer_nospace': 45.1, 'skel_cer': 12.8, 'latin_recall': 4.5, 'rtf': 0.0066, 'p95_s': 0.03}
+   music5_s0_bank {'n': 100, 'wer': 66.8, 'cer': 20.7, 'cer_nospace': 20.9, 'skel_cer': 15.8, 'latin_recall': None, 'rtf': 0.0041, 'p95_s': 0.03}
+   music5_s0_svab {'n': 56, 'wer': 71.2, 'cer': 44.1, 'cer_nospace': 48.3, 'skel_cer': 17.2, 'latin_recall': 6.8, 'rtf': 0.0066, 'p95_s': 0.03}
+   music0_s0_bank {'n': 100, 'wer': 77.9, 'cer': 34.8, 'cer_nospace': 36.4, 'skel_cer': 27.7, 'latin_recall': None, 'rtf': 0.0041, 'p95_s': 0.03}
+   music0_s0_svab {'n': 56, 'wer': 82.7, 'cer': 52.7, 'cer_nospace': 56.0, 'skel_cer': 30.6, 'latin_recall': 3.8, 'rtf': 0.0066, 'p95_s': 0.03}
+   babble20_s0_bank {'n': 100, 'wer': 56.3, 'cer': 15.1, 'cer_nospace': 15.1, 'skel_cer': 9.7, 'latin_recall': None, 'rtf': 0.0041, 'p95_s': 0.03}
+   babble20_s0_svab {'n': 56, 'wer': 63.5, 'cer': 38.3, 'cer_nospace': 41.9, 'skel_cer': 9.7, 'latin_recall': 6.8, 'rtf': 0.0069, 'p95_s': 0.03}
+   babble10_s0_bank {'n': 100, 'wer': 66.0, 'cer': 22.3, 'cer_nospace': 23.1, 'skel_cer': 19.0, 'latin_recall': None, 'rtf': 0.0042, 'p95_s': 0.03}
+   babble10_s0_svab {'n': 56, 'wer': 70.5, 'cer': 41.4, 'cer_nospace': 44.4, 'skel_cer': 14.1, 'latin_recall': 7.6, 'rtf': 0.0069, 'p95_s': 0.03}
+   babble5_s0_bank {'n': 100, 'wer': 83.4, 'cer': 39.5, 'cer_nospace': 42.1, 'skel_cer': 30.0, 'latin_recall': None, 'rtf': 0.0042, 'p95_s': 0.03}
+   babble5_s0_svab {'n': 56, 'wer': 82.0, 'cer': 49.5, 'cer_nospace': 52.9, 'skel_cer': 26.6, 'latin_recall': 7.6, 'rtf': 0.0069, 'p95_s': 0.03}
+   babble0_s0_bank {'n': 100, 'wer': 99.0, 'cer': 78.3, 'cer_nospace': 83.8, 'skel_cer': 59.5, 'latin_recall': None, 'rtf': 0.0042, 'p95_s': 0.03}
+   babble0_s0_svab {'n': 56, 'wer': 95.3, 'cer': 73.0, 'cer_nospace': 76.1, 'skel_cer': 55.6, 'latin_recall': 3.8, 'rtf': 0.0072, 'p95_s': 0.03}
+   noise20_s1_bank {'n': 100, 'wer': 54.7, 'cer': 12.3, 'cer_nospace': 11.7, 'skel_cer': 7.3, 'latin_recall': None, 'rtf': 0.0043, 'p95_s': 0.03}
+   noise20_s1_svab {'n': 56, 'wer': 60.2, 'cer': 37.3, 'cer_nospace': 41.3, 'skel_cer': 9.5, 'latin_recall': 7.6, 'rtf': 0.0072, 'p95_s': 0.03}
+   noise10_s1_bank {'n': 100, 'wer': 59.6, 'cer': 15.1, 'cer_nospace': 14.8, 'skel_cer': 9.3, 'latin_recall': None, 'rtf': 0.0042, 'p95_s': 0.03}
+   noise10_s1_svab {'n': 56, 'wer': 67.4, 'cer': 40.2, 'cer_nospace': 43.8, 'skel_cer': 13.7, 'latin_recall': 3.8, 'rtf': 0.0069, 'p95_s': 0.03}
+   noise5_s1_bank {'n': 100, 'wer': 64.6, 'cer': 20.4, 'cer_nospace': 20.9, 'skel_cer': 16.4, 'latin_recall': None, 'rtf': 0.0042, 'p95_s': 0.03}
+   noise5_s1_svab {'n': 56, 'wer': 71.0, 'cer': 42.0, 'cer_nospace': 45.5, 'skel_cer': 17.4, 'latin_recall': 6.1, 'rtf': 0.0069, 'p95_s': 0.03}
+   noise0_s1_bank {'n': 100, 'wer': 72.3, 'cer': 30.0, 'cer_nospace': 31.8, 'skel_cer': 22.5, 'latin_recall': None, 'rtf': 0.0042, 'p95_s': 0.03}
+   noise0_s1_svab {'n': 56, 'wer': 77.0, 'cer': 48.2, 'cer_nospace': 52.4, 'skel_cer': 22.4, 'latin_recall': 6.1, 'rtf': 0.0068, 'p95_s': 0.03}
+   music20_s1_bank {'n': 100, 'wer': 56.5, 'cer': 13.6, 'cer_nospace': 13.1, 'skel_cer': 8.0, 'latin_recall': None, 'rtf': 0.0042, 'p95_s': 0.03}
+   music20_s1_svab {'n': 56, 'wer': 62.1, 'cer': 38.3, 'cer_nospace': 42.1, 'skel_cer': 9.4, 'latin_recall': 8.3, 'rtf': 0.0067, 'p95_s': 0.03}
+   music10_s1_bank {'n': 100, 'wer': 60.2, 'cer': 16.2, 'cer_nospace': 16.1, 'skel_cer': 10.9, 'latin_recall': None, 'rtf': 0.0042, 'p95_s': 0.03}
+   music10_s1_svab {'n': 56, 'wer': 65.3, 'cer': 40.2, 'cer_nospace': 44.0, 'skel_cer': 12.9, 'latin_recall': 6.1, 'rtf': 0.0069, 'p95_s': 0.03}
+   music5_s1_bank {'n': 100, 'wer': 68.7, 'cer': 22.8, 'cer_nospace': 23.4, 'skel_cer': 18.0, 'latin_recall': None, 'rtf': 0.0042, 'p95_s': 0.03}
+   music5_s1_svab {'n': 56, 'wer': 71.7, 'cer': 44.7, 'cer_nospace': 48.4, 'skel_cer': 17.2, 'latin_recall': 4.5, 'rtf': 0.0068, 'p95_s': 0.03}
+   music0_s1_bank {'n': 100, 'wer': 80.8, 'cer': 41.3, 'cer_nospace': 43.6, 'skel_cer': 33.1, 'latin_recall': None, 'rtf': 0.0041, 'p95_s': 0.03}
+   music0_s1_svab {'n': 56, 'wer': 83.1, 'cer': 57.6, 'cer_nospace': 61.0, 'skel_cer': 34.5, 'latin_recall': 3.8, 'rtf': 0.0069, 'p95_s': 0.03}
+   babble20_s1_bank {'n': 100, 'wer': 56.2, 'cer': 15.0, 'cer_nospace': 14.9, 'skel_cer': 10.1, 'latin_recall': None, 'rtf': 0.0043, 'p95_s': 0.03}
+   babble20_s1_svab {'n': 56, 'wer': 61.1, 'cer': 37.7, 'cer_nospace': 41.5, 'skel_cer': 9.9, 'latin_recall': 10.6, 'rtf': 0.0067, 'p95_s': 0.03}
+   babble10_s1_bank {'n': 100, 'wer': 68.0, 'cer': 21.2, 'cer_nospace': 21.7, 'skel_cer': 16.1, 'latin_recall': None, 'rtf': 0.0041, 'p95_s': 0.03}
+   babble10_s1_svab {'n': 56, 'wer': 72.4, 'cer': 42.0, 'cer_nospace': 45.5, 'skel_cer': 13.8, 'latin_recall': 3.0, 'rtf': 0.0069, 'p95_s': 0.03}
+   babble5_s1_bank {'n': 100, 'wer': 83.7, 'cer': 41.2, 'cer_nospace': 43.6, 'skel_cer': 33.9, 'latin_recall': None, 'rtf': 0.0042, 'p95_s': 0.03}
+   babble5_s1_svab {'n': 56, 'wer': 80.3, 'cer': 51.4, 'cer_nospace': 55.6, 'skel_cer': 26.7, 'latin_recall': 3.8, 'rtf': 0.0067, 'p95_s': 0.03}
+   babble0_s1_bank {'n': 100, 'wer': 99.6, 'cer': 81.5, 'cer_nospace': 88.1, 'skel_cer': 64.4, 'latin_recall': None, 'rtf': 0.0042, 'p95_s': 0.03}
+   babble0_s1_svab {'n': 56, 'wer': 97.2, 'cer': 72.5, 'cer_nospace': 75.9, 'skel_cer': 53.3, 'latin_recall': 1.5, 'rtf': 0.0069, 'p95_s': 0.03}
+   noise20_s2_bank {'n': 100, 'wer': 56.4, 'cer': 13.7, 'cer_nospace': 13.2, 'skel_cer': 8.2, 'latin_recall': None, 'rtf': 0.0042, 'p95_s': 0.03}
+   noise20_s2_svab {'n': 56, 'wer': 60.7, 'cer': 38.1, 'cer_nospace': 42.3, 'skel_cer': 9.5, 'latin_recall': 9.1, 'rtf': 0.0067, 'p95_s': 0.03}
+   noise10_s2_bank {'n': 100, 'wer': 59.0, 'cer': 16.9, 'cer_nospace': 17.1, 'skel_cer': 11.8, 'latin_recall': None, 'rtf': 0.0042, 'p95_s': 0.03}
+   noise10_s2_svab {'n': 56, 'wer': 65.1, 'cer': 39.0, 'cer_nospace': 42.7, 'skel_cer': 11.0, 'latin_recall': 7.6, 'rtf': 0.0067, 'p95_s': 0.03}
+   noise5_s2_bank {'n': 100, 'wer': 63.0, 'cer': 18.7, 'cer_nospace': 19.0, 'skel_cer': 14.9, 'latin_recall': None, 'rtf': 0.0043, 'p95_s': 0.03}
+   noise5_s2_svab {'n': 56, 'wer': 74.9, 'cer': 45.3, 'cer_nospace': 49.2, 'skel_cer': 17.4, 'latin_recall': 5.3, 'rtf': 0.0068, 'p95_s': 0.03}
+   noise0_s2_bank {'n': 100, 'wer': 73.5, 'cer': 29.6, 'cer_nospace': 31.0, 'skel_cer': 23.0, 'latin_recall': None, 'rtf': 0.0042, 'p95_s': 0.03}
+   noise0_s2_svab {'n': 56, 'wer': 79.4, 'cer': 52.5, 'cer_nospace': 57.2, 'skel_cer': 27.4, 'latin_recall': 6.8, 'rtf': 0.0069, 'p95_s': 0.03}
+   music20_s2_bank {'n': 100, 'wer': 55.7, 'cer': 13.3, 'cer_nospace': 12.6, 'skel_cer': 8.3, 'latin_recall': None, 'rtf': 0.0042, 'p95_s': 0.03}
+   music20_s2_svab {'n': 56, 'wer': 60.9, 'cer': 38.1, 'cer_nospace': 42.0, 'skel_cer': 9.3, 'latin_recall': 9.1, 'rtf': 0.0068, 'p95_s': 0.03}
+   music10_s2_bank {'n': 100, 'wer': 61.2, 'cer': 16.5, 'cer_nospace': 16.4, 'skel_cer': 11.1, 'latin_recall': None, 'rtf': 0.0042, 'p95_s': 0.03}
+   music10_s2_svab {'n': 56, 'wer': 66.0, 'cer': 39.6, 'cer_nospace': 43.8, 'skel_cer': 12.6, 'latin_recall': 4.5, 'rtf': 0.0072, 'p95_s': 0.03}
+   music5_s2_bank {'n': 100, 'wer': 66.9, 'cer': 21.2, 'cer_nospace': 21.4, 'skel_cer': 15.4, 'latin_recall': None, 'rtf': 0.0043, 'p95_s': 0.03}
+   music5_s2_svab {'n': 56, 'wer': 71.7, 'cer': 45.9, 'cer_nospace': 50.2, 'skel_cer': 19.9, 'latin_recall': 4.5, 'rtf': 0.0071, 'p95_s': 0.03}
+   music0_s2_bank {'n': 100, 'wer': 81.8, 'cer': 42.6, 'cer_nospace': 45.3, 'skel_cer': 32.3, 'latin_recall': None, 'rtf': 0.0043, 'p95_s': 0.03}
+   music0_s2_svab {'n': 56, 'wer': 82.7, 'cer': 54.0, 'cer_nospace': 57.5, 'skel_cer': 32.2, 'latin_recall': 5.3, 'rtf': 0.0073, 'p95_s': 0.03}
+   babble20_s2_bank {'n': 100, 'wer': 57.0, 'cer': 13.5, 'cer_nospace': 13.2, 'skel_cer': 8.3, 'latin_recall': None, 'rtf': 0.0043, 'p95_s': 0.03}
+   babble20_s2_svab {'n': 56, 'wer': 63.7, 'cer': 38.9, 'cer_nospace': 42.4, 'skel_cer': 10.5, 'latin_recall': 7.6, 'rtf': 0.0072, 'p95_s': 0.03}
+   babble10_s2_bank {'n': 100, 'wer': 67.8, 'cer': 22.1, 'cer_nospace': 22.6, 'skel_cer': 17.6, 'latin_recall': None, 'rtf': 0.0042, 'p95_s': 0.03}
+   babble10_s2_svab {'n': 56, 'wer': 70.3, 'cer': 43.0, 'cer_nospace': 46.6, 'skel_cer': 17.2, 'latin_recall': 8.3, 'rtf': 0.0069, 'p95_s': 0.03}
+   babble5_s2_bank {'n': 100, 'wer': 83.6, 'cer': 40.3, 'cer_nospace': 42.9, 'skel_cer': 29.4, 'latin_recall': None, 'rtf': 0.0042, 'p95_s': 0.03}
+   babble5_s2_svab {'n': 56, 'wer': 77.3, 'cer': 49.2, 'cer_nospace': 52.5, 'skel_cer': 24.3, 'latin_recall': 3.8, 'rtf': 0.0069, 'p95_s': 0.03}
+   babble0_s2_bank {'n': 100, 'wer': 98.8, 'cer': 77.8, 'cer_nospace': 84.1, 'skel_cer': 61.2, 'latin_recall': None, 'rtf': 0.0042, 'p95_s': 0.03}
+   babble0_s2_svab {'n': 56, 'wer': 97.4, 'cer': 73.5, 'cer_nospace': 77.9, 'skel_cer': 54.4, 'latin_recall': 3.8, 'rtf': 0.007, 'p95_s': 0.03}
+>> results_curve.json ctc janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k
+## janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k 315.5 M 747 MB
+   noise20_s0_bank {'n': 100, 'wer': 32.1, 'cer': 7.0, 'cer_nospace': 6.5, 'skel_cer': 4.7, 'latin_recall': None, 'rtf': 0.0053, 'p95_s': 0.04}
+   noise20_s0_svab {'n': 56, 'wer': 55.3, 'cer': 42.9, 'cer_nospace': 48.2, 'skel_cer': 9.3, 'latin_recall': 0.0, 'rtf': 0.0106, 'p95_s': 0.04}
+   noise10_s0_bank {'n': 100, 'wer': 36.3, 'cer': 8.8, 'cer_nospace': 8.6, 'skel_cer': 6.3, 'latin_recall': None, 'rtf': 0.0041, 'p95_s': 0.03}
+   noise10_s0_svab {'n': 56, 'wer': 57.6, 'cer': 43.7, 'cer_nospace': 49.1, 'skel_cer': 11.2, 'latin_recall': 0.0, 'rtf': 0.0069, 'p95_s': 0.03}
+   noise5_s0_bank {'n': 100, 'wer': 41.8, 'cer': 11.6, 'cer_nospace': 11.8, 'skel_cer': 9.3, 'latin_recall': None, 'rtf': 0.0041, 'p95_s': 0.03}
+   noise5_s0_svab {'n': 56, 'wer': 67.4, 'cer': 48.9, 'cer_nospace': 54.4, 'skel_cer': 17.5, 'latin_recall': 0.0, 'rtf': 0.0068, 'p95_s': 0.03}
+   noise0_s0_bank {'n': 100, 'wer': 52.0, 'cer': 16.8, 'cer_nospace': 17.4, 'skel_cer': 15.2, 'latin_recall': None, 'rtf': 0.0041, 'p95_s': 0.03}
+   noise0_s0_svab {'n': 56, 'wer': 69.6, 'cer': 51.1, 'cer_nospace': 56.3, 'skel_cer': 24.9, 'latin_recall': 0.0, 'rtf': 0.0068, 'p95_s': 0.03}
+   music20_s0_bank {'n': 100, 'wer': 32.4, 'cer': 7.3, 'cer_nospace': 7.0, 'skel_cer': 4.6, 'latin_recall': None, 'rtf': 0.0041, 'p95_s': 0.03}
+   music20_s0_svab {'n': 56, 'wer': 54.8, 'cer': 42.9, 'cer_nospace': 48.3, 'skel_cer': 9.1, 'latin_recall': 0.0, 'rtf': 0.0068, 'p95_s': 0.03}
+   music10_s0_bank {'n': 100, 'wer': 37.6, 'cer': 9.2, 'cer_nospace': 9.0, 'skel_cer': 6.9, 'latin_recall': None, 'rtf': 0.0041, 'p95_s': 0.03}
+   music10_s0_svab {'n': 56, 'wer': 62.3, 'cer': 45.8, 'cer_nospace': 50.7, 'skel_cer': 11.6, 'latin_recall': 0.0, 'rtf': 0.0068, 'p95_s': 0.03}
+   music5_s0_bank {'n': 100, 'wer': 42.1, 'cer': 11.6, 'cer_nospace': 11.9, 'skel_cer': 9.2, 'latin_recall': None, 'rtf': 0.0042, 'p95_s': 0.03}
+   music5_s0_svab {'n': 56, 'wer': 63.7, 'cer': 48.7, 'cer_nospace': 54.0, 'skel_cer': 17.6, 'latin_recall': 0.0, 'rtf': 0.0069, 'p95_s': 0.03}
+   music0_s0_bank {'n': 100, 'wer': 61.5, 'cer': 22.2, 'cer_nospace': 23.2, 'skel_cer': 21.7, 'latin_recall': None, 'rtf': 0.0042, 'p95_s': 0.03}
+   music0_s0_svab {'n': 56, 'wer': 79.9, 'cer': 54.8, 'cer_nospace': 60.2, 'skel_cer': 26.4, 'latin_recall': 0.0, 'rtf': 0.0072, 'p95_s': 0.03}
+   babble20_s0_bank {'n': 100, 'wer': 33.1, 'cer': 7.5, 'cer_nospace': 7.3, 'skel_cer': 4.7, 'latin_recall': None, 'rtf': 0.0043, 'p95_s': 0.03}
+   babble20_s0_svab {'n': 56, 'wer': 55.3, 'cer': 42.8, 'cer_nospace': 48.0, 'skel_cer': 9.3, 'latin_recall': 0.0, 'rtf': 0.0067, 'p95_s': 0.03}
+   babble10_s0_bank {'n': 100, 'wer': 43.5, 'cer': 12.0, 'cer_nospace': 11.9, 'skel_cer': 9.3, 'latin_recall': None, 'rtf': 0.0043, 'p95_s': 0.03}
+   babble10_s0_svab {'n': 56, 'wer': 66.3, 'cer': 47.8, 'cer_nospace': 53.4, 'skel_cer': 14.3, 'latin_recall': 0.0, 'rtf': 0.007, 'p95_s': 0.03}
+   babble5_s0_bank {'n': 100, 'wer': 65.0, 'cer': 23.7, 'cer_nospace': 24.5, 'skel_cer': 21.3, 'latin_recall': None, 'rtf': 0.0043, 'p95_s': 0.03}
+   babble5_s0_svab {'n': 56, 'wer': 76.1, 'cer': 55.0, 'cer_nospace': 60.6, 'skel_cer': 28.7, 'latin_recall': 0.0, 'rtf': 0.0067, 'p95_s': 0.03}
+   babble0_s0_bank {'n': 100, 'wer': 92.9, 'cer': 53.6, 'cer_nospace': 55.9, 'skel_cer': 50.5, 'latin_recall': None, 'rtf': 0.0043, 'p95_s': 0.03}
+   babble0_s0_svab {'n': 56, 'wer': 93.9, 'cer': 67.5, 'cer_nospace': 72.5, 'skel_cer': 48.9, 'latin_recall': 0.0, 'rtf': 0.0068, 'p95_s': 0.03}
+   noise20_s1_bank {'n': 100, 'wer': 32.0, 'cer': 6.9, 'cer_nospace': 6.5, 'skel_cer': 4.5, 'latin_recall': None, 'rtf': 0.0043, 'p95_s': 0.03}
+   noise20_s1_svab {'n': 56, 'wer': 54.6, 'cer': 42.6, 'cer_nospace': 47.8, 'skel_cer': 9.0, 'latin_recall': 0.0, 'rtf': 0.007, 'p95_s': 0.03}
+   noise10_s1_bank {'n': 100, 'wer': 37.8, 'cer': 9.2, 'cer_nospace': 9.1, 'skel_cer': 7.0, 'latin_recall': None, 'rtf': 0.0042, 'p95_s': 0.03}
+   noise10_s1_svab {'n': 56, 'wer': 59.3, 'cer': 44.7, 'cer_nospace': 50.0, 'skel_cer': 12.5, 'latin_recall': 0.0, 'rtf': 0.0071, 'p95_s': 0.03}
+   noise5_s1_bank {'n': 100, 'wer': 41.4, 'cer': 11.3, 'cer_nospace': 11.5, 'skel_cer': 10.1, 'latin_recall': None, 'rtf': 0.0043, 'p95_s': 0.03}
+   noise5_s1_svab {'n': 56, 'wer': 64.4, 'cer': 46.0, 'cer_nospace': 51.4, 'skel_cer': 15.3, 'latin_recall': 0.0, 'rtf': 0.0068, 'p95_s': 0.03}
+   noise0_s1_bank {'n': 100, 'wer': 50.3, 'cer': 16.4, 'cer_nospace': 17.0, 'skel_cer': 15.5, 'latin_recall': None, 'rtf': 0.0043, 'p95_s': 0.03}
+   noise0_s1_svab {'n': 56, 'wer': 71.0, 'cer': 50.4, 'cer_nospace': 55.4, 'skel_cer': 22.7, 'latin_recall': 0.0, 'rtf': 0.007, 'p95_s': 0.03}
+   music20_s1_bank {'n': 100, 'wer': 32.3, 'cer': 7.3, 'cer_nospace': 6.9, 'skel_cer': 4.6, 'latin_recall': None, 'rtf': 0.0043, 'p95_s': 0.03}
+   music20_s1_svab {'n': 56, 'wer': 54.8, 'cer': 42.9, 'cer_nospace': 48.3, 'skel_cer': 8.5, 'latin_recall': 0.0, 'rtf': 0.0069, 'p95_s': 0.03}
+   music10_s1_bank {'n': 100, 'wer': 39.9, 'cer': 9.6, 'cer_nospace': 9.5, 'skel_cer': 7.5, 'latin_recall': None, 'rtf': 0.0043, 'p95_s': 0.03}
+   music10_s1_svab {'n': 56, 'wer': 59.3, 'cer': 44.8, 'cer_nospace': 50.1, 'skel_cer': 10.6, 'latin_recall': 0.0, 'rtf': 0.0069, 'p95_s': 0.03}
+   music5_s1_bank {'n': 100, 'wer': 45.1, 'cer': 12.7, 'cer_nospace': 13.1, 'skel_cer': 11.2, 'latin_recall': None, 'rtf': 0.0044, 'p95_s': 0.03}
+   music5_s1_svab {'n': 56, 'wer': 63.5, 'cer': 48.4, 'cer_nospace': 54.2, 'skel_cer': 17.2, 'latin_recall': 0.0, 'rtf': 0.007, 'p95_s': 0.03}
+   music0_s1_bank {'n': 100, 'wer': 60.5, 'cer': 24.0, 'cer_nospace': 24.9, 'skel_cer': 21.5, 'latin_recall': None, 'rtf': 0.0043, 'p95_s': 0.03}
+   music0_s1_svab {'n': 56, 'wer': 78.2, 'cer': 56.3, 'cer_nospace': 60.9, 'skel_cer': 30.4, 'latin_recall': 0.0, 'rtf': 0.0069, 'p95_s': 0.03}
+   babble20_s1_bank {'n': 100, 'wer': 33.6, 'cer': 7.6, 'cer_nospace': 7.3, 'skel_cer': 4.8, 'latin_recall': None, 'rtf': 0.0043, 'p95_s': 0.03}
+   babble20_s1_svab {'n': 56, 'wer': 55.7, 'cer': 43.6, 'cer_nospace': 49.1, 'skel_cer': 8.9, 'latin_recall': 0.0, 'rtf': 0.007, 'p95_s': 0.03}
+   babble10_s1_bank {'n': 100, 'wer': 45.9, 'cer': 12.7, 'cer_nospace': 12.7, 'skel_cer': 9.8, 'latin_recall': None, 'rtf': 0.0042, 'p95_s': 0.03}
+   babble10_s1_svab {'n': 56, 'wer': 64.4, 'cer': 46.8, 'cer_nospace': 52.2, 'skel_cer': 13.8, 'latin_recall': 0.0, 'rtf': 0.0072, 'p95_s': 0.03}
+   babble5_s1_bank {'n': 100, 'wer': 62.6, 'cer': 21.8, 'cer_nospace': 22.7, 'skel_cer': 20.1, 'latin_recall': None, 'rtf': 0.0043, 'p95_s': 0.03}
+   babble5_s1_svab {'n': 56, 'wer': 76.3, 'cer': 53.9, 'cer_nospace': 59.5, 'skel_cer': 25.1, 'latin_recall': 0.0, 'rtf': 0.0073, 'p95_s': 0.03}
+   babble0_s1_bank {'n': 100, 'wer': 93.2, 'cer': 55.6, 'cer_nospace': 58.3, 'skel_cer': 52.6, 'latin_recall': None, 'rtf': 0.0044, 'p95_s': 0.04}
+   babble0_s1_svab {'n': 56, 'wer': 93.9, 'cer': 69.0, 'cer_nospace': 74.1, 'skel_cer': 48.9, 'latin_recall': 0.0, 'rtf': 0.0072, 'p95_s': 0.03}
+   noise20_s2_bank {'n': 100, 'wer': 32.8, 'cer': 7.2, 'cer_nospace': 6.9, 'skel_cer': 4.6, 'latin_recall': None, 'rtf': 0.0044, 'p95_s': 0.03}
+   noise20_s2_svab {'n': 56, 'wer': 56.9, 'cer': 43.1, 'cer_nospace': 48.3, 'skel_cer': 9.5, 'latin_recall': 0.0, 'rtf': 0.007, 'p95_s': 0.03}
+   noise10_s2_bank {'n': 100, 'wer': 37.0, 'cer': 8.8, 'cer_nospace': 8.6, 'skel_cer': 6.7, 'latin_recall': None, 'rtf': 0.0044, 'p95_s': 0.03}
+   noise10_s2_svab {'n': 56, 'wer': 61.6, 'cer': 44.5, 'cer_nospace': 49.9, 'skel_cer': 11.6, 'latin_recall': 0.0, 'rtf': 0.0069, 'p95_s': 0.03}
+   noise5_s2_bank {'n': 100, 'wer': 40.2, 'cer': 10.9, 'cer_nospace': 11.0, 'skel_cer': 9.0, 'latin_recall': None, 'rtf': 0.0043, 'p95_s': 0.03}
+   noise5_s2_svab {'n': 56, 'wer': 64.6, 'cer': 48.2, 'cer_nospace': 53.6, 'skel_cer': 18.5, 'latin_recall': 0.0, 'rtf': 0.007, 'p95_s': 0.03}
+   noise0_s2_bank {'n': 100, 'wer': 48.6, 'cer': 15.9, 'cer_nospace': 16.2, 'skel_cer': 13.8, 'latin_recall': None, 'rtf': 0.0043, 'p95_s': 0.03}
+   noise0_s2_svab {'n': 56, 'wer': 71.4, 'cer': 53.0, 'cer_nospace': 58.5, 'skel_cer': 24.5, 'latin_recall': 0.0, 'rtf': 0.0068, 'p95_s': 0.03}
+   music20_s2_bank {'n': 100, 'wer': 33.4, 'cer': 7.6, 'cer_nospace': 7.3, 'skel_cer': 5.2, 'latin_recall': None, 'rtf': 0.0043, 'p95_s': 0.03}
+   music20_s2_svab {'n': 56, 'wer': 56.4, 'cer': 43.5, 'cer_nospace': 48.7, 'skel_cer': 9.3, 'latin_recall': 0.0, 'rtf': 0.007, 'p95_s': 0.03}
+   music10_s2_bank {'n': 100, 'wer': 36.9, 'cer': 8.9, 'cer_nospace': 8.9, 'skel_cer': 6.6, 'latin_recall': None, 'rtf': 0.0043, 'p95_s': 0.03}
+   music10_s2_svab {'n': 56, 'wer': 60.4, 'cer': 44.5, 'cer_nospace': 49.9, 'skel_cer': 11.2, 'latin_recall': 0.0, 'rtf': 0.0069, 'p95_s': 0.03}
+   music5_s2_bank {'n': 100, 'wer': 42.7, 'cer': 12.2, 'cer_nospace': 12.6, 'skel_cer': 10.8, 'latin_recall': None, 'rtf': 0.0043, 'p95_s': 0.03}
+   music5_s2_svab {'n': 56, 'wer': 66.3, 'cer': 49.3, 'cer_nospace': 54.7, 'skel_cer': 17.4, 'latin_recall': 0.0, 'rtf': 0.0069, 'p95_s': 0.03}
+   music0_s2_bank {'n': 100, 'wer': 62.9, 'cer': 24.9, 'cer_nospace': 25.9, 'skel_cer': 24.1, 'latin_recall': None, 'rtf': 0.0043, 'p95_s': 0.03}
+   music0_s2_svab {'n': 56, 'wer': 77.3, 'cer': 55.6, 'cer_nospace': 60.8, 'skel_cer': 29.3, 'latin_recall': 0.0, 'rtf': 0.0069, 'p95_s': 0.03}
+   babble20_s2_bank {'n': 100, 'wer': 32.8, 'cer': 7.7, 'cer_nospace': 7.4, 'skel_cer': 5.3, 'latin_recall': None, 'rtf': 0.0043, 'p95_s': 0.03}
+   babble20_s2_svab {'n': 56, 'wer': 55.7, 'cer': 43.5, 'cer_nospace': 48.9, 'skel_cer': 9.0, 'latin_recall': 0.0, 'rtf': 0.0069, 'p95_s': 0.03}
+   babble10_s2_bank {'n': 100, 'wer': 46.0, 'cer': 11.9, 'cer_nospace': 11.8, 'skel_cer': 9.6, 'latin_recall': None, 'rtf': 0.0043, 'p95_s': 0.03}
+   babble10_s2_svab {'n': 56, 'wer': 64.6, 'cer': 47.0, 'cer_nospace': 52.7, 'skel_cer': 13.2, 'latin_recall': 0.0, 'rtf': 0.0067, 'p95_s': 0.03}
+   babble5_s2_bank {'n': 100, 'wer': 62.0, 'cer': 22.0, 'cer_nospace': 23.0, 'skel_cer': 20.9, 'latin_recall': None, 'rtf': 0.0043, 'p95_s': 0.03}
+   babble5_s2_svab {'n': 56, 'wer': 73.8, 'cer': 52.9, 'cer_nospace': 58.2, 'skel_cer': 22.7, 'latin_recall': 0.0, 'rtf': 0.0069, 'p95_s': 0.03}
+   babble0_s2_bank {'n': 100, 'wer': 93.4, 'cer': 53.1, 'cer_nospace': 55.2, 'skel_cer': 48.8, 'latin_recall': None, 'rtf': 0.0043, 'p95_s': 0.03}
+   babble0_s2_svab {'n': 56, 'wer': 95.8, 'cer': 69.2, 'cer_nospace': 74.1, 'skel_cer': 49.7, 'latin_recall': 0.0, 'rtf': 0.0068, 'p95_s': 0.03}
+>> results_curve.json ctc TriLinSL/w2v-bert-2.0-sinhala-30h
+## TriLinSL/w2v-bert-2.0-sinhala-30h 605.8 M 1226 MB
+   noise20_s0_bank {'n': 100, 'wer': 31.1, 'cer': 6.2, 'cer_nospace': 5.9, 'skel_cer': 2.8, 'latin_recall': None, 'rtf': 0.0298, 'p95_s': 0.28}
+   noise20_s0_svab {'n': 56, 'wer': 58.1, 'cer': 39.8, 'cer_nospace': 44.7, 'skel_cer': 11.2, 'latin_recall': 0.0, 'rtf': 0.0664, 'p95_s': 0.25}
+   noise10_s0_bank {'n': 100, 'wer': 35.8, 'cer': 7.5, 'cer_nospace': 7.2, 'skel_cer': 4.4, 'latin_recall': None, 'rtf': 0.0144, 'p95_s': 0.14}
+   noise10_s0_svab {'n': 56, 'wer': 64.4, 'cer': 41.5, 'cer_nospace': 46.4, 'skel_cer': 14.5, 'latin_recall': 0.0, 'rtf': 0.0275, 'p95_s': 0.1}
+   noise5_s0_bank {'n': 100, 'wer': 37.5, 'cer': 8.6, 'cer_nospace': 8.4, 'skel_cer': 6.4, 'latin_recall': None, 'rtf': 0.0146, 'p95_s': 0.15}
+   noise5_s0_svab {'n': 56, 'wer': 67.4, 'cer': 44.1, 'cer_nospace': 49.1, 'skel_cer': 17.5, 'latin_recall': 0.0, 'rtf': 0.027, 'p95_s': 0.11}
+   noise0_s0_bank {'n': 100, 'wer': 43.5, 'cer': 11.6, 'cer_nospace': 11.7, 'skel_cer': 9.0, 'latin_recall': None, 'rtf': 0.015, 'p95_s': 0.15}
+   noise0_s0_svab {'n': 56, 'wer': 71.2, 'cer': 46.7, 'cer_nospace': 51.5, 'skel_cer': 25.2, 'latin_recall': 0.0, 'rtf': 0.0293, 'p95_s': 0.11}
+   music20_s0_bank {'n': 100, 'wer': 32.7, 'cer': 6.3, 'cer_nospace': 5.9, 'skel_cer': 3.1, 'latin_recall': None, 'rtf': 0.0147, 'p95_s': 0.15}
+   music20_s0_svab {'n': 56, 'wer': 58.8, 'cer': 39.9, 'cer_nospace': 45.1, 'skel_cer': 10.9, 'latin_recall': 0.0, 'rtf': 0.0239, 'p95_s': 0.1}
+   music10_s0_bank {'n': 100, 'wer': 36.4, 'cer': 7.6, 'cer_nospace': 7.3, 'skel_cer': 4.7, 'latin_recall': None, 'rtf': 0.0147, 'p95_s': 0.15}
+   music10_s0_svab {'n': 56, 'wer': 65.6, 'cer': 42.6, 'cer_nospace': 47.6, 'skel_cer': 12.0, 'latin_recall': 0.0, 'rtf': 0.0275, 'p95_s': 0.11}
+   music5_s0_bank {'n': 100, 'wer': 37.9, 'cer': 8.9, 'cer_nospace': 8.7, 'skel_cer': 6.0, 'latin_recall': None, 'rtf': 0.015, 'p95_s': 0.15}
+   music5_s0_svab {'n': 56, 'wer': 64.4, 'cer': 43.4, 'cer_nospace': 48.6, 'skel_cer': 15.6, 'latin_recall': 0.0, 'rtf': 0.0293, 'p95_s': 0.12}
+   music0_s0_bank {'n': 100, 'wer': 48.9, 'cer': 14.5, 'cer_nospace': 14.5, 'skel_cer': 12.8, 'latin_recall': None, 'rtf': 0.0152, 'p95_s': 0.17}
+   music0_s0_svab {'n': 56, 'wer': 71.9, 'cer': 46.6, 'cer_nospace': 51.5, 'skel_cer': 22.8, 'latin_recall': 0.0, 'rtf': 0.0294, 'p95_s': 0.16}
+   babble20_s0_bank {'n': 100, 'wer': 34.1, 'cer': 7.0, 'cer_nospace': 6.6, 'skel_cer': 3.9, 'latin_recall': None, 'rtf': 0.0141, 'p95_s': 0.14}
+   babble20_s0_svab {'n': 56, 'wer': 61.1, 'cer': 40.3, 'cer_nospace': 45.2, 'skel_cer': 11.3, 'latin_recall': 0.0, 'rtf': 0.0291, 'p95_s': 0.12}
+   babble10_s0_bank {'n': 100, 'wer': 42.0, 'cer': 9.8, 'cer_nospace': 9.4, 'skel_cer': 7.0, 'latin_recall': None, 'rtf': 0.0144, 'p95_s': 0.15}
+   babble10_s0_svab {'n': 56, 'wer': 66.5, 'cer': 42.5, 'cer_nospace': 47.1, 'skel_cer': 14.9, 'latin_recall': 0.0, 'rtf': 0.0307, 'p95_s': 0.16}
+   babble5_s0_bank {'n': 100, 'wer': 53.1, 'cer': 15.0, 'cer_nospace': 14.9, 'skel_cer': 12.5, 'latin_recall': None, 'rtf': 0.0154, 'p95_s': 0.16}
+   babble5_s0_svab {'n': 56, 'wer': 73.3, 'cer': 49.1, 'cer_nospace': 53.8, 'skel_cer': 26.3, 'latin_recall': 0.0, 'rtf': 0.0295, 'p95_s': 0.12}
+   babble0_s0_bank {'n': 100, 'wer': 80.0, 'cer': 37.8, 'cer_nospace': 37.7, 'skel_cer': 36.3, 'latin_recall': None, 'rtf': 0.0147, 'p95_s': 0.13}
+   babble0_s0_svab {'n': 56, 'wer': 88.3, 'cer': 60.4, 'cer_nospace': 63.3, 'skel_cer': 43.4, 'latin_recall': 0.0, 'rtf': 0.0305, 'p95_s': 0.17}
+   noise20_s1_bank {'n': 100, 'wer': 33.0, 'cer': 6.5, 'cer_nospace': 6.2, 'skel_cer': 3.3, 'latin_recall': None, 'rtf': 0.0146, 'p95_s': 0.13}
+   noise20_s1_svab {'n': 56, 'wer': 60.9, 'cer': 40.0, 'cer_nospace': 44.8, 'skel_cer': 11.4, 'latin_recall': 0.0, 'rtf': 0.0261, 'p95_s': 0.11}
+   noise10_s1_bank {'n': 100, 'wer': 34.2, 'cer': 7.2, 'cer_nospace': 6.9, 'skel_cer': 4.5, 'latin_recall': None, 'rtf': 0.0139, 'p95_s': 0.15}
+   noise10_s1_svab {'n': 56, 'wer': 63.0, 'cer': 41.4, 'cer_nospace': 46.5, 'skel_cer': 13.1, 'latin_recall': 0.0, 'rtf': 0.0225, 'p95_s': 0.09}
+   noise5_s1_bank {'n': 100, 'wer': 37.6, 'cer': 8.5, 'cer_nospace': 8.2, 'skel_cer': 5.9, 'latin_recall': None, 'rtf': 0.0142, 'p95_s': 0.15}
+   noise5_s1_svab {'n': 56, 'wer': 65.6, 'cer': 42.7, 'cer_nospace': 47.4, 'skel_cer': 15.8, 'latin_recall': 0.0, 'rtf': 0.0229, 'p95_s': 0.1}
+   noise0_s1_bank {'n': 100, 'wer': 42.0, 'cer': 11.5, 'cer_nospace': 11.7, 'skel_cer': 9.7, 'latin_recall': None, 'rtf': 0.0138, 'p95_s': 0.15}
+   noise0_s1_svab {'n': 56, 'wer': 71.7, 'cer': 45.6, 'cer_nospace': 50.2, 'skel_cer': 19.5, 'latin_recall': 0.0, 'rtf': 0.0225, 'p95_s': 0.09}
+   music20_s1_bank {'n': 100, 'wer': 33.0, 'cer': 6.4, 'cer_nospace': 6.1, 'skel_cer': 3.5, 'latin_recall': None, 'rtf': 0.014, 'p95_s': 0.15}
+   music20_s1_svab {'n': 56, 'wer': 60.9, 'cer': 40.1, 'cer_nospace': 45.1, 'skel_cer': 10.8, 'latin_recall': 0.0, 'rtf': 0.0222, 'p95_s': 0.1}
+   music10_s1_bank {'n': 100, 'wer': 36.5, 'cer': 7.7, 'cer_nospace': 7.4, 'skel_cer': 4.7, 'latin_recall': None, 'rtf': 0.0142, 'p95_s': 0.15}
+   music10_s1_svab {'n': 56, 'wer': 61.1, 'cer': 41.3, 'cer_nospace': 46.3, 'skel_cer': 12.8, 'latin_recall': 0.0, 'rtf': 0.0227, 'p95_s': 0.1}
+   music5_s1_bank {'n': 100, 'wer': 38.9, 'cer': 9.3, 'cer_nospace': 9.2, 'skel_cer': 7.4, 'latin_recall': None, 'rtf': 0.0139, 'p95_s': 0.15}
+   music5_s1_svab {'n': 56, 'wer': 65.8, 'cer': 42.8, 'cer_nospace': 47.7, 'skel_cer': 14.8, 'latin_recall': 0.0, 'rtf': 0.0219, 'p95_s': 0.09}
+   music0_s1_bank {'n': 100, 'wer': 50.8, 'cer': 15.4, 'cer_nospace': 15.1, 'skel_cer': 13.0, 'latin_recall': None, 'rtf': 0.014, 'p95_s': 0.16}
+   music0_s1_svab {'n': 56, 'wer': 73.1, 'cer': 48.1, 'cer_nospace': 53.0, 'skel_cer': 22.4, 'latin_recall': 0.0, 'rtf': 0.0225, 'p95_s': 0.09}
+   babble20_s1_bank {'n': 100, 'wer': 34.9, 'cer': 7.1, 'cer_nospace': 6.7, 'skel_cer': 3.9, 'latin_recall': None, 'rtf': 0.0138, 'p95_s': 0.15}
+   babble20_s1_svab {'n': 56, 'wer': 60.0, 'cer': 39.9, 'cer_nospace': 44.6, 'skel_cer': 11.6, 'latin_recall': 0.0, 'rtf': 0.0219, 'p95_s': 0.09}
+   babble10_s1_bank {'n': 100, 'wer': 43.5, 'cer': 10.1, 'cer_nospace': 9.9, 'skel_cer': 7.4, 'latin_recall': None, 'rtf': 0.0141, 'p95_s': 0.15}
+   babble10_s1_svab {'n': 56, 'wer': 65.1, 'cer': 42.0, 'cer_nospace': 47.0, 'skel_cer': 13.7, 'latin_recall': 0.0, 'rtf': 0.0224, 'p95_s': 0.09}
+   babble5_s1_bank {'n': 100, 'wer': 56.7, 'cer': 15.9, 'cer_nospace': 15.5, 'skel_cer': 14.2, 'latin_recall': None, 'rtf': 0.0139, 'p95_s': 0.15}
+   babble5_s1_svab {'n': 56, 'wer': 73.1, 'cer': 48.5, 'cer_nospace': 53.2, 'skel_cer': 24.1, 'latin_recall': 0.0, 'rtf': 0.023, 'p95_s': 0.1}
+   babble0_s1_bank {'n': 100, 'wer': 81.4, 'cer': 38.5, 'cer_nospace': 38.1, 'skel_cer': 37.5, 'latin_recall': None, 'rtf': 0.014, 'p95_s': 0.15}
+   babble0_s1_svab {'n': 56, 'wer': 86.2, 'cer': 59.6, 'cer_nospace': 62.6, 'skel_cer': 44.6, 'latin_recall': 0.0, 'rtf': 0.0229, 'p95_s': 0.09}
+   noise20_s2_bank {'n': 100, 'wer': 32.4, 'cer': 6.5, 'cer_nospace': 6.2, 'skel_cer': 3.6, 'latin_recall': None, 'rtf': 0.014, 'p95_s': 0.15}
+   noise20_s2_svab {'n': 56, 'wer': 59.7, 'cer': 40.2, 'cer_nospace': 45.4, 'skel_cer': 10.6, 'latin_recall': 0.0, 'rtf': 0.0232, 'p95_s': 0.1}
+   noise10_s2_bank {'n': 100, 'wer': 34.6, 'cer': 7.4, 'cer_nospace': 7.1, 'skel_cer': 4.0, 'latin_recall': None, 'rtf': 0.0141, 'p95_s': 0.15}
+   noise10_s2_svab {'n': 56, 'wer': 63.5, 'cer': 41.2, 'cer_nospace': 46.3, 'skel_cer': 13.0, 'latin_recall': 0.0, 'rtf': 0.0218, 'p95_s': 0.09}
+   noise5_s2_bank {'n': 100, 'wer': 39.0, 'cer': 9.0, 'cer_nospace': 8.8, 'skel_cer': 6.4, 'latin_recall': None, 'rtf': 0.0139, 'p95_s': 0.16}
+   noise5_s2_svab {'n': 56, 'wer': 67.2, 'cer': 44.1, 'cer_nospace': 49.0, 'skel_cer': 17.2, 'latin_recall': 0.0, 'rtf': 0.0222, 'p95_s': 0.09}
+   noise0_s2_bank {'n': 100, 'wer': 43.3, 'cer': 11.7, 'cer_nospace': 11.8, 'skel_cer': 9.3, 'latin_recall': None, 'rtf': 0.0136, 'p95_s': 0.15}
+   noise0_s2_svab {'n': 56, 'wer': 72.1, 'cer': 47.9, 'cer_nospace': 52.4, 'skel_cer': 24.2, 'latin_recall': 0.0, 'rtf': 0.0219, 'p95_s': 0.09}
+   music20_s2_bank {'n': 100, 'wer': 32.2, 'cer': 6.3, 'cer_nospace': 5.9, 'skel_cer': 3.1, 'latin_recall': None, 'rtf': 0.014, 'p95_s': 0.14}
+   music20_s2_svab {'n': 56, 'wer': 59.5, 'cer': 40.0, 'cer_nospace': 44.9, 'skel_cer': 11.4, 'latin_recall': 0.0, 'rtf': 0.0229, 'p95_s': 0.1}
+   music10_s2_bank {'n': 100, 'wer': 35.4, 'cer': 7.7, 'cer_nospace': 7.4, 'skel_cer': 4.8, 'latin_recall': None, 'rtf': 0.014, 'p95_s': 0.14}
+   music10_s2_svab {'n': 56, 'wer': 60.7, 'cer': 40.4, 'cer_nospace': 45.7, 'skel_cer': 11.2, 'latin_recall': 0.0, 'rtf': 0.0228, 'p95_s': 0.09}
+   music5_s2_bank {'n': 100, 'wer': 38.5, 'cer': 8.9, 'cer_nospace': 8.9, 'skel_cer': 6.0, 'latin_recall': None, 'rtf': 0.0137, 'p95_s': 0.14}
+   music5_s2_svab {'n': 56, 'wer': 66.0, 'cer': 43.9, 'cer_nospace': 48.5, 'skel_cer': 16.4, 'latin_recall': 0.0, 'rtf': 0.0226, 'p95_s': 0.1}
+   music0_s2_bank {'n': 100, 'wer': 51.4, 'cer': 16.0, 'cer_nospace': 15.9, 'skel_cer': 13.6, 'latin_recall': None, 'rtf': 0.0146, 'p95_s': 0.15}
+   music0_s2_svab {'n': 56, 'wer': 72.4, 'cer': 47.1, 'cer_nospace': 51.2, 'skel_cer': 23.1, 'latin_recall': 1.5, 'rtf': 0.0264, 'p95_s': 0.14}
+   babble20_s2_bank {'n': 100, 'wer': 33.2, 'cer': 7.0, 'cer_nospace': 6.5, 'skel_cer': 3.6, 'latin_recall': None, 'rtf': 0.0144, 'p95_s': 0.12}
+   babble20_s2_svab {'n': 56, 'wer': 61.4, 'cer': 40.2, 'cer_nospace': 45.1, 'skel_cer': 12.2, 'latin_recall': 0.0, 'rtf': 0.0304, 'p95_s': 0.14}
+   babble10_s2_bank {'n': 100, 'wer': 42.3, 'cer': 9.8, 'cer_nospace': 9.4, 'skel_cer': 6.9, 'latin_recall': None, 'rtf': 0.0146, 'p95_s': 0.13}
+   babble10_s2_svab {'n': 56, 'wer': 68.1, 'cer': 43.6, 'cer_nospace': 48.4, 'skel_cer': 16.1, 'latin_recall': 0.0, 'rtf': 0.0307, 'p95_s': 0.16}
+   babble5_s2_bank {'n': 100, 'wer': 54.2, 'cer': 15.6, 'cer_nospace': 15.4, 'skel_cer': 13.6, 'latin_recall': None, 'rtf': 0.0141, 'p95_s': 0.14}
+   babble5_s2_svab {'n': 56, 'wer': 71.7, 'cer': 47.1, 'cer_nospace': 51.9, 'skel_cer': 22.5, 'latin_recall': 0.0, 'rtf': 0.0291, 'p95_s': 0.16}
+   babble0_s2_bank {'n': 100, 'wer': 78.7, 'cer': 37.7, 'cer_nospace': 37.6, 'skel_cer': 35.8, 'latin_recall': None, 'rtf': 0.0141, 'p95_s': 0.11}
+   babble0_s2_svab {'n': 56, 'wer': 89.7, 'cer': 60.2, 'cer_nospace': 63.4, 'skel_cer': 43.1, 'latin_recall': 0.0, 'rtf': 0.0301, 'p95_s': 0.16}
+>> results_curve.json whisper_lora SPEAK-ASR/whisper-si-exp-10-medium-all SPEAK-ASR/whisper-si-exp-10-medium-all openai/whisper-medium
+## SPEAK-ASR/whisper-si-exp-10-medium-all 763.9 M 1629 MB
+   noise20_s0_bank {'n': 100, 'wer': 28.0, 'cer': 6.6, 'cer_nospace': 6.5, 'skel_cer': 4.8, 'latin_recall': None, 'rtf': 0.1935, 'p95_s': 1.84}
+   noise20_s0_svab {'n': 56, 'wer': 31.6, 'cer': 20.5, 'cer_nospace': 22.8, 'skel_cer': 4.9, 'latin_recall': 53.0, 'rtf': 0.2839, 'p95_s': 1.22}
+   noise10_s0_bank {'n': 100, 'wer': 31.4, 'cer': 9.0, 'cer_nospace': 9.2, 'skel_cer': 6.4, 'latin_recall': None, 'rtf': 0.1877, 'p95_s': 1.75}
+   noise10_s0_svab {'n': 56, 'wer': 33.3, 'cer': 20.4, 'cer_nospace': 22.6, 'skel_cer': 6.6, 'latin_recall': 50.8, 'rtf': 0.2631, 'p95_s': 1.12}
+   noise5_s0_bank {'n': 100, 'wer': 34.7, 'cer': 9.9, 'cer_nospace': 10.2, 'skel_cer': 8.7, 'latin_recall': None, 'rtf': 0.1846, 'p95_s': 1.68}
+   noise5_s0_svab {'n': 56, 'wer': 40.5, 'cer': 22.3, 'cer_nospace': 24.6, 'skel_cer': 11.7, 'latin_recall': 50.8, 'rtf': 0.2482, 'p95_s': 1.04}
+   noise0_s0_bank {'n': 100, 'wer': 42.2, 'cer': 15.0, 'cer_nospace': 15.8, 'skel_cer': 13.7, 'latin_recall': None, 'rtf': 0.1953, 'p95_s': 1.86}
+   noise0_s0_svab {'n': 56, 'wer': 55.5, 'cer': 33.9, 'cer_nospace': 36.6, 'skel_cer': 21.7, 'latin_recall': 34.1, 'rtf': 0.2799, 'p95_s': 1.21}
+   music20_s0_bank {'n': 100, 'wer': 28.1, 'cer': 7.1, 'cer_nospace': 7.1, 'skel_cer': 4.9, 'latin_recall': None, 'rtf': 0.1758, 'p95_s': 1.66}
+   music20_s0_svab {'n': 56, 'wer': 31.4, 'cer': 19.2, 'cer_nospace': 21.3, 'skel_cer': 5.0, 'latin_recall': 56.1, 'rtf': 0.2441, 'p95_s': 1.1}
+   music10_s0_bank {'n': 100, 'wer': 31.7, 'cer': 8.6, 'cer_nospace': 8.7, 'skel_cer': 6.6, 'latin_recall': None, 'rtf': 0.1791, 'p95_s': 1.64}
+   music10_s0_svab {'n': 56, 'wer': 33.0, 'cer': 21.5, 'cer_nospace': 23.9, 'skel_cer': 5.9, 'latin_recall': 50.0, 'rtf': 0.2506, 'p95_s': 1.09}
+   music5_s0_bank {'n': 100, 'wer': 33.3, 'cer': 10.2, 'cer_nospace': 10.5, 'skel_cer': 8.5, 'latin_recall': None, 'rtf': 0.1792, 'p95_s': 1.67}
+   music5_s0_svab {'n': 56, 'wer': 35.1, 'cer': 21.6, 'cer_nospace': 23.9, 'skel_cer': 9.4, 'latin_recall': 55.3, 'rtf': 0.2437, 'p95_s': 1.04}
+   music0_s0_bank {'n': 100, 'wer': 47.9, 'cer': 17.9, 'cer_nospace': 18.9, 'skel_cer': 16.4, 'latin_recall': None, 'rtf': 0.1811, 'p95_s': 1.67}
+   music0_s0_svab {'n': 56, 'wer': 51.5, 'cer': 30.2, 'cer_nospace': 32.5, 'skel_cer': 18.1, 'latin_recall': 38.6, 'rtf': 0.2454, 'p95_s': 1.07}
+   babble20_s0_bank {'n': 100, 'wer': 30.4, 'cer': 7.6, 'cer_nospace': 7.7, 'skel_cer': 5.6, 'latin_recall': None, 'rtf': 0.1787, 'p95_s': 1.65}
+   babble20_s0_svab {'n': 56, 'wer': 36.5, 'cer': 23.0, 'cer_nospace': 25.5, 'skel_cer': 6.3, 'latin_recall': 44.7, 'rtf': 0.252, 'p95_s': 1.07}
+   babble10_s0_bank {'n': 100, 'wer': 38.7, 'cer': 13.0, 'cer_nospace': 13.5, 'skel_cer': 10.5, 'latin_recall': None, 'rtf': 0.1748, 'p95_s': 1.62}
+   babble10_s0_svab {'n': 56, 'wer': 41.7, 'cer': 24.9, 'cer_nospace': 27.7, 'skel_cer': 9.9, 'latin_recall': 44.7, 'rtf': 0.2458, 'p95_s': 1.05}
+   babble5_s0_bank {'n': 100, 'wer': 58.1, 'cer': 24.2, 'cer_nospace': 25.5, 'skel_cer': 22.0, 'latin_recall': None, 'rtf': 0.1745, 'p95_s': 1.63}
+   babble5_s0_svab {'n': 56, 'wer': 57.6, 'cer': 35.1, 'cer_nospace': 38.0, 'skel_cer': 23.3, 'latin_recall': 37.1, 'rtf': 0.2448, 'p95_s': 1.03}
+   babble0_s0_bank {'n': 100, 'wer': 86.8, 'cer': 53.3, 'cer_nospace': 55.4, 'skel_cer': 49.3, 'latin_recall': None, 'rtf': 0.1603, 'p95_s': 1.65}
+   babble0_s0_svab {'n': 56, 'wer': 80.3, 'cer': 56.0, 'cer_nospace': 58.9, 'skel_cer': 45.1, 'latin_recall': 20.5, 'rtf': 0.2106, 'p95_s': 0.95}
+   noise20_s1_bank {'n': 100, 'wer': 27.9, 'cer': 6.7, 'cer_nospace': 6.6, 'skel_cer': 4.2, 'latin_recall': None, 'rtf': 0.1777, 'p95_s': 1.65}
+   noise20_s1_svab {'n': 56, 'wer': 33.5, 'cer': 21.8, 'cer_nospace': 24.2, 'skel_cer': 5.4, 'latin_recall': 47.0, 'rtf': 0.2537, 'p95_s': 1.08}
+   noise10_s1_bank {'n': 100, 'wer': 33.2, 'cer': 9.0, 'cer_nospace': 9.2, 'skel_cer': 7.5, 'latin_recall': None, 'rtf': 0.1796, 'p95_s': 1.66}
+   noise10_s1_svab {'n': 56, 'wer': 37.5, 'cer': 23.6, 'cer_nospace': 26.2, 'skel_cer': 7.8, 'latin_recall': 47.0, 'rtf': 0.2513, 'p95_s': 1.13}
+   noise5_s1_bank {'n': 100, 'wer': 35.2, 'cer': 10.9, 'cer_nospace': 11.4, 'skel_cer': 9.6, 'latin_recall': None, 'rtf': 0.177, 'p95_s': 1.65}
+   noise5_s1_svab {'n': 56, 'wer': 40.0, 'cer': 23.6, 'cer_nospace': 26.2, 'skel_cer': 11.5, 'latin_recall': 50.8, 'rtf': 0.2481, 'p95_s': 1.06}
+   noise0_s1_bank {'n': 100, 'wer': 42.9, 'cer': 15.6, 'cer_nospace': 16.6, 'skel_cer': 14.2, 'latin_recall': None, 'rtf': 0.178, 'p95_s': 1.67}
+   noise0_s1_svab {'n': 56, 'wer': 44.5, 'cer': 27.9, 'cer_nospace': 30.9, 'skel_cer': 14.8, 'latin_recall': 40.2, 'rtf': 0.2547, 'p95_s': 1.15}
+   music20_s1_bank {'n': 100, 'wer': 28.4, 'cer': 7.1, 'cer_nospace': 7.2, 'skel_cer': 4.8, 'latin_recall': None, 'rtf': 0.1776, 'p95_s': 1.67}
+   music20_s1_svab {'n': 56, 'wer': 31.6, 'cer': 20.9, 'cer_nospace': 23.2, 'skel_cer': 4.5, 'latin_recall': 49.2, 'rtf': 0.2561, 'p95_s': 1.13}
+   music10_s1_bank {'n': 100, 'wer': 33.1, 'cer': 8.4, 'cer_nospace': 8.3, 'skel_cer': 6.7, 'latin_recall': None, 'rtf': 0.1775, 'p95_s': 1.66}
+   music10_s1_svab {'n': 56, 'wer': 34.2, 'cer': 21.0, 'cer_nospace': 23.4, 'skel_cer': 5.8, 'latin_recall': 55.3, 'rtf': 0.2485, 'p95_s': 1.05}
+   music5_s1_bank {'n': 100, 'wer': 38.2, 'cer': 11.3, 'cer_nospace': 11.8, 'skel_cer': 9.7, 'latin_recall': None, 'rtf': 0.1808, 'p95_s': 1.65}
+   music5_s1_svab {'n': 56, 'wer': 36.5, 'cer': 21.4, 'cer_nospace': 23.6, 'skel_cer': 9.0, 'latin_recall': 49.2, 'rtf': 0.2496, 'p95_s': 1.14}
+   music0_s1_bank {'n': 100, 'wer': 51.2, 'cer': 18.8, 'cer_nospace': 19.8, 'skel_cer': 17.5, 'latin_recall': None, 'rtf': 0.1793, 'p95_s': 1.72}
+   music0_s1_svab {'n': 56, 'wer': 48.2, 'cer': 28.9, 'cer_nospace': 31.5, 'skel_cer': 18.0, 'latin_recall': 51.5, 'rtf': 0.2448, 'p95_s': 1.07}
+   babble20_s1_bank {'n': 100, 'wer': 33.2, 'cer': 8.8, 'cer_nospace': 9.0, 'skel_cer': 6.4, 'latin_recall': None, 'rtf': 0.1801, 'p95_s': 1.68}
+   babble20_s1_svab {'n': 56, 'wer': 34.4, 'cer': 22.4, 'cer_nospace': 24.6, 'skel_cer': 5.5, 'latin_recall': 50.8, 'rtf': 0.2595, 'p95_s': 1.11}
+   babble10_s1_bank {'n': 100, 'wer': 40.7, 'cer': 13.7, 'cer_nospace': 14.4, 'skel_cer': 11.7, 'latin_recall': None, 'rtf': 0.1805, 'p95_s': 1.72}
+   babble10_s1_svab {'n': 56, 'wer': 39.1, 'cer': 22.2, 'cer_nospace': 24.4, 'skel_cer': 8.6, 'latin_recall': 50.0, 'rtf': 0.2564, 'p95_s': 1.06}
+   babble5_s1_bank {'n': 100, 'wer': 57.7, 'cer': 23.3, 'cer_nospace': 24.5, 'skel_cer': 19.6, 'latin_recall': None, 'rtf': 0.1835, 'p95_s': 1.72}
+   babble5_s1_svab {'n': 56, 'wer': 55.3, 'cer': 32.6, 'cer_nospace': 35.2, 'skel_cer': 21.6, 'latin_recall': 37.9, 'rtf': 0.2381, 'p95_s': 1.0}
+   babble0_s1_bank {'n': 100, 'wer': 87.5, 'cer': 54.4, 'cer_nospace': 56.8, 'skel_cer': 49.9, 'latin_recall': None, 'rtf': 0.1656, 'p95_s': 1.7}
+   babble0_s1_svab {'n': 56, 'wer': 82.9, 'cer': 55.7, 'cer_nospace': 58.9, 'skel_cer': 47.3, 'latin_recall': 18.2, 'rtf': 0.2173, 'p95_s': 1.04}
+   noise20_s2_bank {'n': 100, 'wer': 28.3, 'cer': 7.0, 'cer_nospace': 7.0, 'skel_cer': 5.0, 'latin_recall': None, 'rtf': 0.177, 'p95_s': 1.65}
+   noise20_s2_svab {'n': 56, 'wer': 32.1, 'cer': 20.7, 'cer_nospace': 22.9, 'skel_cer': 4.5, 'latin_recall': 52.3, 'rtf': 0.2556, 'p95_s': 1.11}
+   noise10_s2_bank {'n': 100, 'wer': 32.7, 'cer': 8.5, 'cer_nospace': 8.6, 'skel_cer': 6.2, 'latin_recall': None, 'rtf': 0.2147, 'p95_s': 2.01}
+   noise10_s2_svab {'n': 56, 'wer': 37.7, 'cer': 22.9, 'cer_nospace': 25.4, 'skel_cer': 7.2, 'latin_recall': 44.7, 'rtf': 0.3129, 'p95_s': 1.32}
+   noise5_s2_bank {'n': 100, 'wer': 36.9, 'cer': 11.3, 'cer_nospace': 11.9, 'skel_cer': 9.4, 'latin_recall': None, 'rtf': 0.2169, 'p95_s': 2.06}
+   noise5_s2_svab {'n': 56, 'wer': 45.4, 'cer': 27.1, 'cer_nospace': 29.5, 'skel_cer': 13.6, 'latin_recall': 46.2, 'rtf': 0.3137, 'p95_s': 1.34}
+   noise0_s2_bank {'n': 100, 'wer': 45.4, 'cer': 15.6, 'cer_nospace': 16.3, 'skel_cer': 13.1, 'latin_recall': None, 'rtf': 0.2194, 'p95_s': 1.98}
+   noise0_s2_svab {'n': 56, 'wer': 51.5, 'cer': 31.9, 'cer_nospace': 35.4, 'skel_cer': 18.4, 'latin_recall': 40.9, 'rtf': 0.3335, 'p95_s': 1.41}
+   music20_s2_bank {'n': 100, 'wer': 27.7, 'cer': 6.8, 'cer_nospace': 6.7, 'skel_cer': 5.1, 'latin_recall': None, 'rtf': 0.209, 'p95_s': 2.05}
+   music20_s2_svab {'n': 56, 'wer': 32.6, 'cer': 21.3, 'cer_nospace': 23.9, 'skel_cer': 5.0, 'latin_recall': 46.2, 'rtf': 0.2942, 'p95_s': 1.23}
+   music10_s2_bank {'n': 100, 'wer': 31.6, 'cer': 8.6, 'cer_nospace': 8.8, 'skel_cer': 6.4, 'latin_recall': None, 'rtf': 0.2033, 'p95_s': 1.94}
+   music10_s2_svab {'n': 56, 'wer': 34.9, 'cer': 21.3, 'cer_nospace': 23.6, 'skel_cer': 6.0, 'latin_recall': 50.8, 'rtf': 0.2938, 'p95_s': 1.23}
+   music5_s2_bank {'n': 100, 'wer': 36.5, 'cer': 11.2, 'cer_nospace': 11.6, 'skel_cer': 9.6, 'latin_recall': None, 'rtf': 0.2012, 'p95_s': 1.89}
+   music5_s2_svab {'n': 56, 'wer': 37.9, 'cer': 24.1, 'cer_nospace': 26.6, 'skel_cer': 11.4, 'latin_recall': 46.2, 'rtf': 0.2858, 'p95_s': 1.16}
+   music0_s2_bank {'n': 100, 'wer': 48.3, 'cer': 18.7, 'cer_nospace': 19.8, 'skel_cer': 16.8, 'latin_recall': None, 'rtf': 0.2035, 'p95_s': 1.87}
+   music0_s2_svab {'n': 56, 'wer': 48.2, 'cer': 29.2, 'cer_nospace': 32.1, 'skel_cer': 17.7, 'latin_recall': 42.4, 'rtf': 0.2924, 'p95_s': 1.19}
+   babble20_s2_bank {'n': 100, 'wer': 28.6, 'cer': 7.6, 'cer_nospace': 7.8, 'skel_cer': 5.6, 'latin_recall': None, 'rtf': 0.1992, 'p95_s': 1.78}
+   babble20_s2_svab {'n': 56, 'wer': 36.8, 'cer': 24.2, 'cer_nospace': 26.8, 'skel_cer': 5.2, 'latin_recall': 38.6, 'rtf': 0.3057, 'p95_s': 1.32}
+   babble10_s2_bank {'n': 100, 'wer': 41.6, 'cer': 12.7, 'cer_nospace': 13.0, 'skel_cer': 10.8, 'latin_recall': None, 'rtf': 0.2019, 'p95_s': 1.88}
+   babble10_s2_svab {'n': 56, 'wer': 39.3, 'cer': 23.9, 'cer_nospace': 26.4, 'skel_cer': 10.4, 'latin_recall': 50.8, 'rtf': 0.288, 'p95_s': 1.15}
+   babble5_s2_bank {'n': 100, 'wer': 56.3, 'cer': 22.3, 'cer_nospace': 23.5, 'skel_cer': 20.9, 'latin_recall': None, 'rtf': 0.2011, 'p95_s': 1.86}
+   babble5_s2_svab {'n': 56, 'wer': 55.3, 'cer': 33.3, 'cer_nospace': 36.2, 'skel_cer': 18.7, 'latin_recall': 35.6, 'rtf': 0.2968, 'p95_s': 1.34}
+   babble0_s2_bank {'n': 100, 'wer': 85.8, 'cer': 51.8, 'cer_nospace': 54.1, 'skel_cer': 46.8, 'latin_recall': None, 'rtf': 0.1894, 'p95_s': 1.92}
+   babble0_s2_svab {'n': 56, 'wer': 85.5, 'cer': 58.0, 'cer_nospace': 60.8, 'skel_cer': 47.5, 'latin_recall': 17.4, 'rtf': 0.2732, 'p95_s': 1.16}
+>> LM results_lm_curve.json  
+own-t2+LM {'noise20_s0_bank': {'cer': 4.9, 'wer': 19.3}, 'noise20_s0_svab': {'cer': 8.6, 'wer': 18.5}, 'noise10_s0_bank': {'cer': 5.4, 'wer': 20.9}, 'noise10_s0_svab': {'cer': 11.3, 'wer': 22.5}, 'noise5_s0_bank': {'cer': 6.6, 'wer': 23.8}, 'noise5_s0_svab': {'cer': 14.2, 'wer': 29.3}, 'noise0_s0_bank': {'cer': 11.1, 'wer': 31.4}, 'noise0_s0_svab': {'cer': 20.7, 'wer': 38.4}, 'music20_s0_bank': {'cer': 4.8, 'wer': 19.6}, 'music20_s0_svab': {'cer': 8.8, 'wer': 18.7}, 'music10_s0_bank': {'cer': 5.6, 'wer': 20.9}, 'music10_s0_svab': {'cer': 10.5, 'wer': 22.0}, 'music5_s0_bank': {'cer': 6.9, 'wer': 23.4}, 'music5_s0_svab': {'cer': 12.6, 'wer': 26.9}, 'music0_s0_bank': {'cer': 13.7, 'wer': 36.3}, 'music0_s0_svab': {'cer': 20.7, 'wer': 41.0}, 'babble20_s0_bank': {'cer': 5.0, 'wer': 20.4}, 'babble20_s0_svab': {'cer': 9.0, 'wer': 18.5}, 'babble10_s0_bank': {'cer': 7.1, 'wer': 24.6}, 'babble10_s0_svab': {'cer': 11.4, 'wer': 23.2}, 'babble5_s0_bank': {'cer': 11.6, 'wer': 33.0}, 'babble5_s0_svab': {'cer': 22.1, 'wer': 40.7}, 'babble0_s0_bank': {'cer': 31.3, 'wer': 60.1}, 'babble0_s0_svab': {'cer': 42.3, 'wer': 66.7}, 'noise20_s1_bank': {'cer': 4.6, 'wer': 18.8}, 'noise20_s1_svab': {'cer': 8.7, 'wer': 19.0}, 'noise10_s1_bank': {'cer': 5.9, 'wer': 21.9}, 'noise10_s1_svab': {'cer': 11.3, 'wer': 23.2}, 'noise5_s1_bank': {'cer': 6.5, 'wer': 23.3}, 'noise5_s1_svab': {'cer': 12.8, 'wer': 27.9}, 'noise0_s1_bank': {'cer': 9.9, 'wer': 30.0}, 'noise0_s1_svab': {'cer': 16.4, 'wer': 29.0}, 'music20_s1_bank': {'cer': 4.7, 'wer': 18.8}, 'music20_s1_svab': {'cer': 9.0, 'wer': 19.4}, 'music10_s1_bank': {'cer': 5.7, 'wer': 21.1}, 'music10_s1_svab': {'cer': 9.3, 'wer': 20.1}, 'music5_s1_bank': {'cer': 7.7, 'wer': 25.1}, 'music5_s1_svab': {'cer': 13.8, 'wer': 28.3}, 'music0_s1_bank': {'cer': 13.4, 'wer': 35.5}, 'music0_s1_svab': {'cer': 23.5, 'wer': 40.0}, 'babble20_s1_bank': {'cer': 4.8, 'wer': 19.2}, 'babble20_s1_svab': {'cer': 8.5, 'wer': 19.2}, 'babble10_s1_bank': {'cer': 7.2, 'wer': 25.8}, 'babble10_s1_svab': {'cer': 11.8, 'wer': 23.7}, 'babble5_s1_bank': {'cer': 11.9, 'wer': 32.4}, 'babble5_s1_svab': {'cer': 18.5, 'wer': 34.7}, 'babble0_s1_bank': {'cer': 31.7, 'wer': 61.7}, 'babble0_s1_svab': {'cer': 45.6, 'wer': 69.3}, 'noise20_s2_bank': {'cer': 4.2, 'wer': 18.0}, 'noise20_s2_svab': {'cer': 9.0, 'wer': 18.7}, 'noise10_s2_bank': {'cer': 5.2, 'wer': 20.9}, 'noise10_s2_svab': {'cer': 10.2, 'wer': 20.6}, 'noise5_s2_bank': {'cer': 7.0, 'wer': 24.4}, 'noise5_s2_svab': {'cer': 15.8, 'wer': 28.6}, 'noise0_s2_bank': {'cer': 10.1, 'wer': 29.8}, 'noise0_s2_svab': {'cer': 20.3, 'wer': 37.2}, 'music20_s2_bank': {'cer': 4.7, 'wer': 19.4}, 'music20_s2_svab': {'cer': 8.9, 'wer': 19.4}, 'music10_s2_bank': {'cer': 5.2, 'wer': 21.4}, 'music10_s2_svab': {'cer': 10.6, 'wer': 23.0}, 'music5_s2_bank': {'cer': 7.2, 'wer': 24.3}, 'music5_s2_svab': {'cer': 15.8, 'wer': 31.1}, 'music0_s2_bank': {'cer': 15.3, 'wer': 38.3}, 'music0_s2_svab': {'cer': 22.2, 'wer': 39.1}, 'babble20_s2_bank': {'cer': 4.8, 'wer': 19.4}, 'babble20_s2_svab': {'cer': 9.3, 'wer': 19.9}, 'babble10_s2_bank': {'cer': 7.0, 'wer': 24.4}, 'babble10_s2_svab': {'cer': 11.8, 'wer': 24.8}, 'babble5_s2_bank': {'cer': 12.3, 'wer': 34.7}, 'babble5_s2_svab': {'cer': 18.0, 'wer': 33.7}, 'babble0_s2_bank': {'cer': 33.1, 'wer': 63.1}, 'babble0_s2_svab': {'cer': 42.1, 'wer': 64.4}}
+TriLinSL+LM {'noise20_s0_bank': {'cer': 3.7, 'wer': 18.9}, 'noise20_s0_svab': {'cer': 39.1, 'wer': 55.0}, 'noise10_s0_bank': {'cer': 4.4, 'wer': 21.1}, 'noise10_s0_svab': {'cer': 41.4, 'wer': 58.3}, 'noise5_s0_bank': {'cer': 5.6, 'wer': 23.0}, 'noise5_s0_svab': {'cer': 44.1, 'wer': 61.8}, 'noise0_s0_bank': {'cer': 8.5, 'wer': 29.2}, 'noise0_s0_svab': {'cer': 47.3, 'wer': 64.6}, 'music20_s0_bank': {'cer': 3.7, 'wer': 20.0}, 'music20_s0_svab': {'cer': 39.8, 'wer': 56.2}, 'music10_s0_bank': {'cer': 4.6, 'wer': 21.6}, 'music10_s0_svab': {'cer': 41.4, 'wer': 57.8}, 'music5_s0_bank': {'cer': 5.6, 'wer': 24.2}, 'music5_s0_svab': {'cer': 43.4, 'wer': 61.4}, 'music0_s0_bank': {'cer': 11.8, 'wer': 33.5}, 'music0_s0_svab': {'cer': 48.2, 'wer': 69.1}, 'babble20_s0_bank': {'cer': 4.2, 'wer': 20.4}, 'babble20_s0_svab': {'cer': 39.5, 'wer': 56.2}, 'babble10_s0_bank': {'cer': 6.6, 'wer': 27.2}, 'babble10_s0_svab': {'cer': 42.9, 'wer': 61.4}, 'babble5_s0_bank': {'cer': 12.3, 'wer': 36.8}, 'babble5_s0_svab': {'cer': 49.8, 'wer': 68.4}, 'babble0_s0_bank': {'cer': 38.2, 'wer': 66.6}, 'babble0_s0_svab': {'cer': 64.4, 'wer': 84.3}, 'noise20_s1_bank': {'cer': 3.9, 'wer': 19.6}, 'noise20_s1_svab': {'cer': 39.6, 'wer': 54.6}, 'noise10_s1_bank': {'cer': 4.4, 'wer': 20.2}, 'noise10_s1_svab': {'cer': 41.8, 'wer': 59.0}, 'noise5_s1_bank': {'cer': 5.5, 'wer': 23.1}, 'noise5_s1_svab': {'cer': 43.7, 'wer': 62.8}, 'noise0_s1_bank': {'cer': 8.5, 'wer': 26.8}, 'noise0_s1_svab': {'cer': 45.5, 'wer': 66.5}, 'music20_s1_bank': {'cer': 3.9, 'wer': 19.6}, 'music20_s1_svab': {'cer': 39.1, 'wer': 56.0}, 'music10_s1_bank': {'cer': 4.7, 'wer': 22.2}, 'music10_s1_svab': {'cer': 41.3, 'wer': 59.0}, 'music5_s1_bank': {'cer': 6.2, 'wer': 24.7}, 'music5_s1_svab': {'cer': 42.6, 'wer': 60.2}, 'music0_s1_bank': {'cer': 12.4, 'wer': 35.7}, 'music0_s1_svab': {'cer': 48.1, 'wer': 65.8}, 'babble20_s1_bank': {'cer': 4.2, 'wer': 21.0}, 'babble20_s1_svab': {'cer': 40.2, 'wer': 57.6}, 'babble10_s1_bank': {'cer': 7.1, 'wer': 28.2}, 'babble10_s1_svab': {'cer': 42.1, 'wer': 60.2}, 'babble5_s1_bank': {'cer': 12.6, 'wer': 39.5}, 'babble5_s1_svab': {'cer': 50.1, 'wer': 69.3}, 'babble0_s1_bank': {'cer': 38.1, 'wer': 67.2}, 'babble0_s1_svab': {'cer': 63.6, 'wer': 82.4}, 'noise20_s2_bank': {'cer': 3.8, 'wer': 19.5}, 'noise20_s2_svab': {'cer': 39.8, 'wer': 56.7}, 'noise10_s2_bank': {'cer': 4.6, 'wer': 21.2}, 'noise10_s2_svab': {'cer': 40.2, 'wer': 58.3}, 'noise5_s2_bank': {'cer': 5.6, 'wer': 22.7}, 'noise5_s2_svab': {'cer': 44.1, 'wer': 61.1}, 'noise0_s2_bank': {'cer': 9.1, 'wer': 30.1}, 'noise0_s2_svab': {'cer': 48.2, 'wer': 68.1}, 'music20_s2_bank': {'cer': 4.1, 'wer': 20.4}, 'music20_s2_svab': {'cer': 39.1, 'wer': 55.3}, 'music10_s2_bank': {'cer': 4.8, 'wer': 21.5}, 'music10_s2_svab': {'cer': 40.7, 'wer': 59.0}, 'music5_s2_bank': {'cer': 6.2, 'wer': 24.5}, 'music5_s2_svab': {'cer': 44.4, 'wer': 62.8}, 'music0_s2_bank': {'cer': 13.0, 'wer': 36.2}, 'music0_s2_svab': {'cer': 48.9, 'wer': 68.1}, 'babble20_s2_bank': {'cer': 4.1, 'wer': 20.5}, 'babble20_s2_svab': {'cer': 39.9, 'wer': 56.2}, 'babble10_s2_bank': {'cer': 6.4, 'wer': 26.7}, 'babble10_s2_svab': {'cer': 42.6, 'wer': 60.2}, 'babble5_s2_bank': {'cer': 12.6, 'wer': 36.2}, 'babble5_s2_svab': {'cer': 47.7, 'wer': 66.3}, 'babble0_s2_bank': {'cer': 37.8, 'wer': 67.7}, 'babble0_s2_svab': {'cer': 66.1, 'wer': 87.1}}
+janiduchamika+LM {'noise20_s0_bank': {'cer': 4.0, 'wer': 17.5}, 'noise20_s0_svab': {'cer': 41.4, 'wer': 53.4}, 'noise10_s0_bank': {'cer': 5.4, 'wer': 21.2}, 'noise10_s0_svab': {'cer': 42.5, 'wer': 56.0}, 'noise5_s0_bank': {'cer': 7.8, 'wer': 25.7}, 'noise5_s0_svab': {'cer': 45.9, 'wer': 59.5}, 'noise0_s0_bank': {'cer': 12.5, 'wer': 33.2}, 'noise0_s0_svab': {'cer': 49.1, 'wer': 66.0}, 'music20_s0_bank': {'cer': 4.5, 'wer': 19.2}, 'music20_s0_svab': {'cer': 41.4, 'wer': 53.6}, 'music10_s0_bank': {'cer': 5.7, 'wer': 22.2}, 'music10_s0_svab': {'cer': 43.7, 'wer': 57.4}, 'music5_s0_bank': {'cer': 8.6, 'wer': 27.6}, 'music5_s0_svab': {'cer': 45.7, 'wer': 60.2}, 'music0_s0_bank': {'cer': 17.6, 'wer': 42.2}, 'music0_s0_svab': {'cer': 52.0, 'wer': 72.1}, 'babble20_s0_bank': {'cer': 4.2, 'wer': 18.1}, 'babble20_s0_svab': {'cer': 41.2, 'wer': 53.2}, 'babble10_s0_bank': {'cer': 7.5, 'wer': 28.2}, 'babble10_s0_svab': {'cer': 44.3, 'wer': 59.7}, 'babble5_s0_bank': {'cer': 18.1, 'wer': 43.8}, 'babble5_s0_svab': {'cer': 51.4, 'wer': 70.3}, 'babble0_s0_bank': {'cer': 48.7, 'wer': 82.4}, 'babble0_s0_svab': {'cer': 63.8, 'wer': 85.7}, 'noise20_s1_bank': {'cer': 3.7, 'wer': 17.3}, 'noise20_s1_svab': {'cer': 41.3, 'wer': 52.2}, 'noise10_s1_bank': {'cer': 5.7, 'wer': 21.9}, 'noise10_s1_svab': {'cer': 43.0, 'wer': 57.4}, 'noise5_s1_bank': {'cer': 7.6, 'wer': 24.7}, 'noise5_s1_svab': {'cer': 44.4, 'wer': 60.4}, 'noise0_s1_bank': {'cer': 13.0, 'wer': 35.5}, 'noise0_s1_svab': {'cer': 47.2, 'wer': 63.5}, 'music20_s1_bank': {'cer': 4.4, 'wer': 19.1}, 'music20_s1_svab': {'cer': 41.1, 'wer': 53.2}, 'music10_s1_bank': {'cer': 5.6, 'wer': 21.8}, 'music10_s1_svab': {'cer': 43.3, 'wer': 56.4}, 'music5_s1_bank': {'cer': 8.8, 'wer': 27.5}, 'music5_s1_svab': {'cer': 46.4, 'wer': 64.4}, 'music0_s1_bank': {'cer': 19.8, 'wer': 43.2}, 'music0_s1_svab': {'cer': 54.5, 'wer': 75.4}, 'babble20_s1_bank': {'cer': 4.4, 'wer': 18.6}, 'babble20_s1_svab': {'cer': 41.6, 'wer': 52.7}, 'babble10_s1_bank': {'cer': 8.5, 'wer': 28.5}, 'babble10_s1_svab': {'cer': 43.9, 'wer': 58.8}, 'babble5_s1_bank': {'cer': 16.8, 'wer': 44.2}, 'babble5_s1_svab': {'cer': 50.8, 'wer': 71.9}, 'babble0_s1_bank': {'cer': 48.3, 'wer': 81.7}, 'babble0_s1_svab': {'cer': 63.8, 'wer': 88.3}, 'noise20_s2_bank': {'cer': 4.2, 'wer': 19.6}, 'noise20_s2_svab': {'cer': 41.0, 'wer': 51.3}, 'noise10_s2_bank': {'cer': 5.5, 'wer': 20.5}, 'noise10_s2_svab': {'cer': 42.7, 'wer': 56.9}, 'noise5_s2_bank': {'cer': 7.0, 'wer': 24.4}, 'noise5_s2_svab': {'cer': 45.1, 'wer': 60.0}, 'noise0_s2_bank': {'cer': 11.8, 'wer': 33.1}, 'noise0_s2_svab': {'cer': 51.0, 'wer': 68.4}, 'music20_s2_bank': {'cer': 4.2, 'wer': 19.2}, 'music20_s2_svab': {'cer': 41.4, 'wer': 52.5}, 'music10_s2_bank': {'cer': 5.9, 'wer': 21.6}, 'music10_s2_svab': {'cer': 42.1, 'wer': 56.7}, 'music5_s2_bank': {'cer': 8.4, 'wer': 26.9}, 'music5_s2_svab': {'cer': 47.1, 'wer': 61.6}, 'music0_s2_bank': {'cer': 20.9, 'wer': 46.4}, 'music0_s2_svab': {'cer': 53.7, 'wer': 72.1}, 'babble20_s2_bank': {'cer': 4.7, 'wer': 19.5}, 'babble20_s2_svab': {'cer': 41.5, 'wer': 53.4}, 'babble10_s2_bank': {'cer': 7.5, 'wer': 27.2}, 'babble10_s2_svab': {'cer': 44.6, 'wer': 60.7}, 'babble5_s2_bank': {'cer': 16.8, 'wer': 44.4}, 'babble5_s2_svab': {'cer': 50.6, 'wer': 70.3}, 'babble0_s2_bank': {'cer': 46.1, 'wer': 78.4}, 'babble0_s2_svab': {'cer': 64.9, 'wer': 88.8}}
+EXP_DONE

@@ -1,0 +1,42 @@
+{
+ "yt_test_vs_train": {
+  "test_rows": 405,
+  "test_videos": 53,
+  "videos_also_in_train": 48,
+  "test_rows_from_shared_videos": 400,
+  "exact_sentence_in_train": 0
+ },
+ "cs_test_vs_train": {
+  "test_rows": 62,
+  "test_speakers": [
+   "speaker_04",
+   "speaker_05",
+   "speaker_06"
+  ],
+  "train_speakers": [
+   "speaker_01",
+   "speaker_02",
+   "speaker_03"
+  ],
+  "exact_sentence_in_train": 0
+ },
+ "sabench_vs_speakasr_openslr_train": {
+  "bench_rows": 9292,
+  "bench_speakers": 22,
+  "speakers_also_in_train": 22,
+  "bench_sentences": 8998,
+  "sentences_also_in_train": 8344,
+  "bench_ids": 9292,
+  "file_ids_also_in_train": 0,
+  "example_ids": {
+   "bench": [
+    "slr52_000101700f",
+    "slr52_0002205a57"
+   ],
+   "train": [
+    "0000f47c22",
+    "000101700f"
+   ]
+  }
+ }
+}

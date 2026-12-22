@@ -1,0 +1,11 @@
+\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Full public test splits: CER \% (WER \%). SA-Bench clean: the 7,810 SinhalaASR-Bench clips whose sentence shares no five-word run with our word-model corpus. See Table~\ref{tab:fullsets} for which systems trained on which test material. Best per column in bold.}\label{tab:fullpub}
+\begin{tabular}{lcccccc}\toprule System & SA-Bench (9,292) & SA-Bench clean () & YouTube (405) & YT noisy (15) & Code-sw. (62) & Omnilingual (111) \\ \midrule
+Ours, greedy & 6.6 (32.3) & 6.6 (32.4) & \textbf{13.2} (37.8) & \textbf{17.8} (43.5) & \textbf{4.3} (16.9) & \textbf{8.5} (28.2) \\
+Ours, stage 1 only & 8.9 (40.8) & 9.0 (40.7) & 17.7 (49.8) & 21.7 (57.3) & 7.2 (24.3) & 10.6 (37.3) \\
+omniASR-CTC-300M (our base) & 75.8 (92.9) & 79.2 (94.9) & 34.4 (68.3) & 41.4 (80.2) & 58.5 (68.8) & 12.6 (48.4) \\
+janiduchamika XLS-R & 6.5 (23.7) & 7.2 (24.1) & 30.3 (60.0) & 31.1 (67.3) & 65.5 (69.9) & 12.9 (46.9) \\
+TriLinSL w2v-BERT 2.0 & 5.3 (27.2) & 5.4 (27.3) & 30.7 (63.6) & 31.0 (69.8) & 61.7 (66.1) & 12.4 (48.7) \\
+Qwen3-ASR-0.6B Sinhala (8-bit) & \textbf{4.6} (20.8) & \textbf{4.7} (21.2) & 16.2 (33.8) & 18.5 (41.9) & 10.0 (16.8) & 35.0 (55.7) \\
+qwen3-si-8bit-chunked & -- & -- & -- & -- & -- & 13.0 (34.7) \\
+\bottomrule\end{tabular}\end{table*}

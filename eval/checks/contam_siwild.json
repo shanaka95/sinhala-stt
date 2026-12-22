@@ -1,0 +1,43 @@
+{
+ "siwild_videos": [
+  "-d9z76I6THI",
+  "1lDUfJzR1Fg",
+  "7-W6OEWwie0",
+  "CuM9s0HUQpI",
+  "Jm2v8CZAuqQ",
+  "KQwXSUpf-JM",
+  "Y9wLKbgyP8A",
+  "kbQncWnWuQQ",
+  "nLuGlJmsGS0"
+ ],
+ "checks": {
+  "data/test-00000-of-00001.parquet": {
+   "rows": 405,
+   "videos": 53,
+   "shared_videos": [],
+   "exact_sentence_hits": 0,
+   "uploaders": []
+  },
+  "data/train-00000-of-00002.parquet": {
+   "rows": 1615,
+   "videos": 81,
+   "shared_videos": [],
+   "exact_sentence_hits": 0,
+   "uploaders": []
+  },
+  "data/train-00001-of-00002.parquet": {
+   "rows": 1614,
+   "videos": 78,
+   "shared_videos": [],
+   "exact_sentence_hits": 0,
+   "uploaders": []
+  },
+  "data/validation-00000-of-00001.parquet": {
+   "rows": 403,
+   "videos": 58,
+   "shared_videos": [],
+   "exact_sentence_hits": 0,
+   "uploaders": []
+  }
+ }
+}

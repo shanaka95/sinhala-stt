@@ -1,0 +1,9 @@
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Speed on the 82 \siwild{} clips (14.2\,min): real-time factor (processing time / audio duration; lower is faster), mean $\pm$ s.d. over $n$ full passes on otherwise idle hardware. GPU: one clip at a time, after a warm-up clip, CUDA synchronised around each clip; CPU: the released \texttt{transcribe.py} pipeline, decoding included. Audio loading is excluded.}\label{tab:fullspeed}
+\begin{tabular}{llcc}\toprule System & Hardware & RTF & $n$ \\ \midrule
+Ours 24-layer int8 & Apple M3 CPU, int8 & 0.062 $\pm$ 0.000 & 5 \\
+Ours 24-layer int8 + word model & Apple M3 CPU, int8 & 0.063 $\pm$ 0.000 & 5 \\
+Ours 12-layer int8 & Apple M3 CPU, int8 & 0.043 $\pm$ 0.001 & 5 \\
+Ours 12-layer int8 + word model & Apple M3 CPU, int8 & 0.045 $\pm$ 0.000 & 5 \\
+Qwen3-ASR-0.6B Sinhala (8-bit) & Apple M3 GPU, MLX & 0.162 $\pm$ 0.000 & 3 \\
+\bottomrule\end{tabular}\end{table}

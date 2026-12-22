@@ -1,0 +1,15 @@
+Loading weights:   0%|          | 0/422 [00:00<?, ?it/s]Loading weights: 100%|██████████| 422/422 [00:00<00:00, 12309.85it/s]
+own-t2+LM {'bank': {'cer': 4.3, 'wer': 17.2}, 'svab': {'cer': 8.8, 'wer': 18.7}}
+Loading weights:   0%|          | 0/797 [00:00<?, ?it/s]Loading weights:  24%|██▍       | 190/797 [00:00<00:00, 1841.63it/s]Loading weights:  49%|████▊     | 387/797 [00:00<00:00, 1909.22it/s]Loading weights:  84%|████████▍ | 669/797 [00:00<00:00, 2318.65it/s]Loading weights: 100%|██████████| 797/797 [00:00<00:00, 2163.96it/s]
+TriLinSL+LM {'bank': {'cer': 3.7, 'wer': 19.0}, 'svab': {'cer': 39.4, 'wer': 55.5}}
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights:  60%|██████    | 255/424 [00:00<00:00, 2545.49it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 3046.25it/s]
+Unigrams and labels don't seem to agree.
+janiduchamika+LM {'bank': {'cer': 3.2, 'wer': 15.9}, 'svab': {'cer': 41.3, 'wer': 50.6}}
+Loading weights:   0%|          | 0/422 [00:00<?, ?it/s]Loading weights: 100%|██████████| 422/422 [00:00<00:00, 12792.69it/s]
+own-t2+LM {'siwild': {'cer': 11.7, 'wer': 28.6}}
+Loading weights:   0%|          | 0/797 [00:00<?, ?it/s]Loading weights:  48%|████▊     | 384/797 [00:00<00:00, 3835.94it/s]Loading weights:  96%|█████████▋| 768/797 [00:00<00:00, 2777.87it/s]Loading weights: 100%|██████████| 797/797 [00:00<00:00, 2968.71it/s]
+TriLinSL+LM {'siwild': {'cer': 19.5, 'wer': 43.3}}
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights:  75%|███████▌  | 320/424 [00:00<00:00, 3196.44it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 3540.89it/s]
+Unigrams and labels don't seem to agree.
+janiduchamika+LM {'siwild': {'cer': 18.4, 'wer': 38.8}}
+LM_DONE

@@ -1,0 +1,11 @@
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Test sets and known overlap with training data. LM: clips sharing a five-word run with our word-model corpus. The noise curve adds 5,616 mixed clips.}\label{tab:sets}
+\begin{tabular}{l r r r p{3.55cm}}\toprule Set & Clips & h & LM & Overlap \\ \midrule
+\siwild & 82 & 0.2 & 8 & none: no source video in any training list we checked \\
+Bank \cite{hf_bank} & 100 & 0.2 & 16 & none known \\
+SVAB \cite{hf_svab} & 56 & 0.0 & 0 & none known \\
+SA-Bench \cite{hf_sabench} & 9,292 & 11.3 & 1308 & its 22 speakers excluded from ours; 7,473 utterances in SPEAK-ASR's train split \\
+YouTube \cite{hf_speakyt} & 405 & 0.9 & 23 & 400 clips from 48 videos also in train (ours, SPEAK-ASR, Qwen3) \\
+CS \cite{hf_cs} & 62 & 0.1 & 0 & test speakers disjoint from train speakers \\
+Omni \cite{omniasr2025} & 111 & 1.9 & 38 & train split used by us and by Omnilingual ASR \\
+\bottomrule\end{tabular}\end{table}

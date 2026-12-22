@@ -1,0 +1,12 @@
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Effect of each component: paired CER difference in points (negative: first system better); $^\ast$: 95\% bootstrap interval excludes zero. Intervals are in the supplement.}\label{tab:ablation}
+\begin{tabular}{lccc}\toprule Comparison & \siwild & Bank & SVAB \\ \midrule
+Fine-tuned $-$ base (greedy) & $-11.0$$^\ast$ & $-3.5$$^\ast$ & $-26.5$$^\ast$ \\
+Stage 2 $-$ stage 1 (greedy) & $-2.9$$^\ast$ & $-2.3$$^\ast$ & $-3.1$$^\ast$ \\
+With $-$ without word model & $-0.9$$^\ast$ & $-3.3$$^\ast$ & $-2.5$$^\ast$ \\
+int8 CPU $-$ fp16 GPU, greedy & $+0.1$ & $-0.1$ & $+1.1$$^\ast$ \\
+int8 CPU $-$ fp16 GPU, WM & $-0.1$ & $+0.0$ & $-0.2$ \\
+12 $-$ 24 layers (int8, greedy) & $+3.7$$^\ast$ & $+2.6$$^\ast$ & $+2.5$$^\ast$ \\
+SPEAK-ASR beam 5 $-$ greedy & $+0.0$ & $-0.1$ & $+2.0$ \\
+kasunw beam 5 $-$ greedy & $-1.8$$^\ast$ & $-0.1$ & $-0.5$ \\
+\bottomrule\end{tabular}\end{table}

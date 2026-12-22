@@ -1,0 +1,33 @@
+\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Main results: CER \% (WER \% in brackets), pooled over clips; lower is better. \emph{Script-blind} CER maps both texts to a consonant skeleton, so an English word written in Sinhala letters counts as correct. \emph{EN recall}: share of the reference's English words that the hypothesis spells identically in Latin script (115 words in \siwild, 132 words in SVAB). Best value per column in bold. \siwild{} references: first pass.}\label{tab:fullmain}
+\begin{tabular}{lr ccc cc cc}\toprule
+ & & \multicolumn{3}{c}{CER (WER)} & \multicolumn{2}{c}{Script-blind CER} & \multicolumn{2}{c}{EN recall} \\ \cmidrule(lr){3-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+System & Params (M) & \siwild{} (noisy) & Bank (clean) & SVAB (code-sw.) & \siwild & SVAB & \siwild & SVAB \\ \midrule
+\multicolumn{9}{l}{\textit{Ours}} \\
+Ours + word model & 316 & 11.7 (28.6) & 4.3 (17.2) & 8.8 (18.7) & 8.0 & 6.5 & 50 & 75 \\
+Ours, greedy & 316 & 12.6 (38.1) & 7.6 (34.0) & 11.3 (34.4) & 8.1 & 7.4 & 40 & 57 \\
+Ours int8 CPU + word model & 316 & 11.7 (28.4) & 4.3 (17.5) & \textbf{8.6} (18.7) & 8.1 & 5.5 & 50 & 77 \\
+Ours int8 CPU, greedy & 316 & 12.7 (37.9) & 7.5 (33.9) & 12.4 (34.0) & 7.9 & 7.8 & 39 & 58 \\
+Ours 12-layer int8 + word model & 164 & 16.8 (36.0) & 6.3 (22.5) & 13.2 (25.8) & 12.7 & 10.1 & 33 & 71 \\
+Ours 12-layer int8, greedy & 164 & 16.4 (48.6) & 10.1 (45.0) & 14.9 (44.7) & 11.2 & 9.3 & 22 & 36 \\
+Ours, stage 1 only & 316 & 15.5 (48.6) & 9.9 (47.1) & 14.4 (44.5) & 10.6 & 8.6 & 27 & 48 \\
+\multicolumn{9}{l}{\textit{Omnilingual ASR (not fine-tuned)}} \\
+omniASR-CTC-300M (our base) & 326 & 23.6 (61.6) & 11.1 (52.6) & 37.8 (60.4) & 11.7 & 6.5 & 4 & 7 \\
+omniASR-CTC-1B & 976 & 19.9 (49.9) & 8.9 (42.5) & 41.0 (64.6) & 9.2 & 12.0 & 4 & 1 \\
+omniASR-LLM-300M & 1638 & 22.8 (47.3) & 6.5 (33.9) & 43.9 (60.7) & 11.6 & 9.3 & 0 & 2 \\
+\multicolumn{9}{l}{\textit{Sinhala Whisper fine-tunes}} \\
+SPEAK-ASR Whisper-medium & 764 & \textbf{8.7} (21.9) & 6.0 (26.0) & 21.9 (33.5) & \textbf{6.5} & 4.6 & 77 & 46 \\
+\quad beam 5 & 764 & 8.7 (22.6) & 5.9 (25.7) & 24.0 (34.0) & 6.7 & \textbf{3.6} & 76 & 42 \\
+kasunw Whisper-large-v3 & 1544 & 23.2 (54.2) & 7.4 (35.1) & 28.5 (45.4) & 11.4 & 4.5 & 3 & 36 \\
+\quad beam 5 & 1544 & 21.4 (52.1) & 7.2 (34.9) & 28.0 (43.8) & 9.9 & 3.7 & 3 & 37 \\
+SinhaSpeech Whisper-small & 242 & 25.2 (53.6) & 6.6 (23.0) & 37.7 (48.9) & 10.8 & 11.8 & 30 & 5 \\
+heymeowcat Whisper-small & 242 & 34.1 (56.6) & 6.9 (25.2) & 41.7 (52.9) & 24.7 & 9.3 & 0 & 4 \\
+Lingalingeswaran Whisper-small & 242 & 49.4 (77.8) & 11.2 (48.4) & 36.9 (63.2) & 30.9 & 10.4 & 3 & 27 \\
+\multicolumn{9}{l}{\textit{Sinhala CTC fine-tunes}} \\
+janiduchamika XLS-R & 316 & 20.7 (51.9) & 6.0 (29.1) & 42.6 (54.1) & 10.1 & 8.4 & 0 & 0 \\
+\quad + our word model & 316 & 18.4 (38.8) & \textbf{3.2} (15.9) & 41.3 (50.6) & 8.7 & 8.6 & 0 & 0 \\
+TriLinSL w2v-BERT 2.0 & 606 & 20.5 (54.6) & 6.0 (31.1) & 39.7 (58.5) & 8.5 & 10.9 & 0 & 0 \\
+\quad + our word model & 606 & 19.5 (43.3) & 3.7 (19.0) & 39.4 (55.5) & 9.1 & 12.4 & 1 & 0 \\
+\multicolumn{9}{l}{\textit{Sinhala Qwen3-ASR fine-tune}} \\
+Qwen3-ASR-0.6B Sinhala (8-bit) & 782 & 18.8 (41.2) & 6.7 (25.9) & 11.2 (25.1) & 11.1 & 6.4 & 48 & 77 \\
+\bottomrule\end{tabular}\end{table*}
