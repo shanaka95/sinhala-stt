@@ -1,0 +1,9 @@
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Segment length: CER \% of our 24-layer int8 model on CPU when audio is cut at its quietest 0.2\,s into segments of at most $L$ seconds, as a live service would to return text soon after each pause (text for a segment is ready one recognition time after it ends). $L=20$ is the shipped setting. Greedy / with the word model.}\label{tab:segments}
+\begin{tabular}{rccc}\toprule $L$ (s) & \siwild & Bank & SVAB \\ \midrule
+2 & 18.9 / 17.7 & 18.5 / 15.5 & 19.2 / 14.5 \\
+3 & 16.0 / 14.1 & 14.1 / 10.5 & 15.8 / 10.7 \\
+5 & 14.6 / 12.3 & 9.0 / 5.6 & 12.4 / 8.6 \\
+8 & 13.5 / 11.4 & 7.7 / 4.4 & 12.4 / 8.6 \\
+20 & 12.7 / 11.4 & 7.5 / 4.3 & 12.4 / 8.6 \\
+\bottomrule\end{tabular}\end{table}

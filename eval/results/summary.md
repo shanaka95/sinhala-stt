@@ -6,13 +6,13 @@ SiWild clips: 82 (second-pass references)
 |---|---|---|---|
 | SPEAK-ASR Whisper-medium | 8.8 (22.2) | 6.0 (26.0) | 21.9 (33.5) |
 | SPEAK-ASR Whisper-medium, beam 5 | 8.9 (22.8) | 5.9 (25.7) | 24.0 (34.0) |
-| Ours int8 CPU + word model | 11.6 (28.3) | 4.3 (17.5) | 8.6 (18.7) |
+| Ours int8 CPU + word model | 11.4 (27.9) | 4.3 (17.7) | 8.6 (18.5) |
 | Ours + word model | 11.7 (28.5) | 4.3 (17.2) | 8.8 (18.7) |
 | Ours (greedy) | 12.6 (38.2) | 7.6 (34.0) | 11.3 (34.4) |
-| Ours int8 CPU (greedy) | 12.7 (38.0) | 7.5 (33.9) | 12.4 (34.0) |
+| Ours int8 CPU (greedy) | 12.7 (37.8) | 7.5 (34.2) | 12.4 (33.7) |
 | Ours before noise training (teacher24) | 15.5 (48.5) | 9.9 (47.1) | 14.4 (44.5) |
 | Ours 12-layer int8 CPU | 16.4 (48.6) | 10.1 (45.0) | 14.9 (44.7) |
-| Ours 12-layer int8 + word model | 16.8 (36.0) | 6.3 (22.5) | 13.2 (25.8) |
+| Ours 12-layer int8 + word model | 16.6 (35.7) | 6.4 (22.5) | 12.9 (25.3) |
 | janiduchamika XLS-R + our word model | 18.5 (38.7) | 3.2 (15.9) | 41.3 (50.6) |
 | Qwen3-ASR-0.6B Sinhala (MLX 8-bit) | 18.8 (41.0) | 6.7 (25.9) | 11.2 (25.1) |
 | TriLinSL w2v-BERT 2.0 + our word model | 19.6 (43.3) | 3.7 (19.0) | 39.4 (55.5) |
@@ -33,13 +33,13 @@ Script-blind CER % (consonant skeleton: an English word in Sinhala letters count
 |---|---|---|---|
 | SPEAK-ASR Whisper-medium | 6.6 | 3.9 | 4.6 |
 | SPEAK-ASR Whisper-medium, beam 5 | 6.8 | 3.8 | 3.6 |
-| Ours int8 CPU + word model | 8.0 | 1.8 | 5.5 |
+| Ours int8 CPU + word model | 7.8 | 1.9 | 5.5 |
 | Ours + word model | 7.9 | 1.8 | 6.5 |
 | Ours (greedy) | 8.0 | 3.9 | 7.4 |
-| Ours int8 CPU (greedy) | 7.9 | 3.8 | 7.8 |
+| Ours int8 CPU (greedy) | 7.8 | 3.9 | 7.8 |
 | Ours before noise training (teacher24) | 10.6 | 5.4 | 8.6 |
 | Ours 12-layer int8 CPU | 11.2 | 7.1 | 9.3 |
-| Ours 12-layer int8 + word model | 12.6 | 4.3 | 10.1 |
+| Ours 12-layer int8 + word model | 12.7 | 4.5 | 9.6 |
 | janiduchamika XLS-R + our word model | 8.6 | 1.7 | 8.6 |
 | Qwen3-ASR-0.6B Sinhala (MLX 8-bit) | 11.0 | 3.7 | 6.4 |
 | TriLinSL w2v-BERT 2.0 + our word model | 9.1 | 1.7 | 12.4 |
@@ -59,11 +59,11 @@ Script-blind CER % (consonant skeleton: an English word in Sinhala letters count
 | System | siwild | bank | svab |
 |---|---|---|---|
 | Ours (greedy) | +0.9 [+0.2, +1.6] p=0.0168 | +3.3 [+2.7, +4.1] p=0.0001 | +2.5 [+1.0, +4.1] p=0.0001 |
-| Ours int8 CPU + word model | -0.1 [-0.5, +0.4] p=0.763 | +0.0 [-0.2, +0.2] p=0.979 | -0.2 [-1.1, +0.7] p=0.696 |
-| Ours int8 CPU (greedy) | +1.0 [+0.3, +1.8] p=0.0098 | +3.2 [+2.5, +3.9] p=0.0001 | +3.6 [+2.1, +5.2] p=0.0001 |
+| Ours int8 CPU + word model | -0.3 [-0.7, +0.1] p=0.181 | +0.0 [-0.2, +0.2] p=0.891 | -0.2 [-1.2, +0.6] p=0.623 |
+| Ours int8 CPU (greedy) | +1.0 [+0.3, +1.8] p=0.0116 | +3.3 [+2.6, +4.0] p=0.0001 | +3.6 [+2.1, +5.2] p=0.0001 |
 | Ours before noise training (teacher24) | +3.8 [+2.6, +5.0] p=0.0001 | +5.7 [+4.6, +6.7] p=0.0001 | +5.6 [+3.4, +7.8] p=0.0001 |
 | Ours 12-layer int8 CPU | +4.7 [+3.6, +5.9] p=0.0001 | +5.8 [+4.6, +7.0] p=0.0001 | +6.1 [+3.8, +8.4] p=0.0001 |
-| Ours 12-layer int8 + word model | +5.1 [+3.4, +6.9] p=0.0001 | +2.0 [+0.8, +3.2] p=0.0004 | +4.4 [+1.5, +7.2] p=0.0036 |
+| Ours 12-layer int8 + word model | +4.9 [+3.2, +6.7] p=0.0001 | +2.1 [+0.9, +3.3] p=0.0002 | +4.1 [+1.2, +6.8] p=0.006 |
 | Base: omniASR-CTC-300M | +11.9 [+9.4, +14.5] p=0.0001 | +6.8 [+5.4, +8.5] p=0.0001 | +29.0 [+24.0, +34.0] p=0.0001 |
 | omniASR-CTC-1B | +8.1 [+5.9, +10.6] p=0.0001 | +4.6 [+3.0, +6.5] p=0.0001 | +32.1 [+26.1, +38.4] p=0.0001 |
 | omniASR-LLM-300M | +11.2 [+7.8, +16.1] p=0.0001 | +2.3 [+1.2, +3.3] p=0.0001 | +35.1 [+28.5, +41.9] p=0.0001 |
@@ -90,11 +90,11 @@ stage-2 data without real noise vs stage 1 (greedy): siwild -3.2 [-4.3, -2.0] p=
 
 word model: siwild -0.9 [-1.6, -0.2] p=0.0168; bank -3.3 [-4.1, -2.7] p=0.0001; svab -2.5 [-4.1, -1.0] p=0.0001
 
-int8 CPU vs fp16 GPU: siwild +0.1 [-0.2, +0.5] p=0.586; bank -0.1 [-0.3, +0.0] p=0.174; svab +1.1 [+0.2, +2.1] p=0.018
+int8 CPU vs fp16 GPU: siwild +0.1 [-0.2, +0.5] p=0.616; bank -0.1 [-0.3, +0.1] p=0.534; svab +1.1 [+0.2, +2.1] p=0.0182
 
-int8 CPU vs fp16 GPU, with word model: siwild -0.1 [-0.5, +0.4] p=0.763; bank +0.0 [-0.2, +0.2] p=0.979; svab -0.2 [-1.1, +0.7] p=0.696
+int8 CPU vs fp16 GPU, with word model: siwild -0.3 [-0.7, +0.1] p=0.181; bank +0.0 [-0.2, +0.2] p=0.891; svab -0.2 [-1.2, +0.6] p=0.623
 
-12 layers vs 24 layers (int8, greedy): siwild +3.7 [+2.5, +4.9] p=0.0001; bank +2.6 [+1.7, +3.5] p=0.0001; svab +2.5 [+0.6, +4.5] p=0.0146
+12 layers vs 24 layers (int8, greedy): siwild +3.7 [+2.5, +4.9] p=0.0001; bank +2.5 [+1.6, +3.4] p=0.0001; svab +2.5 [+0.6, +4.5] p=0.0144
 
 SPEAK-ASR beam 5 vs greedy: siwild +0.0 [-0.4, +0.4] p=0.958; bank -0.1 [-0.4, +0.1] p=0.219; svab +2.0 [-0.1, +4.6] p=0.0852
 
@@ -173,11 +173,11 @@ Leave-one-video-out, ours+LM minus SPEAK-ASR (CER points): -d9z76I6THI: +3.5, 1l
 |---|---|---|
 | Ours + word model | 11.7 | 11.7 |
 | Ours (greedy) | 12.6 | 12.6 |
-| Ours int8 CPU + word model | 11.7 | 11.6 |
+| Ours int8 CPU + word model | 11.4 | 11.4 |
 | Ours int8 CPU (greedy) | 12.7 | 12.7 |
 | Ours before noise training (teacher24) | 15.5 | 15.5 |
 | Ours 12-layer int8 CPU | 16.4 | 16.4 |
-| Ours 12-layer int8 + word model | 16.8 | 16.8 |
+| Ours 12-layer int8 + word model | 16.6 | 16.6 |
 | Base: omniASR-CTC-300M | 23.6 | 23.6 |
 | omniASR-CTC-1B | 19.9 | 19.8 |
 | omniASR-LLM-300M | 22.8 | 22.9 |
@@ -197,6 +197,8 @@ Leave-one-video-out, ours+LM minus SPEAK-ASR (CER points): -d9z76I6THI: +3.5, 1l
 Clips whose transcript changed in the second pass: 6 of 82; letters changed: 0.2% of the first-pass text
 
 Determinism: rerun of ours (GPU, greedy) gave identical text on 82/82 clips.
+
+Segment length (CER %): 2s 18.9/18.5/19.2; 2s+LM 17.6/15.5/14.5; 3s 16.0/14.1/15.8; 3s+LM 14.1/10.5/10.7; 5s 14.6/9.0/12.4; 5s+LM 12.3/5.6/8.6; 8s 13.5/7.7/12.4; 8s+LM 11.4/4.4/8.6; 20s 12.7/7.5/12.4; 20s+LM 11.4/4.3/8.6
 
 ## Public test splits: CER % (WER %); n = sabench 9292, sabench_clean 7810, yt 405, yt_noisy 15, cs 62, omni 111
 
@@ -249,11 +251,11 @@ Paired bootstrap on public splits, CER(other) - CER(ours + word model):
 |---|---|---|---|---|
 | Ours + word model | 50 | 75 | 74 | 88 |
 | Ours (greedy) | 40 | 57 | 60 | 79 |
-| Ours int8 CPU + word model | 50 | 77 | - | - |
-| Ours int8 CPU (greedy) | 39 | 58 | - | - |
+| Ours int8 CPU + word model | 52 | 77 | - | - |
+| Ours int8 CPU (greedy) | 41 | 58 | - | - |
 | Ours before noise training (teacher24) | 27 | 48 | 46 | 70 |
 | Ours 12-layer int8 CPU | 21 | 36 | 44 | 58 |
-| Ours 12-layer int8 + word model | 34 | 71 | - | - |
+| Ours 12-layer int8 + word model | 34 | 72 | - | - |
 | Base: omniASR-CTC-300M | 4 | 7 | 1 | 8 |
 | omniASR-CTC-1B | 4 | 1 | 4 | 18 |
 | omniASR-LLM-300M | 0 | 2 | 0 | 0 |

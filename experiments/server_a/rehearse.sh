@@ -1,0 +1,2 @@
+. .venv/bin/activate; export HF_HOME=/workspace/stt/hf HF_HUB_OFFLINE=1 TRANSFORMERS_VERBOSITY=error USE_HUB_KERNELS=NO
+python train.py --base runs/teacher24/best --keep "$(cat keep_test.json)" --teacher runs/teacher24/best --steps 210 --eval 100 --lr 1e-4 --sec 80 --out runs/rs --resume && python bench.py own runs/rs/best rehearsal && CUDA_VISIBLE_DEVICES= python export.py runs/rs/best && python bench.py own_int8 runs/rs/best rehearsal-int8; echo REHEARSED

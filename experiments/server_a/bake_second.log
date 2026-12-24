@@ -1,0 +1,46 @@
+=== layers 12
+params M 164.4 train h {'en': 10.1, 'slr': 176.9, 'biz': 1.6, 'omni': 7.4, 'yt': 7.2, 'cs': 1.2} val 561 vocab 118
+step 100 loss 3.181 gn 13.22 lr 4.7e-05 0.815s/step 93x realtime vram 4.7G
+step 200 loss 2.277 gn 7.20 lr 3.8e-05 0.634s/step 124x realtime vram 4.7G
+step 300 loss 2.066 gn 9.47 lr 2.6e-05 0.588s/step 130x realtime vram 4.7G
+step 400 loss 1.898 gn 6.47 lr 1.3e-05 0.355s/step 218x realtime vram 4.7G
+step 500 loss 1.829 gn 6.46 lr 4.3e-06 0.355s/step 216x realtime vram 4.7G
+step 600 loss 1.724 gn 25.91 lr 1.0e-06 0.354s/step 215x realtime vram 4.7G
+Traceback (most recent call last):
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.28 GiB. GPU 0 has a total capacity of 11.63 GiB of which 6.08 GiB is free. Process 2019297 has 5.51 GiB memory in use. 6.30 GiB allowed; Of the allocated memory 5.05 GiB is allocated by PyTorch, and 320.21 MiB is reserved by PyTorch but unallocated.
+=== layers 8
+params M 114.0 train h {'yt': 7.2, 'omni': 7.4, 'en': 10.1, 'cs': 1.2, 'biz': 1.6, 'slr': 176.9} val 561 vocab 118
+step 100 loss 4.759 gn 7.03 lr 4.7e-05 0.451s/step 168x realtime vram 3.2G
+step 200 loss 3.349 gn 8.00 lr 3.8e-05 0.302s/step 259x realtime vram 3.2G
+step 300 loss 2.786 gn 7.14 lr 2.6e-05 0.283s/step 270x realtime vram 3.2G
+step 400 loss 2.639 gn 12.37 lr 1.3e-05 0.275s/step 281x realtime vram 3.2G
+step 500 loss 2.512 gn 6.67 lr 4.3e-06 0.277s/step 277x realtime vram 3.2G
+step 600 loss 2.467 gn 4.81 lr 1.0e-06 0.559s/step 136x realtime vram 3.2G
+EVAL 600 87.92 {"cs": {"cer": 58.69, "wer": 96.48, "skel": 35.5, "latin": 0.2}, "slr": {"cer": 47.95, "wer": 95.2, "skel": 31.36, "latin": 0.0}, "yt": {"cer": 55.27, "wer": 97.03, "skel": 34.99, "latin": 0.0}}
+TRAINDONE best 87.92
+=== layers 24
+params M 315.6 train h {'en': 10.1, 'slr': 176.9, 'yt': 7.2, 'biz': 1.6, 'omni': 7.4, 'cs': 1.2} val 561 vocab 118
+OOM split (10, 1, 131312)
+OOM split (5, 1, 131312)
+OOM split (6, 1, 214634)
+OOM split (3, 1, 214634)
+OOM split (2, 1, 214634)
+OOM split (3, 1, 214634)
+OOM split (2, 1, 214634)
+OOM split (8, 1, 170312)
+OOM split (4, 1, 170312)
+OOM split (6, 1, 206435)
+OOM split (3, 1, 206435)
+OOM split (2, 1, 206435)
+OOM split (12, 1, 113760)
+OOM split (6, 1, 113760)
+OOM split (3, 1, 113760)
+OOM split (21, 1, 67390)
+OOM split (11, 1, 67390)
+OOM split (6, 1, 67390)
+OOM split (8, 1, 167114)
+OOM split (4, 1, 167114)
+OOM split (4, 1, 304598)
+OOM split (2, 1, 304598)
+OOM split (1, 1, 304598)
+OOM split (1, 1, 304598)

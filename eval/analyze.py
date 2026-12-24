@@ -36,7 +36,7 @@ VIDEO = {k: k[:11] for k in PASS1}
 H = collections.defaultdict(dict); PARAMS = {}
 MAN = {"results_lm_indep.json": "indep_manifest.jsonl", "local_int8_indep.json": "indep_manifest.jsonl", "results_lm_siwild.json": "ytnoisy/manifest.jsonl",
        "local_int8_siwild.json": "ytnoisy/manifest.jsonl", "results_grid.json": "both", "results_lm_seeds.json": "both", "results_lm_curve.json": f"{R}/curve_manifest.jsonl",
-       "results_lm_pub.json": "pub_manifest.jsonl", "qwen_both.json": "both", "qwen_pub.json": "pub_manifest.jsonl", "qwen_omni_chunked.json": "pub_omni_manifest.jsonl"}
+       "results_lm_pub.json": "pub_manifest.jsonl", "qwen_both.json": "both", "qwen_pub.json": "pub_manifest.jsonl", "qwen_omni_chunked.json": "pub_omni_manifest.jsonl", "segments.json": "both"}
 def keys_of(m): return [base(r["path"]) for r in (jl("indep_manifest.jsonl") + jl("ytnoisy/manifest.jsonl") if m == "both" else jl(m))]
 for f in sorted(glob.glob(f"{R}/*.json")):
     n = os.path.basename(f)
@@ -49,7 +49,7 @@ for f in sorted(glob.glob(f"{R}/*.json")):
         else:
             if n not in MAN or not os.path.exists(MAN[n].replace("both", "indep_manifest.jsonl")): continue
             ks = keys_of(MAN[n]); assert len(ks) == len(hy), (n, sysname, len(ks), len(hy)); pairs = list(zip(ks, hy))
-        name = {"local_int8_indep.json": "local:", "local_int8_siwild.json": "local:"}.get(n, "") + sysname
+        name = {"local_int8_indep.json": "local:", "local_int8_siwild.json": "local:", "segments.json": "seg:"}.get(n, "") + sysname
         for k, t in pairs: H[name][k] = t
         if "params_M" in v: PARAMS[name] = v["params_M"]
 
@@ -108,6 +108,8 @@ for s in sorted(main, key=lambda s: score(s, ORDER["siwild"])[0]):
 P("\nScript-blind CER % (consonant skeleton: an English word in Sinhala letters counts as right, so systems are not penalised for the spelling convention):\n")
 P("| System | " + " | ".join(SETS) + " |"); P("|---|---|---|---|")
 out["skel"] = {}; out["params"] = PARAMS; out["siwild_refs"] = "second pass" if os.path.exists(ADJ) else "first pass"
+_w = [norm(REF[k]).split() for k in ORDER["siwild"]]; _en = [[x for x in ws if re.search("[a-z]", x)] for ws in _w]   # English = words with Latin letters, in the references actually scored
+out["siwild_stats"] = dict(words=f"{sum(map(len, _w)):,}", en_clips=str(sum(bool(x) for x in _en)), en_tokens=str(sum(map(len, _en))))
 for s in sorted(main, key=lambda s: score(s, ORDER["siwild"])[0]):
     sk = lambda ks: 100 * sum(L.distance(skel(REF[k]), skel(H[s][k])) for k in ks) / sum(len(skel(REF[k])) for k in ks)
     out["skel"][s] = {x: sk(ORDER[x]) for x in SETS}
@@ -213,6 +215,12 @@ if os.path.exists(ADJ):
 # ---------- T8 determinism ----------
 if has("own-t2-rerun", ORDER["siwild"]):
     same = sum(H["own-t2"][k] == H["own-t2-rerun"][k] for k in ORDER["siwild"]); out["determinism"] = f"{same}/{len(ORDER['siwild'])}"; P(f"\nDeterminism: rerun of ours (GPU, greedy) gave identical text on {same}/{len(ORDER['siwild'])} clips.")
+
+# ---------- T8b segment length (segments.py: transcribe.py cutting audio at pauses into segments of at most L s) ----------
+SEGS = sorted({k[4:] for k in H if k.startswith("seg:")}, key=lambda x: (int(x.split("s")[0]), x))
+if SEGS:
+    out["seg"] = {x: {st: round(score("seg:" + x, ORDER[st])[0], 2) for st in ("siwild", "bank", "svab")} for x in SEGS}
+    P("\nSegment length (CER %): " + "; ".join(f"{x} " + "/".join(f"{v:.1f}" for v in out["seg"][x].values()) for x in SEGS))
 
 # ---------- T9 public benchmarks (full test splits) ----------
 def latin(s, ks):

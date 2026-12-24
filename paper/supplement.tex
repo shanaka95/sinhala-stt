@@ -3,13 +3,13 @@
 \usepackage{cite}\usepackage{amsmath}\usepackage{newtxmath}\usepackage{fontspec}
 \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
 \usepackage{booktabs}\usepackage{multirow}\usepackage{xcolor}\usepackage[margin=1.6cm]{geometry}\usepackage[hidelinks]{hyperref}
-\newcommand{\siwild}{SiWild}
+\usepackage{graphicx}\newcommand{\siwild}{SiWild}
 \renewcommand{\cite}[1]{}
 \begin{document}
 \title{Supplement to ``Sinhala Speech Recognition Beyond Read Speech: A Verified Noisy, Code-Switched Test Set and a Compact CTC Recogniser''}
 \author{Shanaka A. Samarakoon}
 \maketitle
-\noindent Full versions of the paper's tables: every system with CER and WER, the confidence intervals of every paired comparison, all twelve noise conditions with standard deviations, and the \siwild{} sources with channel names. All are generated from the released per-clip outputs by \texttt{eval/analyze.py} and \texttt{eval/make\_tables.py}.
+\noindent Full versions of the paper's tables: every system with CER and WER, the confidence intervals of every paired comparison, all twelve noise conditions with standard deviations, the \siwild{} sources with channel names, code-switching, timing on GPU, CPU and AWS Lambda, and accuracy by segment length. All are generated from the released per-clip outputs by \texttt{eval/analyze.py} and \texttt{eval/make\_tables.py}.
 \input{tables/full_main}
 \input{tables/full_ablation}
 \input{tables/full_curve}
@@ -17,4 +17,7 @@
 \input{tables/full_videos}
 \IfFileExists{tables/full_pub.tex}{\input{tables/full_pub}}{}
 \IfFileExists{tables/full_speed.tex}{\input{tables/full_speed}}{}
+\input{tables/cs}
+\IfFileExists{tables/full_lambda.tex}{\input{tables/full_lambda}}{}
+\IfFileExists{tables/full_segments.tex}{\input{tables/full_segments}}{}
 \end{document}

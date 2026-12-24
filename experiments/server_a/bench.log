@@ -1,0 +1,137 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+clean 196 of 1500
+clean 90 of 405
+read 80 6.9 min mixed 13
+youtube 77 10.8 min mixed 31
+codesw 62 8.3 min mixed 62
+omni 20 22.9 min mixed 0
+>> whisper SinhaSpeech/whisper-small-sinhala-run12-best
+## SinhaSpeech/whisper-small-sinhala-run12-best 241.7 M 559 MB
+   read {'n': 80, 'wer': 41.9, 'cer': 20.0, 'cer_nospace': 20.3, 'skel_cer': 4.6, 'latin_recall': 0.0, 'rtf': 0.0678, 'p95_s': 0.53}
+   youtube {'n': 77, 'wer': 37.5, 'cer': 15.1, 'cer_nospace': 16.0, 'skel_cer': 9.7, 'latin_recall': 65.6, 'rtf': 0.1103, 'p95_s': 1.92}
+   codesw {'n': 62, 'wer': 56.4, 'cer': 52.4, 'cer_nospace': 58.2, 'skel_cer': 17.3, 'latin_recall': 15.6, 'rtf': 0.1011, 'p95_s': 1.33}
+   omni {'n': 20, 'wer': 33.4, 'cer': 15.2, 'cer_nospace': 15.5, 'skel_cer': 11.1, 'latin_recall': None, 'rtf': 0.1116, 'p95_s': 10.95}
+   youtube_mixed {'n': 31, 'wer': 34.9, 'cer': 17.1, 'cer_nospace': 18.3, 'skel_cer': 11.2, 'latin_recall': 65.6, 'rtf': 0.1337, 'p95_s': 2.16}
+   youtube_plain {'n': 46, 'wer': 41.1, 'cer': 12.4, 'cer_nospace': 12.9, 'skel_cer': 7.7, 'latin_recall': None, 'rtf': 0.0925, 'p95_s': 1.11}
+  40G
+>> omni_ctc hf-audio/omniasr-ctc-300m-v2
+## hf-audio/omniasr-ctc-300m-v2 326.0 M 983 MB
+   read {'n': 80, 'wer': 83.1, 'cer': 61.9, 'cer_nospace': 67.8, 'skel_cer': 55.0, 'latin_recall': 15.5, 'rtf': 0.0064, 'p95_s': 0.04}
+   youtube {'n': 77, 'wer': 65.8, 'cer': 30.7, 'cer_nospace': 32.7, 'skel_cer': 14.8, 'latin_recall': 0.0, 'rtf': 0.0046, 'p95_s': 0.05}
+   codesw {'n': 62, 'wer': 69.4, 'cer': 58.3, 'cer_nospace': 65.6, 'skel_cer': 13.9, 'latin_recall': 8.0, 'rtf': 0.0047, 'p95_s': 0.05}
+   omni {'n': 20, 'wer': 48.8, 'cer': 12.2, 'cer_nospace': 11.5, 'skel_cer': 6.7, 'latin_recall': None, 'rtf': 0.0062, 'p95_s': 0.57}
+   youtube_mixed {'n': 31, 'wer': 68.5, 'cer': 39.2, 'cer_nospace': 42.6, 'skel_cer': 19.0, 'latin_recall': 0.0, 'rtf': 0.0044, 'p95_s': 0.05}
+   youtube_plain {'n': 46, 'wer': 62.2, 'cer': 19.6, 'cer_nospace': 19.9, 'skel_cer': 9.6, 'latin_recall': None, 'rtf': 0.0048, 'p95_s': 0.05}
+  39G
+>> whisper heymeowcat/whisper-small-sinhala
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+## heymeowcat/whisper-small-sinhala 241.7 M 559 MB
+   read {'n': 80, 'wer': 22.6, 'cer': 5.4, 'cer_nospace': 5.1, 'skel_cer': 2.4, 'latin_recall': 94.8, 'rtf': 0.0593, 'p95_s': 0.52}
+   youtube {'n': 77, 'wer': 60.7, 'cer': 35.1, 'cer_nospace': 36.6, 'skel_cer': 23.3, 'latin_recall': 0.0, 'rtf': 0.1052, 'p95_s': 1.56}
+   codesw {'n': 62, 'wer': 71.9, 'cer': 68.1, 'cer_nospace': 75.2, 'skel_cer': 18.9, 'latin_recall': 0.2, 'rtf': 0.1142, 'p95_s': 1.26}
+   omni {'n': 20, 'wer': 76.8, 'cer': 45.0, 'cer_nospace': 46.2, 'skel_cer': 39.8, 'latin_recall': None, 'rtf': 0.095, 'p95_s': 8.01}
+   youtube_mixed {'n': 31, 'wer': 69.2, 'cer': 48.2, 'cer_nospace': 50.9, 'skel_cer': 32.1, 'latin_recall': 0.0, 'rtf': 0.1278, 'p95_s': 1.73}
+   youtube_plain {'n': 46, 'wer': 49.4, 'cer': 18.0, 'cer_nospace': 18.1, 'skel_cer': 12.4, 'latin_recall': None, 'rtf': 0.088, 'p95_s': 1.15}
+  26G
+>> whisper Ransaka/whisper-tiny-sinhala-20k-8k-steps-v2
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+## Ransaka/whisper-tiny-sinhala-20k-8k-steps-v2 37.8 M 98 MB
+   read {'n': 80, 'wer': 42.1, 'cer': 57.2, 'cer_nospace': 63.9, 'skel_cer': 6.7, 'latin_recall': 69.0, 'rtf': 0.0328, 'p95_s': 0.26}
+   youtube {'n': 77, 'wer': 86.8, 'cer': 55.0, 'cer_nospace': 56.8, 'skel_cer': 41.1, 'latin_recall': 0.0, 'rtf': 0.0515, 'p95_s': 1.24}
+   codesw {'n': 62, 'wer': 88.6, 'cer': 79.1, 'cer_nospace': 85.4, 'skel_cer': 36.8, 'latin_recall': 4.2, 'rtf': 0.0517, 'p95_s': 1.13}
+   omni {'n': 20, 'wer': 88.7, 'cer': 59.3, 'cer_nospace': 60.0, 'skel_cer': 49.0, 'latin_recall': None, 'rtf': 0.0398, 'p95_s': 4.37}
+   youtube_mixed {'n': 31, 'wer': 91.7, 'cer': 68.1, 'cer_nospace': 71.6, 'skel_cer': 52.5, 'latin_recall': 0.0, 'rtf': 0.0636, 'p95_s': 1.28}
+   youtube_plain {'n': 46, 'wer': 80.1, 'cer': 37.9, 'cer_nospace': 37.8, 'skel_cer': 26.9, 'latin_recall': None, 'rtf': 0.0422, 'p95_s': 0.55}
+  26G
+>> ctc janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+## janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k 315.5 M 962 MB
+   read {'n': 80, 'wer': 37.4, 'cer': 18.8, 'cer_nospace': 20.2, 'skel_cer': 4.4, 'latin_recall': 0.0, 'rtf': 0.0064, 'p95_s': 0.04}
+   youtube {'n': 77, 'wer': 61.7, 'cer': 27.0, 'cer_nospace': 28.2, 'skel_cer': 12.2, 'latin_recall': 0.0, 'rtf': 0.0046, 'p95_s': 0.05}
+   codesw {'n': 62, 'wer': 69.7, 'cer': 65.5, 'cer_nospace': 73.4, 'skel_cer': 9.0, 'latin_recall': 0.0, 'rtf': 0.0047, 'p95_s': 0.05}
+   omni {'n': 20, 'wer': 46.3, 'cer': 12.4, 'cer_nospace': 11.8, 'skel_cer': 6.6, 'latin_recall': None, 'rtf': 0.0062, 'p95_s': 0.57}
+   youtube_mixed {'n': 31, 'wer': 67.8, 'cer': 37.2, 'cer_nospace': 40.0, 'skel_cer': 17.0, 'latin_recall': 0.0, 'rtf': 0.0044, 'p95_s': 0.05}
+   youtube_plain {'n': 46, 'wer': 53.4, 'cer': 13.7, 'cer_nospace': 12.9, 'skel_cer': 6.1, 'latin_recall': None, 'rtf': 0.0047, 'p95_s': 0.05}
+  25G
+>> whisper_lora SPEAK-ASR/whisper-si-exp-10-medium-all
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+## SPEAK-ASR/whisper-si-exp-10-medium-all 763.9 M 1653 MB
+   read {'n': 80, 'wer': 13.6, 'cer': 3.3, 'cer_nospace': 3.2, 'skel_cer': 1.0, 'latin_recall': 96.6, 'rtf': 0.121, 'p95_s': 1.02}
+   youtube {'n': 77, 'wer': 24.7, 'cer': 12.2, 'cer_nospace': 12.7, 'skel_cer': 7.9, 'latin_recall': 61.6, 'rtf': 0.2196, 'p95_s': 3.52}
+   codesw {'n': 62, 'wer': 28.9, 'cer': 21.1, 'cer_nospace': 23.6, 'skel_cer': 4.5, 'latin_recall': 64.2, 'rtf': 0.1524, 'p95_s': 2.6}
+   omni {'n': 20, 'wer': 36.1, 'cer': 14.7, 'cer_nospace': 15.0, 'skel_cer': 10.0, 'latin_recall': None, 'rtf': 0.2804, 'p95_s': 43.96}
+   youtube_mixed {'n': 31, 'wer': 37.7, 'cer': 19.9, 'cer_nospace': 21.1, 'skel_cer': 13.4, 'latin_recall': 61.6, 'rtf': 0.247, 'p95_s': 4.16}
+   youtube_plain {'n': 46, 'wer': 7.1, 'cer': 2.1, 'cer_nospace': 1.9, 'skel_cer': 1.1, 'latin_recall': None, 'rtf': 0.1987, 'p95_s': 2.39}
+  21G
+>> whisper Lingalingeswaran/whisper-small-sinhala
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+## Lingalingeswaran/whisper-small-sinhala 241.7 M 559 MB
+   read {'n': 80, 'wer': 38.1, 'cer': 10.9, 'cer_nospace': 10.4, 'skel_cer': 4.7, 'latin_recall': 77.6, 'rtf': 0.0597, 'p95_s': 0.51}
+   youtube {'n': 77, 'wer': 79.0, 'cer': 46.1, 'cer_nospace': 47.2, 'skel_cer': 28.8, 'latin_recall': 0.0, 'rtf': 0.1439, 'p95_s': 2.84}
+   codesw {'n': 62, 'wer': 71.9, 'cer': 67.1, 'cer_nospace': 74.7, 'skel_cer': 19.4, 'latin_recall': 5.9, 'rtf': 0.1727, 'p95_s': 2.99}
+   omni {'n': 20, 'wer': 79.6, 'cer': 47.9, 'cer_nospace': 48.6, 'skel_cer': 36.8, 'latin_recall': None, 'rtf': 0.0941, 'p95_s': 9.99}
+   youtube_mixed {'n': 31, 'wer': 84.7, 'cer': 63.0, 'cer_nospace': 65.9, 'skel_cer': 42.5, 'latin_recall': 0.0, 'rtf': 0.1527, 'p95_s': 2.71}
+   youtube_plain {'n': 46, 'wer': 71.3, 'cer': 23.8, 'cer_nospace': 23.0, 'skel_cer': 11.8, 'latin_recall': None, 'rtf': 0.1372, 'p95_s': 2.88}
+  20G
+>> ctc TriLinSL/w2v-bert-2.0-sinhala-30h
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+## TriLinSL/w2v-bert-2.0-sinhala-30h 605.8 M 1555 MB
+   read {'n': 80, 'wer': 34.0, 'cer': 7.4, 'cer_nospace': 7.0, 'skel_cer': 3.0, 'latin_recall': 63.8, 'rtf': 0.0346, 'p95_s': 0.32}
+   youtube {'n': 77, 'wer': 63.6, 'cer': 27.1, 'cer_nospace': 28.0, 'skel_cer': 12.7, 'latin_recall': 0.0, 'rtf': 0.0308, 'p95_s': 0.34}
+   codesw {'n': 62, 'wer': 65.8, 'cer': 61.6, 'cer_nospace': 69.7, 'skel_cer': 7.5, 'latin_recall': 2.1, 'rtf': 0.0271, 'p95_s': 0.32}
+   omni {'n': 20, 'wer': 49.1, 'cer': 12.2, 'cer_nospace': 11.4, 'skel_cer': 5.9, 'latin_recall': None, 'rtf': 0.0217, 'p95_s': 2.1}
+   youtube_mixed {'n': 31, 'wer': 72.3, 'cer': 37.9, 'cer_nospace': 40.2, 'skel_cer': 17.1, 'latin_recall': 0.0, 'rtf': 0.0328, 'p95_s': 0.36}
+   youtube_plain {'n': 46, 'wer': 51.9, 'cer': 13.0, 'cer_nospace': 12.2, 'skel_cer': 7.1, 'latin_recall': None, 'rtf': 0.0293, 'p95_s': 0.32}
+  18G
+>> mms facebook/mms-1b-all
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/stt/.venv/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 1973, in _from_pretrained
+    tokenizer = cls(*init_inputs, **init_kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/stt/.venv/lib/python3.12/site-packages/transformers/models/wav2vec2/tokenization_wav2vec2.py", line 160, in __init__
+    self.encoder = self.vocab[target_lang]
+                   ~~~~~~~~~~^^^^^^^^^^^^^
+KeyError: 'sin'
+  18G
+>> omni_ctc hf-audio/omniasr-ctc-1b-v2
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+## hf-audio/omniasr-ctc-1b-v2 975.7 M 2224 MB
+   read {'n': 80, 'wer': 59.5, 'cer': 32.6, 'cer_nospace': 34.5, 'skel_cer': 22.7, 'latin_recall': 15.5, 'rtf': 0.0117, 'p95_s': 0.08}
+   youtube {'n': 77, 'wer': 55.2, 'cer': 26.5, 'cer_nospace': 29.0, 'skel_cer': 10.9, 'latin_recall': 0.0, 'rtf': 0.0088, 'p95_s': 0.09}
+   codesw {'n': 62, 'wer': 61.3, 'cer': 54.3, 'cer_nospace': 61.8, 'skel_cer': 11.8, 'latin_recall': 18.7, 'rtf': 0.009, 'p95_s': 0.09}
+   omni {'n': 20, 'wer': 35.2, 'cer': 8.5, 'cer_nospace': 8.3, 'skel_cer': 4.3, 'latin_recall': None, 'rtf': 0.0099, 'p95_s': 0.88}
+   youtube_mixed {'n': 31, 'wer': 57.3, 'cer': 33.5, 'cer_nospace': 37.4, 'skel_cer': 12.2, 'latin_recall': 0.0, 'rtf': 0.0085, 'p95_s': 0.1}
+   youtube_plain {'n': 46, 'wer': 52.5, 'cer': 17.5, 'cer_nospace': 18.1, 'skel_cer': 9.2, 'latin_recall': None, 'rtf': 0.0089, 'p95_s': 0.08}
+  14G
+>> omni_llm hf-audio/omniasr-llm-300m-v2
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/stt/.venv/lib/python3.12/site-packages/transformers/models/omniasr/modeling_omniasr.py", line 494, in get_placeholder_mask
+    torch_compilable_check(
+  File "/workspace/stt/.venv/lib/python3.12/site-packages/transformers/utils/import_utils.py", line 2027, in torch_compilable_check
+    torch._check_with(error_type, cond, msg_callable)
+  File "/workspace/stt/.venv/lib/python3.12/site-packages/torch/__init__.py", line 2118, in _check_with
+    raise error_type(message_evaluated)
+ValueError: Audio features and audio tokens do not match, tokens: 0, features: 249
+  16G
+>> whisper kasunw/whisper-large-v3-sinhala kasunw/whisper-large-v3-sinhala openai/whisper-large-v3
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  16G
+ALLDONE
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/533 [00:00<?, ?it/s]Loading weights:  56%|█████▋    | 300/533 [00:00<00:00, 2967.71it/s]Loading weights: 100%|██████████| 533/533 [00:00<00:00, 819.42it/s] 
+Loading weights:   0%|          | 0/533 [00:00<?, ?it/s]Loading weights:  79%|███████▉  | 421/533 [00:00<00:00, 3500.60it/s]Loading weights: 100%|██████████| 533/533 [00:00<00:00, 835.64it/s] 
+## hf-audio/omniasr-llm-300m-v2 1638.5 M 3502 MB
+   read {'n': 80, 'wer': 52.6, 'cer': 25.2, 'cer_nospace': 25.8, 'skel_cer': 5.7, 'latin_recall': 0.0, 'rtf': 0.0798, 'p95_s': 0.61}
+   youtube {'n': 77, 'wer': 50.2, 'cer': 25.6, 'cer_nospace': 27.2, 'skel_cer': 11.4, 'latin_recall': 0.0, 'rtf': 0.1417, 'p95_s': 2.31}
+   codesw {'n': 62, 'wer': 66.7, 'cer': 67.2, 'cer_nospace': 76.0, 'skel_cer': 7.6, 'latin_recall': 0.2, 'rtf': 0.144, 'p95_s': 1.6}
+   omni {'n': 20, 'wer': 28.6, 'cer': 8.7, 'cer_nospace': 8.5, 'skel_cer': 5.1, 'latin_recall': None, 'rtf': 0.1545, 'p95_s': 13.9}
+   youtube_mixed {'n': 31, 'wer': 53.6, 'cer': 35.1, 'cer_nospace': 38.4, 'skel_cer': 15.4, 'latin_recall': 0.0, 'rtf': 0.1825, 'p95_s': 3.36}
+   youtube_plain {'n': 46, 'wer': 45.5, 'cer': 13.2, 'cer_nospace': 12.7, 'skel_cer': 6.4, 'latin_recall': None, 'rtf': 0.1106, 'p95_s': 1.39}
+Loading weights:   0%|          | 0/1259 [00:00<?, ?it/s]Loading weights:  22%|██▏       | 281/1259 [00:00<00:00, 2490.65it/s]Loading weights:  42%|████▏     | 531/1259 [00:00<00:00, 2459.20it/s]Loading weights:  62%|██████▏   | 777/1259 [00:00<00:00, 2418.11it/s]Loading weights:  81%|████████  | 1019/1259 [00:00<00:00, 2274.89it/s]Loading weights:  99%|█████████▉| 1248/1259 [00:00<00:00, 2161.23it/s]Loading weights: 100%|██████████| 1259/1259 [00:00<00:00, 2278.39it/s]
+## kasunw/whisper-large-v3-sinhala 1543.5 M 3276 MB
+   read {'n': 80, 'wer': 29.3, 'cer': 6.3, 'cer_nospace': 5.8, 'skel_cer': 2.5, 'latin_recall': 93.1, 'rtf': 0.1732, 'p95_s': 1.42}
+   youtube {'n': 77, 'wer': 60.0, 'cer': 29.6, 'cer_nospace': 31.4, 'skel_cer': 15.7, 'latin_recall': 0.0, 'rtf': 0.3162, 'p95_s': 5.12}
+   codesw {'n': 62, 'wer': 56.5, 'cer': 55.0, 'cer_nospace': 62.4, 'skel_cer': 6.5, 'latin_recall': 19.4, 'rtf': 0.3037, 'p95_s': 3.67}
+   omni {'n': 20, 'wer': 53.9, 'cer': 21.4, 'cer_nospace': 21.7, 'skel_cer': 14.1, 'latin_recall': None, 'rtf': 0.2873, 'p95_s': 27.54}
+   youtube_mixed {'n': 31, 'wer': 66.1, 'cer': 40.1, 'cer_nospace': 43.6, 'skel_cer': 20.5, 'latin_recall': 0.0, 'rtf': 0.3999, 'p95_s': 6.79}
+   youtube_plain {'n': 46, 'wer': 51.7, 'cer': 15.8, 'cer_nospace': 15.6, 'skel_cer': 9.6, 'latin_recall': None, 'rtf': 0.2523, 'p95_s': 3.13}

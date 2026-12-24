@@ -2,9 +2,9 @@
 \caption{Speed on the 82 \siwild{} clips (14.2\,min) on otherwise idle hardware: real-time factor (processing time / audio duration; lower is faster), mean $\pm$ s.d. over $n$ full passes, and the \siwild{} CER of the same run, which checks that each build transcribes as in the main results. One clip at a time after a warm-up clip; audio loading excluded. Ours: the released \texttt{transcribe.py}, decoding included. Apple M3: 8 cores, 24\,GB. Whisper models decode greedily with up to 440 new tokens; the CTranslate2 runs raise its decoding limit, which otherwise stops Sinhala outputs at 224 tokens.}\label{tab:fullspeed}
 \begin{tabular}{llccc}\toprule System & Hardware, runtime & RTF & $n$ & CER \\ \midrule
 Ours 12-layer int8 & M3 CPU, ONNX Runtime int8 & 0.043 $\pm$ 0.001 & 5 & 16.4 \\
-Ours 12-layer int8 + word model & M3 CPU, ONNX Runtime int8 & 0.045 $\pm$ 0.000 & 5 & 16.8 \\
+Ours 12-layer int8 + word model & M3 CPU, ONNX Runtime int8 & 0.045 $\pm$ 0.000 & 5 & 16.6 \\
 Ours 24-layer int8 & M3 CPU, ONNX Runtime int8 & 0.062 $\pm$ 0.000 & 5 & 12.7 \\
-Ours 24-layer int8 + word model & M3 CPU, ONNX Runtime int8 & 0.063 $\pm$ 0.000 & 5 & 11.6 \\
+Ours 24-layer int8 + word model & M3 CPU, ONNX Runtime int8 & 0.063 $\pm$ 0.000 & 5 & 11.4 \\
 Ours 24-layer & M3 CPU, PyTorch fp32 & 0.048 & 1 & 12.8 \\
 Ours 24-layer, greedy & RTX A4000, fp16 & 0.003 $\pm$ 0.000 & 3 & 12.6 \\
 SPEAK-ASR Whisper-medium & M3 CPU, CTranslate2 int8 & 1.527 & 1 & 9.9 \\

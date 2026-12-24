@@ -1,0 +1,2 @@
+CPU int8 rerun 2026-12-24 (eval_lm.py), Apple M3, onnxruntime librosa numpy: 1.32.0 0.11.0 1.26.4
+Output identical on 3 repeats of 6 clips (det_cpu.py). Superseded runs (env not recorded) in results/superseded/: same model and audio, text differed on 5-20 clips per set, CER within 0.3 points.

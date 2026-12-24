@@ -69,6 +69,11 @@ cd paper && tectonic -X compile --keep-logs main.tex
   - AWS SSO expiry on 2026-12-23 ~20:10 lost one queue segment; nothing partial was written, and it was rerun in `rep_rest.sh`.
   - SSO expiry on 2026-12-24 ~10:00 paused `extra_reps.sh`; it resumed 10:10 after login.
 
+## Independent validation (2026-12-24)
+- `eval/validate_claims.py` re-derives the paper's numbers from raw logs and records; output in `eval/results/validation.json` (774 checks, 1 rounding mismatch).
+- CPU int8 rerun: `eval/results_rerun/` with environment `env.txt` (ONNX Runtime 1.32.0, librosa 0.11.0, numpy 1.26.4); determinism test `eval/det_cpu.py`. Older runs, environment unrecorded, in `eval/results/superseded/`.
+- Server a and b STT logs, copied from `sinhala-tts/server_backup`, are in `experiments/server_a/` (stage 1, 12-layer distillation) and `experiments/server_b/` (stage 2, `t2.log`).
+
 ## Keeping it safe
 
 - Copy new server results with `experiments/sync_server_c.sh` (only text results, no models or audio, no keys).

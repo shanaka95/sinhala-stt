@@ -110,7 +110,8 @@ if C:
 V = S["video"]; man = jl("ytnoisy/manifest.jsonl"); cand = jl("ytnoisy/candidates.jsonl")
 info = json.load(open("video_info.json", encoding="utf8"))   # id, title, channel, licence, date of the 9 SiWild source videos (from yt-dlp .info.json)
 kept = collections.Counter(os.path.basename(r["path"])[:11] for r in man)
-latin = collections.Counter(os.path.basename(r["path"])[:11] for r in man if any(c.isascii() and c.isalpha() for c in r["text"]))
+ADJT = {k: v["text"] for k, v in json.load(open("ytnoisy/adjudicated.json", encoding="utf8")).items() if v["status"] != "unusable"} if os.path.exists("ytnoisy/adjudicated.json") else {}   # second-pass references, as scored
+latin = collections.Counter(os.path.basename(r["path"])[:11] for r in man if any(c.isascii() and c.isalpha() for c in ADJT.get(os.path.splitext(os.path.basename(r["path"]))[0], r["text"])))
 ncand = collections.Counter(c["video"] for c in cand)
 dur = collections.Counter(); [dur.update({os.path.basename(r["path"])[:11]: r["dur"]}) for r in man]
 sysv = ["own-t2+LM", "SPEAK-ASR/whisper-si-exp-10-medium-all", "janiduchamika+LM", "hf-audio/omniasr-ctc-300m-v2"]
@@ -265,6 +266,19 @@ if lrows and os.path.isdir(SP):
     open(f"{T}/deploy.tex", "w").write("\n".join(L) + "\n")
     rat = [BEST["speak-asr-baseline", m][1]["cost_per_audio_h"] / BEST["sinhala-stt-24", m][1]["cost_per_audio_h"] for m in (2048, 10240) if ("speak-asr-baseline", m) in BEST and ("sinhala-stt-24", m) in BEST]
     if rat: S["lambda"]["costratio"] = f"{min(rat):.0f}--{max(rat):.0f}"   # SPEAK-ASR $/audio-h over ours (24-layer), each at its faster setting, same memory
+
+# ---------- Table: segment length (results/segments.json from segments.py): accuracy when audio is cut at pauses into segments of at most L s, as a live service would ----------
+if os.path.exists("results/segments.json"):
+    SG = json.load(open("results/segments.json")); Ls = sorted({v["max_segment_s"] for v in SG.values()})
+    L = ["\\begin{table}[t]\\centering\\footnotesize\\setlength{\\tabcolsep}{4pt}",
+         "\\caption{Segment length: CER \\% of our 24-layer int8 model on CPU when audio is cut at its quietest 0.2\\,s into segments of at most $L$ seconds, as a live service would to return text soon after each pause (text for a segment is ready one recognition time after it ends). $L=20$ is the shipped setting. Greedy / with the word model.}\\label{tab:segments}",
+         "\\begin{tabular}{rccc}\\toprule $L$ (s) & \\siwild & Bank & SVAB \\\\ \\midrule"]
+    for l in Ls:
+        g, w = SG[f"{l}s"]["cer"], SG[f"{l}s+LM"]["cer"]
+        L.append(f"{l} & " + " & ".join(f"{g[x]:.1f} / {w[x]:.1f}" for x in ("siwild", "bank", "svab")) + " \\\\")
+        S.setdefault("seg", {})[str(l)] = {x: dict(g=f"{g[x]:.1f}", lm=f"{w[x]:.1f}") for x in ("siwild", "bank", "svab")}
+    L += ["\\bottomrule\\end{tabular}\\end{table}"]
+    open(f"{T}/full_segments.tex", "w").write("\n".join(L) + "\n")
 
 # ================= compact tables for the 6-page paper (full versions above go to the supplement) =================
 SHORTN = {"own-t2+LM": "Ours + word model", "own-t2": "Ours, greedy", "local:ours-int8+LM": "Ours int8 CPU + WM", "local:ours12-int8+LM": "Ours 12-layer int8 + WM",

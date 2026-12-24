@@ -7,6 +7,8 @@ R = [json.loads(l) for l in open(sys.argv[1] if len(sys.argv) > 1 else f"{E}/res
 sys.path.insert(0, E); from norm import norm          # the paper's scoring (analyze.py)
 from rapidfuzz.distance import Levenshtein; ed = Levenshtein.distance
 REF = {os.path.basename(json.loads(l)["path"]): json.loads(l)["text"] for l in open(f"{E}/ytnoisy/manifest.jsonl", encoding="utf8")}
+ADJ = f"{E}/ytnoisy/adjudicated.json"   # second-pass references, as in every other SiWild score in the paper
+if os.path.exists(ADJ): REF.update({k + ".wav": v["text"] for k, v in json.load(open(ADJ, encoding="utf8")).items() if v["status"] != "unusable"})
 G = collections.defaultdict(list)
 for r in R:
     if r["kind"] == "warm" and r["cold"]: r = dict(r, kind="cold-in-pass")   # first request after a configuration change: not a warm measurement

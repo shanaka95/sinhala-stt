@@ -1,0 +1,36 @@
+Loading weights:   0%|          | 0/422 [00:00<?, ?it/s]Loading weights: 100%|██████████| 422/422 [00:00<00:00, 12154.31it/s]
+params M 315.6 train h {'omni': 7.4, 'yt': 7.2, 'slr': 176.9, 'cs': 1.2, 'biz': 1.6, 'en': 10.1} val 561 vocab 118
+step 100 loss 1.650 gn 11.18 lr 4.7e-05 1.520s/step 50x realtime vram 6.0G
+step 200 loss 1.420 gn 6.89 lr 3.8e-05 2.188s/step 35x realtime vram 6.0G
+EVAL 200 36.56 {"cs": {"cer": 13.28, "wer": 42.73, "skel": 8.6, "latin": 57.3}, "slr": {"cer": 26.03, "wer": 74.82, "skel": 11.33, "latin": 10.7}, "yt": {"cer": 31.75, "wer": 73.8, "skel": 18.7, "latin": 33.3}}
+   R පුද්ගලයකු 
+   H උද්ගරයකු
+   R අරුමයක් නොවේ 
+   H අරුමයක්නොවේ
+   R හමුදාව තුළ තියෙන නායකත්ව ලක්ෂණ පුහුණු කිරීම 
+   H හමුදාවති ගෙහෙන් මායකත්තළක්ෂය කුර්ම කිරිම
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.13it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.13it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.27it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.27it/s]
+step 300 loss 1.222 gn 7.65 lr 2.6e-05 1.303s/step 58x realtime vram 6.0G
+step 400 loss 1.096 gn 7.09 lr 1.3e-05 2.150s/step 36x realtime vram 6.0G
+EVAL 400 31.98 {"cs": {"cer": 13.65, "wer": 39.2, "skel": 8.18, "latin": 52.7}, "slr": {"cer": 20.73, "wer": 66.61, "skel": 9.9, "latin": 10.7}, "yt": {"cer": 26.57, "wer": 66.68, "skel": 16.9, "latin": 33.9}}
+   R පුද්ගලයකු 
+   H උද්ගරයතහු
+   R අරුමයක් නොවේ 
+   H අරුමයක් නොවේ
+   R හමුදාව තුළ තියෙන නායකත්ව ලක්ෂණ පුහුණු කිරීම 
+   H හමුදාවති ගැහ නායකත්ව ලක්ෂ කුන්ම කිරිම
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.46it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.46it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.29it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.29it/s]
+step 500 loss 1.075 gn 6.90 lr 4.3e-06 1.264s/step 60x realtime vram 6.0G
+step 600 loss 1.047 gn 9.14 lr 1.0e-06 1.908s/step 40x realtime vram 6.0G
+EVAL 600 30.73 {"cs": {"cer": 13.65, "wer": 40.11, "skel": 7.76, "latin": 51.7}, "slr": {"cer": 19.85, "wer": 64.39, "skel": 9.78, "latin": 21.4}, "yt": {"cer": 25.35, "wer": 64.74, "skel": 15.79, "latin": 35.7}}
+   R පුද්ගලයකු 
+   H උද්ගර යකු
+   R අරුමයක් නොවේ 
+   H අරුමයක් නොවේ
+   R හමුදාව තුළ තියෙන නායකත්ව ලක්ෂණ පුහුණු කිරීම 
+   H හමුදාවති ගැහ නායකත්වලක්ෂර කුරුන්ම කිරිම
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.41it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.41it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.48it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.48it/s]
+TRAINDONE best 30.72666666666667

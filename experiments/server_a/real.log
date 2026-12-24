@@ -1,0 +1,414 @@
+params M 315.6 train h {'en': 10.1, 'cs': 1.2, 'omni': 7.4, 'biz': 1.6, 'slr': 176.9, 'yt': 7.2} val 561 vocab 118
+step 100 loss 1.874 gn 7.73 lr 1.4e-05 0.813s/step 93x realtime vram 6.0G
+step 200 loss 1.376 gn 15.39 lr 2.8e-05 0.653s/step 117x realtime vram 6.0G
+step 300 loss 1.286 gn 20.70 lr 4.2e-05 0.652s/step 116x realtime vram 6.0G
+step 400 loss 1.286 gn 8.29 lr 5.6e-05 0.656s/step 118x realtime vram 6.0G
+step 500 loss 1.315 gn 6.54 lr 6.8e-05 0.658s/step 116x realtime vram 6.0G
+EVAL 500 36.51 {"cs": {"cer": 17.19, "wer": 50.11, "skel": 9.43, "latin": 40.7}, "slr": {"cer": 24.69, "wer": 71.68, "skel": 12.17, "latin": 3.6}, "yt": {"cer": 28.74, "wer": 71.27, "skel": 17.31, "latin": 18.2}}
+   R පුද්ගලයකු 
+   H උද්යරකු
+   R අරුමයක් නොවේ 
+   H පරුමයක් නුවේ
+   R හමුදාව තුළ තියෙන නායකත්ව ලක්ෂණ පුහුණු කිරීම 
+   H හමුදාවතිගැහැ නායකත් ලක්ෂ ිපුමු කිරිම
+step 600 loss 1.325 gn 9.99 lr 6.8e-05 0.649s/step 117x realtime vram 6.0G
+step 700 loss 1.198 gn 25.33 lr 6.7e-05 0.654s/step 116x realtime vram 6.0G
+step 800 loss 1.189 gn 29.67 lr 6.6e-05 0.661s/step 116x realtime vram 6.0G
+step 900 loss 1.197 gn 8.20 lr 6.5e-05 0.654s/step 117x realtime vram 6.0G
+step 1000 loss 1.191 gn 12.59 lr 6.3e-05 0.654s/step 117x realtime vram 6.0G
+EVAL 1000 34.32 {"cs": {"cer": 15.56, "wer": 46.82, "skel": 10.78, "latin": 41.1}, "slr": {"cer": 20.8, "wer": 66.79, "skel": 10.52, "latin": 35.7}, "yt": {"cer": 27.33, "wer": 68.58, "skel": 17.98, "latin": 23.0}}
+   R පුද්ගලයකු 
+   H උද්හරලකු
+   R අරුමයක් නොවේ 
+   H අරුමයක් නොවේ
+   R හමුදාව තුළ තියෙන නායකත්ව ලක්ෂණ පුහුණු කිරීම 
+   H හමුදාවති ගැන ගායකත්ව ලක්ෂන උන්ම කිරින
+step 1100 loss 1.045 gn 15.50 lr 6.2e-05 0.660s/step 117x realtime vram 6.0G
+step 1200 loss 1.082 gn 5.42 lr 6.1e-05 0.653s/step 117x realtime vram 6.0G
+step 1300 loss 1.078 gn 7.34 lr 5.9e-05 0.661s/step 115x realtime vram 6.0G
+step 1400 loss 1.114 gn 15.81 lr 5.8e-05 0.656s/step 117x realtime vram 6.0G
+step 1500 loss 1.105 gn 4.90 lr 5.6e-05 0.649s/step 117x realtime vram 6.0G
+EVAL 1500 32.5 {"cs": {"cer": 13.89, "wer": 45.8, "skel": 10.13, "latin": 47.5}, "slr": {"cer": 20.66, "wer": 65.31, "skel": 11.33, "latin": 17.9}, "yt": {"cer": 25.28, "wer": 64.13, "skel": 16.21, "latin": 30.5}}
+   R පුද්ගලයකු 
+   H උද්ගලිගතතු
+   R අරුමයක් නොවේ 
+   H අරුමයක් නොවේ
+   R හමුදාව තුළ තියෙන නායකත්ව ලක්ෂණ පුහුණු කිරීම 
+   H හමුදාවති ගැහ නායකත්ව ලක්ෂයයකූම්ම කිරිම
+step 1600 loss 1.036 gn 6.56 lr 5.4e-05 0.657s/step 116x realtime vram 6.0G
+step 1700 loss 1.010 gn 5.64 lr 5.2e-05 0.658s/step 117x realtime vram 6.0G
+step 1800 loss 0.957 gn 6.59 lr 5.0e-05 0.660s/step 117x realtime vram 6.0G
+step 1900 loss 0.947 gn 4.28 lr 4.8e-05 0.664s/step 116x realtime vram 6.0G
+step 2000 loss 0.935 gn 18.13 lr 4.6e-05 0.665s/step 116x realtime vram 6.0G
+EVAL 2000 30.06 {"cs": {"cer": 12.77, "wer": 37.27, "skel": 8.27, "latin": 49.6}, "slr": {"cer": 19.38, "wer": 62.36, "skel": 10.21, "latin": 10.7}, "yt": {"cer": 23.75, "wer": 60.62, "skel": 15.79, "latin": 32.3}}
+   R පුද්ගලයකු 
+   H උද්ගරයකු
+   R අරුමයක් නොවේ 
+   H අරුමයක් නොවේ
+   R හමුදාව තුළ තියෙන නායකත්ව ලක්ෂණ පුහුණු කිරීම 
+   H හමුදාවති ගැහැම නායකත්ත ලක්ෂ පුම්ම කිරිම
+step 2100 loss 0.972 gn 6.18 lr 4.4e-05 0.660s/step 116x realtime vram 6.0G
+step 2200 loss 0.906 gn 14.30 lr 4.2e-05 0.659s/step 116x realtime vram 6.0G
+step 2300 loss 0.930 gn 6.49 lr 4.0e-05 0.657s/step 117x realtime vram 6.0G
+step 2400 loss 0.914 gn 5.09 lr 3.8e-05 0.650s/step 116x realtime vram 6.0G
+step 2500 loss 0.892 gn 4.58 lr 3.6e-05 0.651s/step 117x realtime vram 6.0G
+EVAL 2500 27.93 {"cs": {"cer": 10.27, "wer": 34.32, "skel": 8.6, "latin": 58.5}, "slr": {"cer": 18.04, "wer": 60.79, "skel": 9.32, "latin": 17.9}, "yt": {"cer": 22.77, "wer": 57.91, "skel": 14.78, "latin": 35.3}}
+   R පුද්ගලයකු 
+   H උද්යනයකි
+   R අරුමයක් නොවේ 
+   H අරුමයක් නොවේ
+   R හමුදාව තුළ තියෙන නායකත්ව ලක්ෂණ පුහුණු කිරීම 
+   H හමුදාවතිගැහැම නායකත්ව ලක්ෂය ුන්ම කිරිම
+step 2600 loss 0.891 gn 6.29 lr 3.4e-05 0.655s/step 116x realtime vram 6.0G
+step 2700 loss 0.886 gn 8.93 lr 3.1e-05 0.659s/step 118x realtime vram 6.0G
+step 2800 loss 0.857 gn 4.21 lr 2.9e-05 0.651s/step 115x realtime vram 6.0G
+step 2900 loss 0.857 gn 5.10 lr 2.7e-05 0.657s/step 117x realtime vram 6.0G
+step 3000 loss 0.810 gn 6.21 lr 2.5e-05 0.658s/step 116x realtime vram 6.0G
+EVAL 3000 25.84 {"cs": {"cer": 9.35, "wer": 30.8, "skel": 7.34, "latin": 61.6}, "slr": {"cer": 16.84, "wer": 58.03, "skel": 8.78, "latin": 17.9}, "yt": {"cer": 21.4, "wer": 56.5, "skel": 13.81, "latin": 42.5}}
+   R පුද්ගලයකු 
+   H උද්ගරයකු
+   R අරුමයක් නොවේ 
+   H අරුමයක් නොවේ
+   R හමුදාව තුළ තියෙන නායකත්ව ලක්ෂණ පුහුණු කිරීම 
+   H හමු දාවති ගෙනැම නායකත්ව ලක්ෂව කන්ම කිරිම
+step 3100 loss 0.792 gn 38.17 lr 2.3e-05 0.649s/step 116x realtime vram 6.0G
+step 3200 loss 0.799 gn 8.91 lr 2.1e-05 0.657s/step 116x realtime vram 6.0G
+step 3300 loss 0.828 gn 5.26 lr 1.9e-05 0.654s/step 117x realtime vram 6.0G
+step 3400 loss 0.782 gn 6.34 lr 1.7e-05 0.656s/step 116x realtime vram 6.0G
+step 3500 loss 0.789 gn 5.73 lr 1.6e-05 0.653s/step 116x realtime vram 6.0G
+EVAL 3500 23.75 {"cs": {"cer": 7.81, "wer": 24.89, "skel": 6.13, "latin": 67.8}, "slr": {"cer": 15.91, "wer": 56.37, "skel": 7.78, "latin": 35.7}, "yt": {"cer": 20.23, "wer": 54.02, "skel": 13.4, "latin": 45.9}}
+   R පුද්ගලයකු 
+   H උද්ගරයකු
+   R අරුමයක් නොවේ 
+   H අරුමයක් නොවේ
+   R හමුදාව තුළ තියෙන නායකත්ව ලක්ෂණ පුහුණු කිරීම 
+   H හමුදාවති ගැහැ නායකත්ව ලක්ෂයකුන්ම කිරිම
+step 3600 loss 0.784 gn 10.72 lr 1.4e-05 0.654s/step 117x realtime vram 6.0G
+step 3700 loss 0.748 gn 4.04 lr 1.2e-05 0.658s/step 118x realtime vram 6.0G
+step 3800 loss 0.776 gn 3.79 lr 1.1e-05 0.658s/step 117x realtime vram 6.0G
+step 3900 loss 0.791 gn 10.18 lr 9.3e-06 0.652s/step 117x realtime vram 6.0G
+step 4000 loss 0.741 gn 3.78 lr 8.0e-06 0.654s/step 117x realtime vram 6.0G
+EVAL 4000 22.93 {"cs": {"cer": 7.53, "wer": 25.23, "skel": 6.09, "latin": 66.8}, "slr": {"cer": 15.03, "wer": 54.52, "skel": 7.55, "latin": 32.1}, "yt": {"cer": 19.73, "wer": 52.64, "skel": 12.85, "latin": 44.5}}
+   R පුද්ගලයකු 
+   H උද්ගරයකු
+   R අරුමයක් නොවේ 
+   H අරුමයක් නොවේ
+   R හමුදාව තුළ තියෙන නායකත්ව ලක්ෂණ පුහුණු කිරීම 
+   H හමුදාවති ගැහැනායකත්ව ලක්ෂයකු්ම කිරීම
+step 4100 loss 0.740 gn 4.09 lr 6.7e-06 0.654s/step 116x realtime vram 6.0G
+step 4200 loss 0.709 gn 6.05 lr 5.6e-06 0.648s/step 117x realtime vram 6.0G
+step 4300 loss 0.712 gn 6.21 lr 4.7e-06 0.650s/step 117x realtime vram 6.0G
+step 4400 loss 0.741 gn 5.12 lr 3.8e-06 0.651s/step 117x realtime vram 6.0G
+step 4500 loss 0.717 gn 3.32 lr 3.1e-06 0.657s/step 117x realtime vram 6.0G
+EVAL 4500 22.31 {"cs": {"cer": 6.93, "wer": 23.75, "skel": 6.27, "latin": 68.9}, "slr": {"cer": 14.49, "wer": 52.58, "skel": 7.28, "latin": 42.9}, "yt": {"cer": 19.21, "wer": 51.38, "skel": 12.74, "latin": 51.1}}
+   R පුද්ගලයකු 
+   H උද්ගරයකු
+   R අරුමයක් නොවේ 
+   H අරුමයක් නොවේ
+   R හමුදාව තුළ තියෙන නායකත්ව ලක්ෂණ පුහුණු කිරීම 
+   H හමුදාවති ගැහැ නායකත්ව ලක්ෂය කුම්ම කිරීම
+step 4600 loss 0.702 gn 4.43 lr 2.5e-06 0.657s/step 117x realtime vram 6.0G
+step 4700 loss 0.702 gn 5.32 lr 2.0e-06 0.656s/step 116x realtime vram 6.0G
+step 4800 loss 0.677 gn 8.49 lr 1.7e-06 0.666s/step 116x realtime vram 6.0G
+step 4900 loss 0.724 gn 5.79 lr 1.5e-06 0.653s/step 117x realtime vram 6.0G
+step 5000 loss 0.700 gn 5.57 lr 1.4e-06 0.657s/step 117x realtime vram 6.0G
+EVAL 5000 22.09 {"cs": {"cer": 6.93, "wer": 23.98, "skel": 6.04, "latin": 68.9}, "slr": {"cer": 14.27, "wer": 52.58, "skel": 7.09, "latin": 50.0}, "yt": {"cer": 19.19, "wer": 51.57, "skel": 12.76, "latin": 49.9}}
+   R පුද්ගලයකු 
+   H උද්ගලයකු
+   R අරුමයක් නොවේ 
+   H අරුමයක් නොවේ
+   R හමුදාව තුළ තියෙන නායකත්ව ලක්ෂණ පුහුණු කිරීම 
+   H හමුදාවති ගැහැ නායකත්ව ලක්ෂය කුම්ම කිරීම
+TRAINDONE best 22.093333333333334
+## own-teacher24 315.6 M 961 MB
+   read {'n': 80, 'wer': 44.8, 'cer': 12.0, 'cer_nospace': 11.6, 'skel_cer': 6.1, 'latin_recall': 51.7, 'rtf': 0.0062, 'p95_s': 0.04}
+   youtube {'n': 77, 'wer': 47.0, 'cer': 15.0, 'cer_nospace': 15.7, 'skel_cer': 10.5, 'latin_recall': 52.8, 'rtf': 0.0045, 'p95_s': 0.05}
+   codesw {'n': 62, 'wer': 24.4, 'cer': 7.2, 'cer_nospace': 7.7, 'skel_cer': 6.0, 'latin_recall': 69.0, 'rtf': 0.0046, 'p95_s': 0.05}
+   omni {'n': 20, 'wer': 36.9, 'cer': 10.2, 'cer_nospace': 10.3, 'skel_cer': 6.2, 'latin_recall': None, 'rtf': 0.0061, 'p95_s': 0.56}
+   youtube_mixed {'n': 31, 'wer': 44.4, 'cer': 16.0, 'cer_nospace': 17.2, 'skel_cer': 13.1, 'latin_recall': 52.8, 'rtf': 0.0043, 'p95_s': 0.05}
+   youtube_plain {'n': 46, 'wer': 50.6, 'cer': 13.7, 'cer_nospace': 13.7, 'skel_cer': 7.1, 'latin_recall': None, 'rtf': 0.0046, 'p95_s': 0.04}
+full 0.399 even12 1.047
+23 0.402 dropped 22
+22 0.405 dropped 8
+21 0.408 dropped 18
+20 0.419 dropped 14
+19 0.426 dropped 5
+18 0.437 dropped 20
+17 0.462 dropped 2
+16 0.489 dropped 21
+15 0.526 dropped 12
+14 0.59 dropped 16
+13 0.669 dropped 4
+12 0.816 dropped 10
+KEEP [0, 1, 3, 6, 7, 9, 11, 13, 15, 17, 19, 23]
+params M 164.4 train h {'omni': 7.4, 'slr': 176.9, 'cs': 1.2, 'yt': 7.2, 'biz': 1.6, 'en': 10.1} val 561 vocab 118
+step 100 loss 2.324 gn 6.07 lr 2.0e-05 0.687s/step 99x realtime vram 5.0G
+step 200 loss 1.966 gn 10.31 lr 4.0e-05 0.522s/step 133x realtime vram 5.1G
+step 300 loss 1.966 gn 4.30 lr 6.0e-05 0.517s/step 134x realtime vram 5.1G
+step 400 loss 1.909 gn 3.84 lr 8.0e-05 0.504s/step 133x realtime vram 5.1G
+step 500 loss 1.871 gn 5.62 lr 1.0e-04 0.517s/step 133x realtime vram 5.1G
+step 600 loss 1.911 gn 4.31 lr 1.0e-04 0.515s/step 131x realtime vram 5.1G
+step 700 loss 1.792 gn 4.50 lr 9.9e-05 0.516s/step 133x realtime vram 5.1G
+step 800 loss 1.698 gn 3.12 lr 9.9e-05 0.515s/step 131x realtime vram 5.1G
+step 900 loss 1.709 gn 3.49 lr 9.9e-05 0.516s/step 136x realtime vram 5.1G
+step 1000 loss 1.693 gn 3.28 lr 9.9e-05 0.519s/step 132x realtime vram 5.1G
+EVAL 1000 49.18 {"cs": {"cer": 28.29, "wer": 69.66, "skel": 20.72, "latin": 11.4}, "slr": {"cer": 26.98, "wer": 76.38, "skel": 16.64, "latin": 0.0}, "yt": {"cer": 32.58, "wer": 77.82, "skel": 22.34, "latin": 10.6}}
+   R පුද්ගලයකු 
+   H පුද් ගනගු
+   R අරුමයක් නොවේ 
+   H පඅරුමයක් නොවේ
+   R හමුදාව තුළ තියෙන නායකත්ව ලක්ෂණ පුහුණු කිරීම 
+   H හමුදාවති ගෙහැ නායකත්ව ලක්ෂන්ව කිරිම
+step 1100 loss 1.623 gn 3.39 lr 9.9e-05 0.512s/step 133x realtime vram 5.1G
+step 1200 loss 1.558 gn 3.23 lr 9.8e-05 0.509s/step 133x realtime vram 5.1G
+step 1300 loss 1.587 gn 6.62 lr 9.8e-05 0.523s/step 131x realtime vram 5.1G
+step 1400 loss 1.503 gn 2.69 lr 9.8e-05 0.524s/step 134x realtime vram 5.1G
+step 1500 loss 1.549 gn 3.16 lr 9.7e-05 0.531s/step 131x realtime vram 5.1G
+step 1600 loss 1.483 gn 3.28 lr 9.7e-05 0.513s/step 133x realtime vram 5.1G
+step 1700 loss 1.511 gn 3.24 lr 9.6e-05 0.524s/step 131x realtime vram 5.1G
+step 1800 loss 1.520 gn 4.30 lr 9.6e-05 0.513s/step 132x realtime vram 5.1G
+step 1900 loss 1.449 gn 3.17 lr 9.6e-05 0.512s/step 134x realtime vram 5.1G
+step 2000 loss 1.401 gn 4.59 lr 9.5e-05 0.529s/step 132x realtime vram 5.1G
+EVAL 2000 46.76 {"cs": {"cer": 27.13, "wer": 64.89, "skel": 21.1, "latin": 11.8}, "slr": {"cer": 25.72, "wer": 73.89, "skel": 16.18, "latin": 0.0}, "yt": {"cer": 29.98, "wer": 72.09, "skel": 20.16, "latin": 10.8}}
+   R පුද්ගලයකු 
+   H ඔද්ධ නලෙකු
+   R අරුමයක් නොවේ 
+   H අරුමයක් නොවේ
+   R හමුදාව තුළ තියෙන නායකත්ව ලක්ෂණ පුහුණු කිරීම 
+   H හමුදාවති ගෙහ මායකත් ලක්ෂන්න කිරිම
+step 2100 loss 1.462 gn 4.13 lr 9.5e-05 0.526s/step 132x realtime vram 5.1G
+step 2200 loss 1.397 gn 3.06 lr 9.4e-05 0.524s/step 132x realtime vram 5.1G
+step 2300 loss 1.443 gn 3.18 lr 9.4e-05 0.520s/step 132x realtime vram 5.1G
+step 2400 loss 1.413 gn 2.99 lr 9.3e-05 0.523s/step 132x realtime vram 5.1G
+step 2500 loss 1.392 gn 2.95 lr 9.2e-05 0.515s/step 132x realtime vram 5.1G
+step 2600 loss 1.454 gn 2.69 lr 9.2e-05 0.510s/step 132x realtime vram 5.1G
+step 2700 loss 1.365 gn 3.78 lr 9.1e-05 0.520s/step 133x realtime vram 5.1G
+step 2800 loss 1.368 gn 2.36 lr 9.1e-05 0.514s/step 135x realtime vram 5.1G
+step 2900 loss 1.367 gn 2.58 lr 9.0e-05 0.526s/step 132x realtime vram 5.1G
+step 3000 loss 1.372 gn 2.55 lr 8.9e-05 0.520s/step 132x realtime vram 5.1G
+EVAL 3000 40.56 {"cs": {"cer": 20.08, "wer": 56.82, "skel": 17.84, "latin": 24.5}, "slr": {"cer": 23.59, "wer": 71.96, "skel": 14.18, "latin": 0.0}, "yt": {"cer": 27.08, "wer": 67.41, "skel": 18.91, "latin": 22.0}}
+   R පුද්ගලයකු 
+   H උද්ගනකක
+   R අරුමයක් නොවේ 
+   H අරුමයක් නොවේ
+   R හමුදාව තුළ තියෙන නායකත්ව ලක්ෂණ පුහුණු කිරීම 
+   H හංදාවති ගෙහැ නායකත් ලක්ෂ් කිරිම
+step 3100 loss 1.351 gn 3.83 lr 8.9e-05 0.512s/step 133x realtime vram 5.1G
+step 3200 loss 1.320 gn 2.42 lr 8.8e-05 0.518s/step 133x realtime vram 5.1G
+step 3300 loss 1.338 gn 2.63 lr 8.7e-05 0.520s/step 133x realtime vram 5.1G
+step 3400 loss 1.330 gn 3.39 lr 8.6e-05 0.516s/step 133x realtime vram 5.1G
+step 3500 loss 1.297 gn 3.11 lr 8.6e-05 0.513s/step 132x realtime vram 5.1G
+step 3600 loss 1.284 gn 3.87 lr 8.5e-05 0.521s/step 131x realtime vram 5.1G
+step 3700 loss 1.301 gn 2.97 lr 8.4e-05 0.517s/step 132x realtime vram 5.1G
+step 3800 loss 1.365 gn 4.39 lr 8.3e-05 0.512s/step 133x realtime vram 5.1G
+step 3900 loss 1.284 gn 2.80 lr 8.2e-05 0.522s/step 133x realtime vram 5.1G
+step 4000 loss 1.287 gn 2.17 lr 8.2e-05 0.515s/step 134x realtime vram 5.1G
+EVAL 4000 39.76 {"cs": {"cer": 19.82, "wer": 54.66, "skel": 19.19, "latin": 26.1}, "slr": {"cer": 22.78, "wer": 68.54, "skel": 13.33, "latin": 3.6}, "yt": {"cer": 25.83, "wer": 66.59, "skel": 18.33, "latin": 21.6}}
+   R පුද්ගලයකු 
+   H උද්ධන යක
+   R අරුමයක් නොවේ 
+   H අරුමයක් නොවේ
+   R හමුදාව තුළ තියෙන නායකත්ව ලක්ෂණ පුහුණු කිරීම 
+   H හමුදාවති කහැ නායගත්ලක්ෂය් කිරිමු
+step 4100 loss 1.279 gn 2.18 lr 8.1e-05 0.524s/step 131x realtime vram 5.1G
+step 4200 loss 1.298 gn 3.05 lr 8.0e-05 0.511s/step 135x realtime vram 5.1G
+step 4300 loss 1.199 gn 4.82 lr 7.9e-05 0.522s/step 133x realtime vram 5.1G
+step 4400 loss 1.267 gn 3.49 lr 7.8e-05 0.516s/step 131x realtime vram 5.1G
+step 4500 loss 1.259 gn 3.39 lr 7.7e-05 0.514s/step 133x realtime vram 5.1G
+step 4600 loss 1.232 gn 2.70 lr 7.6e-05 0.523s/step 132x realtime vram 5.1G
+step 4700 loss 1.224 gn 3.27 lr 7.5e-05 0.527s/step 132x realtime vram 5.1G
+step 4800 loss 1.238 gn 2.34 lr 7.4e-05 0.520s/step 132x realtime vram 5.1G
+step 4900 loss 1.188 gn 2.26 lr 7.3e-05 0.510s/step 132x realtime vram 5.1G
+step 5000 loss 1.241 gn 4.08 lr 7.2e-05 0.523s/step 133x realtime vram 5.1G
+EVAL 5000 38.57 {"cs": {"cer": 19.56, "wer": 52.61, "skel": 17.19, "latin": 27.4}, "slr": {"cer": 22.12, "wer": 69.37, "skel": 13.98, "latin": 7.1}, "yt": {"cer": 25.03, "wer": 63.9, "skel": 17.83, "latin": 26.5}}
+   R පුද්ගලයකු 
+   H උද්නය
+   R අරුමයක් නොවේ 
+   H රුමයක් නොවේ
+   R හමුදාව තුළ තියෙන නායකත්ව ලක්ෂණ පුහුණු කිරීම 
+   H හමුදාවති ෙහ නායකත් ලක්ෂ කිරිම
+step 5100 loss 1.185 gn 3.07 lr 7.1e-05 0.515s/step 132x realtime vram 5.1G
+step 5200 loss 1.213 gn 2.92 lr 7.0e-05 0.527s/step 133x realtime vram 5.1G
+step 5300 loss 1.194 gn 2.63 lr 6.9e-05 0.513s/step 133x realtime vram 5.1G
+step 5400 loss 1.227 gn 2.28 lr 6.8e-05 0.517s/step 134x realtime vram 5.1G
+step 5500 loss 1.148 gn 2.47 lr 6.7e-05 0.506s/step 133x realtime vram 5.1G
+step 5600 loss 1.187 gn 2.79 lr 6.6e-05 0.511s/step 134x realtime vram 5.1G
+step 5700 loss 1.216 gn 2.58 lr 6.5e-05 0.521s/step 132x realtime vram 5.1G
+step 5800 loss 1.152 gn 4.35 lr 6.4e-05 0.838s/step 83x realtime vram 5.1G
+step 5900 loss 1.115 gn 2.12 lr 6.3e-05 1.032s/step 66x realtime vram 5.1G
+step 6000 loss 1.145 gn 2.53 lr 6.2e-05 0.722s/step 96x realtime vram 5.1G
+EVAL 6000 35.31 {"cs": {"cer": 15.47, "wer": 50.34, "skel": 15.99, "latin": 32.4}, "slr": {"cer": 20.44, "wer": 65.22, "skel": 12.13, "latin": 28.6}, "yt": {"cer": 24.16, "wer": 63.48, "skel": 17.73, "latin": 27.9}}
+   R පුද්ගලයකු 
+   H උද්ගලයක
+   R අරුමයක් නොවේ 
+   H අරුමයක් නොවේ
+   R හමුදාව තුළ තියෙන නායකත්ව ලක්ෂණ පුහුණු කිරීම 
+   H හමුදාවති ගහැ නායකත් ලක්ෂ කිරිම
+step 6100 loss 1.089 gn 2.12 lr 6.1e-05 0.524s/step 132x realtime vram 5.1G
+step 6200 loss 1.124 gn 2.56 lr 6.0e-05 0.512s/step 131x realtime vram 5.1G
+step 6300 loss 1.176 gn 3.14 lr 5.9e-05 0.519s/step 134x realtime vram 5.1G
+step 6400 loss 1.115 gn 2.33 lr 5.8e-05 0.520s/step 133x realtime vram 5.1G
+step 6500 loss 1.137 gn 2.49 lr 5.6e-05 0.521s/step 132x realtime vram 5.1G
+step 6600 loss 1.096 gn 2.73 lr 5.5e-05 0.805s/step 84x realtime vram 5.1G
+step 6700 loss 1.065 gn 3.17 lr 5.4e-05 1.042s/step 67x realtime vram 5.1G
+step 6800 loss 1.156 gn 3.16 lr 5.3e-05 0.732s/step 95x realtime vram 5.1G
+step 6900 loss 1.096 gn 2.37 lr 5.2e-05 0.519s/step 133x realtime vram 5.1G
+step 7000 loss 1.078 gn 2.41 lr 5.1e-05 0.508s/step 133x realtime vram 5.1G
+EVAL 7000 33.49 {"cs": {"cer": 15.14, "wer": 48.18, "skel": 14.92, "latin": 33.8}, "slr": {"cer": 19.58, "wer": 64.48, "skel": 11.59, "latin": 17.9}, "yt": {"cer": 22.93, "wer": 60.79, "skel": 16.32, "latin": 29.1}}
+   R පුද්ගලයකු 
+   H උද්ගනයු
+   R අරුමයක් නොවේ 
+   H අරුමයක් නොවේ
+   R හමුදාව තුළ තියෙන නායකත්ව ලක්ෂණ පුහුණු කිරීම 
+   H හමුදාවති ගැහැ නායකත් ලක්ෂකුන්ව කිරිම
+step 7100 loss 1.151 gn 3.38 lr 5.0e-05 0.508s/step 132x realtime vram 5.1G
+step 7200 loss 1.062 gn 3.44 lr 4.9e-05 0.531s/step 133x realtime vram 5.1G
+step 7300 loss 1.103 gn 2.02 lr 4.8e-05 0.521s/step 132x realtime vram 5.1G
+step 7400 loss 1.057 gn 2.46 lr 4.7e-05 0.524s/step 133x realtime vram 5.1G
+step 7500 loss 1.081 gn 3.41 lr 4.6e-05 0.510s/step 133x realtime vram 5.1G
+step 7600 loss 1.053 gn 2.67 lr 4.4e-05 0.522s/step 133x realtime vram 5.1G
+step 7700 loss 1.196 gn 6.84 lr 4.3e-05 0.702s/step 96x realtime vram 5.1G
+step 7800 loss 1.086 gn 3.54 lr 4.2e-05 1.018s/step 67x realtime vram 5.1G
+step 7900 loss 1.065 gn 2.00 lr 4.1e-05 1.034s/step 67x realtime vram 5.1G
+step 8000 loss 1.062 gn 2.79 lr 4.0e-05 1.071s/step 64x realtime vram 5.1G
+EVAL 8000 33.04 {"cs": {"cer": 14.07, "wer": 44.32, "skel": 14.27, "latin": 38.0}, "slr": {"cer": 19.21, "wer": 64.02, "skel": 11.79, "latin": 25.0}, "yt": {"cer": 22.96, "wer": 59.24, "skel": 16.83, "latin": 30.1}}
+   R පුද්ගලයකු 
+   H පුද්ධලකක
+   R අරුමයක් නොවේ 
+   H අරුමයක් නොවේ
+   R හමුදාව තුළ තියෙන නායකත්ව ලක්ෂණ පුහුණු කිරීම 
+   H හමුදාවතිගෙන නායකත් ලක්ෂ කිරිම
+step 8100 loss 1.040 gn 2.78 lr 3.9e-05 0.729s/step 96x realtime vram 5.1G
+step 8200 loss 1.086 gn 4.73 lr 3.8e-05 0.517s/step 133x realtime vram 5.1G
+step 8300 loss 1.045 gn 3.91 lr 3.7e-05 0.514s/step 132x realtime vram 5.1G
+step 8400 loss 1.082 gn 3.72 lr 3.6e-05 0.522s/step 133x realtime vram 5.1G
+step 8500 loss 1.021 gn 3.44 lr 3.5e-05 0.513s/step 130x realtime vram 5.1G
+step 8600 loss 1.043 gn 1.89 lr 3.4e-05 0.508s/step 133x realtime vram 5.1G
+step 8700 loss 0.994 gn 2.59 lr 3.3e-05 0.524s/step 132x realtime vram 5.1G
+step 8800 loss 0.983 gn 2.16 lr 3.2e-05 0.513s/step 133x realtime vram 5.1G
+step 8900 loss 1.045 gn 2.92 lr 3.1e-05 0.520s/step 134x realtime vram 5.1G
+step 9000 loss 1.024 gn 2.08 lr 3.0e-05 0.514s/step 133x realtime vram 5.1G
+EVAL 9000 31.0 {"cs": {"cer": 13.1, "wer": 42.05, "skel": 12.69, "latin": 42.3}, "slr": {"cer": 18.51, "wer": 61.62, "skel": 11.33, "latin": 32.1}, "yt": {"cer": 21.8, "wer": 57.16, "skel": 15.57, "latin": 33.1}}
+   R පුද්ගලයකු 
+   H උද්ධරයු
+   R අරුමයක් නොවේ 
+   H අරුමයක් නොවේ
+   R හමුදාව තුළ තියෙන නායකත්ව ලක්ෂණ පුහුණු කිරීම 
+   H හමුදාවති ගෙන නායකත්ව ලක්ෂුනව කිරිම
+step 9100 loss 0.986 gn 2.68 lr 2.9e-05 0.522s/step 133x realtime vram 5.1G
+step 9200 loss 1.011 gn 3.62 lr 2.8e-05 0.518s/step 132x realtime vram 5.1G
+step 9300 loss 1.013 gn 2.57 lr 2.7e-05 0.528s/step 132x realtime vram 5.1G
+step 9400 loss 0.975 gn 2.35 lr 2.6e-05 0.523s/step 133x realtime vram 5.1G
+step 9500 loss 0.986 gn 3.21 lr 2.5e-05 0.519s/step 133x realtime vram 5.1G
+step 9600 loss 0.964 gn 2.34 lr 2.4e-05 0.527s/step 130x realtime vram 5.1G
+step 9700 loss 0.960 gn 2.44 lr 2.3e-05 0.511s/step 133x realtime vram 5.1G
+step 9800 loss 1.001 gn 2.85 lr 2.2e-05 0.521s/step 133x realtime vram 5.1G
+step 9900 loss 0.951 gn 2.92 lr 2.1e-05 0.520s/step 132x realtime vram 5.1G
+step 10000 loss 0.992 gn 2.52 lr 2.0e-05 0.513s/step 133x realtime vram 5.1G
+EVAL 10000 30.86 {"cs": {"cer": 13.68, "wer": 44.09, "skel": 13.75, "latin": 39.4}, "slr": {"cer": 17.91, "wer": 60.52, "skel": 10.71, "latin": 25.0}, "yt": {"cer": 21.21, "wer": 56.67, "skel": 15.32, "latin": 33.5}}
+   R පුද්ගලයකු 
+   H ද්ගලය
+   R අරුමයක් නොවේ 
+   H අරුමයක් නොවේ
+   R හමුදාව තුළ තියෙන නායකත්ව ලක්ෂණ පුහුණු කිරීම 
+   H හමුදාවති ගෙහ නායකත්ව ලක්ෂුන්ව කිරිම
+step 10100 loss 0.973 gn 2.37 lr 2.0e-05 0.519s/step 134x realtime vram 5.1G
+step 10200 loss 0.973 gn 2.65 lr 1.9e-05 0.512s/step 132x realtime vram 5.1G
+step 10300 loss 0.998 gn 3.16 lr 1.8e-05 0.522s/step 133x realtime vram 5.1G
+step 10400 loss 0.982 gn 2.16 lr 1.7e-05 0.526s/step 133x realtime vram 5.1G
+step 10500 loss 0.984 gn 3.04 lr 1.6e-05 0.662s/step 104x realtime vram 5.1G
+step 10600 loss 0.955 gn 2.68 lr 1.6e-05 0.959s/step 72x realtime vram 5.1G
+step 10700 loss 0.980 gn 2.59 lr 1.5e-05 0.523s/step 133x realtime vram 5.1G
+step 10800 loss 0.983 gn 2.02 lr 1.4e-05 0.521s/step 131x realtime vram 5.1G
+step 10900 loss 0.948 gn 2.03 lr 1.3e-05 0.518s/step 133x realtime vram 5.1G
+step 11000 loss 0.977 gn 3.17 lr 1.3e-05 0.518s/step 132x realtime vram 5.1G
+EVAL 11000 29.07 {"cs": {"cer": 12.07, "wer": 41.36, "skel": 12.13, "latin": 44.2}, "slr": {"cer": 17.23, "wer": 58.39, "skel": 10.36, "latin": 32.1}, "yt": {"cer": 20.64, "wer": 55.69, "skel": 14.77, "latin": 36.9}}
+   R පුද්ගලයකු 
+   H ද්ගලයකු
+   R අරුමයක් නොවේ 
+   H අරුමයක් නොවේ
+   R හමුදාව තුළ තියෙන නායකත්ව ලක්ෂණ පුහුණු කිරීම 
+   H හමුදාවති ගෙහ නායකත්ව ලක්ෂුන්ව කිරීම
+step 11100 loss 0.972 gn 1.91 lr 1.2e-05 0.520s/step 130x realtime vram 5.1G
+step 11200 loss 0.977 gn 2.46 lr 1.1e-05 0.518s/step 133x realtime vram 5.1G
+step 11300 loss 1.026 gn 9.45 lr 1.1e-05 0.509s/step 134x realtime vram 5.1G
+step 11400 loss 0.961 gn 2.96 lr 1.0e-05 0.526s/step 134x realtime vram 5.1G
+step 11500 loss 0.932 gn 2.24 lr 9.5e-06 0.512s/step 132x realtime vram 5.1G
+step 11600 loss 0.984 gn 2.63 lr 8.9e-06 0.512s/step 132x realtime vram 5.1G
+step 11700 loss 0.909 gn 2.37 lr 8.4e-06 0.514s/step 134x realtime vram 5.1G
+step 11800 loss 0.951 gn 3.34 lr 7.9e-06 0.523s/step 132x realtime vram 5.1G
+step 11900 loss 0.979 gn 3.24 lr 7.3e-06 0.516s/step 134x realtime vram 5.1G
+step 12000 loss 0.883 gn 2.51 lr 6.9e-06 0.511s/step 131x realtime vram 5.1G
+EVAL 12000 28.68 {"cs": {"cer": 11.46, "wer": 39.43, "skel": 11.76, "latin": 44.6}, "slr": {"cer": 17.14, "wer": 58.58, "skel": 10.25, "latin": 28.6}, "yt": {"cer": 20.52, "wer": 55.47, "skel": 14.92, "latin": 36.5}}
+   R පුද්ගලයකු 
+   H උද්ගලයු
+   R අරුමයක් නොවේ 
+   H අරුමයක් නොවේ
+   R හමුදාව තුළ තියෙන නායකත්ව ලක්ෂණ පුහුණු කිරීම 
+   H හමුදාවති ගෙන නායකත්ව ලක්ෂන්ව කිරිම
+step 12100 loss 0.982 gn 2.16 lr 6.4e-06 0.509s/step 135x realtime vram 5.1G
+step 12200 loss 0.933 gn 1.99 lr 5.9e-06 0.516s/step 132x realtime vram 5.1G
+step 12300 loss 0.946 gn 2.33 lr 5.5e-06 0.519s/step 134x realtime vram 5.1G
+step 12400 loss 0.974 gn 2.75 lr 5.1e-06 0.516s/step 133x realtime vram 5.1G
+step 12500 loss 0.900 gn 2.34 lr 4.7e-06 0.511s/step 133x realtime vram 5.1G
+step 12600 loss 0.923 gn 2.09 lr 4.4e-06 0.523s/step 133x realtime vram 5.1G
+step 12700 loss 0.942 gn 2.72 lr 4.1e-06 0.511s/step 134x realtime vram 5.1G
+step 12800 loss 0.967 gn 5.70 lr 3.8e-06 0.513s/step 134x realtime vram 5.1G
+step 12900 loss 0.981 gn 2.28 lr 3.5e-06 0.529s/step 132x realtime vram 5.1G
+step 13000 loss 0.956 gn 2.50 lr 3.2e-06 0.508s/step 133x realtime vram 5.1G
+EVAL 13000 28.6 {"cs": {"cer": 11.9, "wer": 39.66, "skel": 11.99, "latin": 44.4}, "slr": {"cer": 16.9, "wer": 57.29, "skel": 9.98, "latin": 32.1}, "yt": {"cer": 20.38, "wer": 54.8, "skel": 14.65, "latin": 37.3}}
+   R පුද්ගලයකු 
+   H උද්ගලයු
+   R අරුමයක් නොවේ 
+   H අරුමයක් නොවේ
+   R හමුදාව තුළ තියෙන නායකත්ව ලක්ෂණ පුහුණු කිරීම 
+   H හමුදාවති ගෙහ නායකත්ව ලක්ෂන්ව කිරිම
+step 13100 loss 0.936 gn 1.78 lr 3.0e-06 0.524s/step 132x realtime vram 5.1G
+step 13200 loss 0.926 gn 2.30 lr 2.8e-06 0.525s/step 132x realtime vram 5.1G
+step 13300 loss 0.938 gn 2.72 lr 2.6e-06 0.515s/step 133x realtime vram 5.1G
+step 13400 loss 0.953 gn 2.88 lr 2.4e-06 0.515s/step 133x realtime vram 5.1G
+step 13500 loss 0.951 gn 4.12 lr 2.3e-06 0.519s/step 134x realtime vram 5.1G
+step 13600 loss 0.919 gn 2.13 lr 2.2e-06 0.521s/step 131x realtime vram 5.1G
+step 13700 loss 0.929 gn 2.15 lr 2.1e-06 0.521s/step 133x realtime vram 5.1G
+step 13800 loss 0.918 gn 1.76 lr 2.0e-06 0.518s/step 130x realtime vram 5.1G
+step 13900 loss 0.878 gn 2.11 lr 2.0e-06 0.523s/step 132x realtime vram 5.1G
+step 14000 loss 0.943 gn 2.52 lr 2.0e-06 0.514s/step 133x realtime vram 5.1G
+EVAL 14000 28.29 {"cs": {"cer": 11.59, "wer": 39.77, "skel": 11.52, "latin": 44.4}, "slr": {"cer": 16.95, "wer": 58.03, "skel": 9.86, "latin": 28.6}, "yt": {"cer": 20.29, "wer": 54.87, "skel": 14.66, "latin": 37.7}}
+   R පුද්ගලයකු 
+   H උද්ගලයු
+   R අරුමයක් නොවේ 
+   H අරුමයක් නොවේ
+   R හමුදාව තුළ තියෙන නායකත්ව ලක්ෂණ පුහුණු කිරීම 
+   H හමුදාවති ගෙහ නායකත්ව ලක්ෂන්ව කිරීම
+TRAINDONE best 28.290000000000003
+## own-si12 164.4 M 673 MB
+   read {'n': 80, 'wer': 48.8, 'cer': 13.5, 'cer_nospace': 13.2, 'skel_cer': 7.3, 'latin_recall': 37.9, 'rtf': 0.0051, 'p95_s': 0.03}
+   youtube {'n': 77, 'wer': 52.5, 'cer': 16.8, 'cer_nospace': 17.5, 'skel_cer': 12.7, 'latin_recall': 33.6, 'rtf': 0.0035, 'p95_s': 0.04}
+   codesw {'n': 62, 'wer': 38.8, 'cer': 12.0, 'cer_nospace': 12.4, 'skel_cer': 11.2, 'latin_recall': 48.0, 'rtf': 0.0036, 'p95_s': 0.04}
+   omni {'n': 20, 'wer': 43.0, 'cer': 12.5, 'cer_nospace': 12.8, 'skel_cer': 8.0, 'latin_recall': None, 'rtf': 0.0052, 'p95_s': 0.49}
+   youtube_mixed {'n': 31, 'wer': 50.7, 'cer': 18.2, 'cer_nospace': 19.3, 'skel_cer': 16.0, 'latin_recall': 33.6, 'rtf': 0.0033, 'p95_s': 0.04}
+   youtube_plain {'n': 46, 'wer': 54.8, 'cer': 15.1, 'cer_nospace': 15.1, 'skel_cer': 8.7, 'latin_recall': None, 'rtf': 0.0036, 'p95_s': 0.03}
+/workspace/stt/export.py:10: UserWarning: Exporting a model while it is in training mode. Please ensure that this is intended, as it may lead to different behavior during inference. Calling model.eval() before export is recommended.
+  torch.onnx.export(W(),(x,),d+"/model.onnx",input_names=["audio"],output_names=["logits"],dynamic_shapes={"audio":{2:T}},dynamo=True,external_data=False,opset_version=18)
+W1220 02:20:13.904000 50949 .venv/lib/python3.12/site-packages/torch/onnx/_internal/exporter/_registration.py:107] torchvision is not installed. Skipping torchvision::nms
+W1220 02:20:13.904000 50949 .venv/lib/python3.12/site-packages/torch/onnx/_internal/exporter/_registration.py:107] torchvision is not installed. Skipping torchvision::roi_align
+W1220 02:20:13.904000 50949 .venv/lib/python3.12/site-packages/torch/onnx/_internal/exporter/_registration.py:107] torchvision is not installed. Skipping torchvision::roi_pool
+W1220 02:20:13.904000 50949 .venv/lib/python3.12/site-packages/torch/onnx/_internal/exporter/_registration.py:107] torchvision is not installed. Skipping torchvision::deform_conv2d
+[torch.onnx] Obtain model graph for `W([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `W([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+int8 MB 204.541635
+## own-si12-int8-cpu 0.0 M 0 MB
+   read {'n': 80, 'wer': 48.3, 'cer': 13.7, 'cer_nospace': 13.5, 'skel_cer': 7.3, 'latin_recall': 37.9, 'rtf': 0.041, 'p95_s': 0.38}
+   youtube {'n': 77, 'wer': 52.7, 'cer': 16.7, 'cer_nospace': 17.3, 'skel_cer': 12.5, 'latin_recall': 35.2, 'rtf': 0.0448, 'p95_s': 0.57}
+   codesw {'n': 62, 'wer': 38.8, 'cer': 12.0, 'cer_nospace': 12.6, 'skel_cer': 11.3, 'latin_recall': 48.0, 'rtf': 0.0443, 'p95_s': 0.54}
+   omni {'n': 20, 'wer': 42.9, 'cer': 12.5, 'cer_nospace': 12.8, 'skel_cer': 8.0, 'latin_recall': None, 'rtf': 0.0596, 'p95_s': 5.17}
+   youtube_mixed {'n': 31, 'wer': 51.3, 'cer': 18.1, 'cer_nospace': 19.2, 'skel_cer': 15.6, 'latin_recall': 35.2, 'rtf': 0.0461, 'p95_s': 0.8}
+   youtube_plain {'n': 46, 'wer': 54.7, 'cer': 14.9, 'cer_nospace': 14.9, 'skel_cer': 8.5, 'latin_recall': None, 'rtf': 0.0439, 'p95_s': 0.5}
+REALDONE

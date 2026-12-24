@@ -1,0 +1,17 @@
+freed GB 0.0 kept 4.220122027
+freed GB 0.0 kept 4.220122027
+freed GB 0.0 kept 4.220122027
+=== layers 6
+params M 88.8 train h {'yt': 7.2, 'omni': 7.4, 'biz': 1.6, 'en': 10.1, 'cs': 1.2, 'slr': 176.9} val 561 vocab 118
+step 100 loss 4.947 gn 5.61 lr 4.9e-05 0.521s/step 196x realtime vram 3.6G
+step 200 loss 4.241 gn 6.77 lr 4.5e-05 0.322s/step 311x realtime vram 3.6G
+step 300 loss 3.725 gn 5.69 lr 4.0e-05 0.675s/step 147x realtime vram 3.6G
+step 400 loss 3.119 gn 5.02 lr 3.3e-05 0.695s/step 142x realtime vram 3.6G
+step 500 loss 2.888 gn 6.72 lr 2.6e-05 0.697s/step 148x realtime vram 3.6G
+Traceback (most recent call last):
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.28 GiB. GPU 0 has a total capacity of 11.63 GiB of which 1.21 GiB is free. Process 2014361 has 5.98 GiB memory in use. Process 2015024 has 4.38 GiB memory in use. Of the allocated memory 4.22 GiB is allocated by PyTorch, and 1.62 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+=== layers 12
+params M 164.4 train h {'yt': 7.2, 'slr': 176.9, 'biz': 1.6, 'omni': 7.4, 'en': 10.1, 'cs': 1.2} val 561 vocab 118
+step 100 loss 3.170 gn 13.38 lr 4.9e-05 1.258s/step 81x realtime vram 5.5G
+step 200 loss 2.332 gn 7.42 lr 4.5e-05 1.022s/step 98x realtime vram 5.6G
+step 300 loss 2.086 gn 8.89 lr 4.0e-05 0.559s/step 177x realtime vram 5.6G

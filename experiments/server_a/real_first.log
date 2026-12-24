@@ -1,0 +1,23 @@
+params M 164.4 train h {'yt': 7.2, 'omni': 7.4, 'en': 10.1, 'slr': 176.9, 'biz': 1.6, 'cs': 1.2} val 561 vocab 118
+step 100 loss 3.363 gn 15.68 lr 2.0e-05 0.969s/step 78x realtime vram 4.7G
+step 200 loss 2.451 gn 8.81 lr 4.0e-05 0.805s/step 97x realtime vram 4.7G
+step 300 loss 2.300 gn 18.52 lr 6.0e-05 0.735s/step 104x realtime vram 4.7G
+step 400 loss 2.200 gn 6.75 lr 8.0e-05 0.585s/step 132x realtime vram 4.7G
+step 500 loss 2.158 gn 6.42 lr 1.0e-04 0.614s/step 125x realtime vram 4.7G
+step 600 loss 1.969 gn 32.03 lr 1.0e-04 0.612s/step 124x realtime vram 4.7G
+step 700 loss 1.865 gn 9.04 lr 1.0e-04 0.621s/step 123x realtime vram 4.7G
+step 800 loss 1.848 gn 8.33 lr 1.0e-04 0.440s/step 175x realtime vram 4.7G
+step 900 loss 1.737 gn 4.34 lr 1.0e-04 0.352s/step 216x realtime vram 4.7G
+step 1000 loss 1.770 gn 4.44 lr 9.9e-05 0.352s/step 217x realtime vram 4.7G
+EVAL 1000 62.25 {"cs": {"cer": 40.8, "wer": 82.95, "skel": 24.67, "latin": 3.3}, "slr": {"cer": 33.16, "wer": 83.58, "skel": 20.26, "latin": 3.6}, "yt": {"cer": 41.86, "wer": 87.86, "skel": 26.01, "latin": 1.2}}
+   R පුද්ගලයකු 
+   H උද්ධයලක
+   R අරුමයක් නොවේ 
+   H අඅරුමයක් නවේ
+   R හමුදාව තුළ තියෙන නායකත්ව ලක්ෂණ පුහුණු කිරීම 
+   H හමුදාවතගෙහැයකත්ලක්ෂේම කිවින
+step 1100 loss 1.614 gn 18.51 lr 9.9e-05 0.364s/step 213x realtime vram 4.7G
+step 1200 loss 1.645 gn 7.23 lr 9.9e-05 0.353s/step 217x realtime vram 4.8G
+step 1300 loss 1.621 gn 7.20 lr 9.9e-05 0.351s/step 215x realtime vram 4.8G
+step 1400 loss 1.681 gn 3.80 lr 9.9e-05 0.354s/step 217x realtime vram 4.8G
+step 1500 loss 1.564 gn 3.53 lr 9.9e-05 0.474s/step 163x realtime vram 4.8G

@@ -1,0 +1,65 @@
+Loading weights:   0%|          | 0/422 [00:00<?, ?it/s]Loading weights:  63%|██████▎   | 264/422 [00:00<00:00, 2635.74it/s]Loading weights: 100%|██████████| 422/422 [00:00<00:00, 2300.58it/s]
+Loading weights:   0%|          | 0/422 [00:00<?, ?it/s]Loading weights:  46%|████▌     | 194/422 [00:00<00:00, 1926.61it/s]Loading weights: 100%|██████████| 422/422 [00:00<00:00, 2121.33it/s]
+params M 164.4 train h {'yt': 7.2, 'en': 10.1, 'omni': 7.4, 'slr': 176.9, 'cs': 1.2, 'biz': 1.6} val 561 vocab 118
+step 100 loss 2.518 gn 6.49 lr 5.5e-05 1.189s/step 57x realtime vram 5.1G
+EVAL 100 70.73 {"cs": {"cer": 47.72, "wer": 87.5, "skel": 28.58, "latin": 2.5}, "slr": {"cer": 36.35, "wer": 86.81, "skel": 23.07, "latin": 0.0}, "yt": {"cer": 45.63, "wer": 91.23, "skel": 30.83, "latin": 0.0}}
+   R පුද්ගලයකු 
+   H උද්ගරත
+   R අරුමයක් නොවේ 
+   H පරුමයක්නවේ
+   R හමුදාව තුළ තියෙන නායකත්ව ලක්ෂණ පුහුණු කිරීම 
+   H හමදාවත යෙහ ාකත් වක්ෂ ින් ිරින
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.16it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.16it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.30it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.30it/s]
+step 200 loss 1.975 gn 4.96 lr 2.5e-06 0.535s/step 130x realtime vram 5.1G
+EVAL 200 59.46 {"cs": {"cer": 38.5, "wer": 82.39, "skel": 24.07, "latin": 2.9}, "slr": {"cer": 32.17, "wer": 83.39, "skel": 18.45, "latin": 0.0}, "yt": {"cer": 40.09, "wer": 86.85, "skel": 25.09, "latin": 2.0}}
+   R පුද්ගලයකු 
+   H උද්ගනයත
+   R අරුමයක් නොවේ 
+   H පරුමයක් නොවේ
+   R හමුදාව තුළ තියෙන නායකත්ව ලක්ෂණ පුහුණු කිරීම 
+   H හමුදාවත යෙහ නායගත්ලක්ෂ න්ම කිරින
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.43it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.43it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.67it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.67it/s]
+EVAL 210 59.54 {"cs": {"cer": 38.83, "wer": 82.27, "skel": 24.3, "latin": 2.9}, "slr": {"cer": 32.12, "wer": 82.56, "skel": 18.41, "latin": 0.0}, "yt": {"cer": 39.99, "wer": 86.57, "skel": 24.96, "latin": 2.0}}
+   R පුද්ගලයකු 
+   H උද්ගනයත
+   R අරුමයක් නොවේ 
+   H පරුමයක් නොවේ
+   R හමුදාව තුළ තියෙන නායකත්ව ලක්ෂණ පුහුණු කිරීම 
+   H හමුදාවත යෙහ නායගත්ලක්ෂ ්ම කිරින
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.18it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.18it/s]
+TRAINDONE best 59.45666666666667
+Loading weights:   0%|          | 0/230 [00:00<?, ?it/s]Loading weights: 100%|██████████| 230/230 [00:00<00:00, 12886.76it/s]
+## rehearsal 164.4 M 673 MB
+   read {'n': 80, 'wer': 73.8, 'cer': 26.2, 'cer_nospace': 26.0, 'skel_cer': 13.5, 'latin_recall': 1.7, 'rtf': 0.0051, 'p95_s': 0.03}
+   youtube {'n': 77, 'wer': 84.2, 'cer': 35.9, 'cer_nospace': 36.5, 'skel_cer': 24.1, 'latin_recall': 4.0, 'rtf': 0.0035, 'p95_s': 0.04}
+   codesw {'n': 62, 'wer': 82.2, 'cer': 37.8, 'cer_nospace': 39.8, 'skel_cer': 23.7, 'latin_recall': 4.0, 'rtf': 0.0036, 'p95_s': 0.04}
+   omni {'n': 20, 'wer': 78.4, 'cer': 26.1, 'cer_nospace': 25.5, 'skel_cer': 15.8, 'latin_recall': None, 'rtf': 0.0052, 'p95_s': 0.49}
+   youtube_mixed {'n': 31, 'wer': 84.8, 'cer': 40.6, 'cer_nospace': 42.0, 'skel_cer': 28.7, 'latin_recall': 4.0, 'rtf': 0.0033, 'p95_s': 0.04}
+   youtube_plain {'n': 46, 'wer': 83.4, 'cer': 29.7, 'cer_nospace': 29.3, 'skel_cer': 18.3, 'latin_recall': None, 'rtf': 0.0036, 'p95_s': 0.03}
+Loading weights:   0%|          | 0/230 [00:00<?, ?it/s]Loading weights: 100%|██████████| 230/230 [00:00<00:00, 3796.62it/s]
+/workspace/stt/export.py:10: UserWarning: Exporting a model while it is in training mode. Please ensure that this is intended, as it may lead to different behavior during inference. Calling model.eval() before export is recommended.
+  torch.onnx.export(W(),(x,),d+"/model.onnx",input_names=["audio"],output_names=["logits"],dynamic_shapes={"audio":{2:T}},dynamo=True,external_data=False,opset_version=18)
+W1219 23:03:22.303000 49509 .venv/lib/python3.12/site-packages/torch/onnx/_internal/exporter/_registration.py:107] torchvision is not installed. Skipping torchvision::nms
+W1219 23:03:22.303000 49509 .venv/lib/python3.12/site-packages/torch/onnx/_internal/exporter/_registration.py:107] torchvision is not installed. Skipping torchvision::roi_align
+W1219 23:03:22.304000 49509 .venv/lib/python3.12/site-packages/torch/onnx/_internal/exporter/_registration.py:107] torchvision is not installed. Skipping torchvision::roi_pool
+W1219 23:03:22.304000 49509 .venv/lib/python3.12/site-packages/torch/onnx/_internal/exporter/_registration.py:107] torchvision is not installed. Skipping torchvision::deform_conv2d
+[torch.onnx] Obtain model graph for `W([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `W([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+int8 MB 204.541635
+## rehearsal-int8 0.0 M 0 MB
+   read {'n': 80, 'wer': 73.3, 'cer': 25.9, 'cer_nospace': 25.7, 'skel_cer': 13.5, 'latin_recall': 1.7, 'rtf': 0.0407, 'p95_s': 0.38}
+   youtube {'n': 77, 'wer': 84.4, 'cer': 36.2, 'cer_nospace': 36.8, 'skel_cer': 24.2, 'latin_recall': 4.8, 'rtf': 0.0449, 'p95_s': 0.57}
+   codesw {'n': 62, 'wer': 82.1, 'cer': 37.9, 'cer_nospace': 40.1, 'skel_cer': 23.6, 'latin_recall': 3.6, 'rtf': 0.0446, 'p95_s': 0.54}
+   omni {'n': 20, 'wer': 78.7, 'cer': 26.2, 'cer_nospace': 25.6, 'skel_cer': 15.9, 'latin_recall': None, 'rtf': 0.0601, 'p95_s': 5.19}
+   youtube_mixed {'n': 31, 'wer': 84.7, 'cer': 40.6, 'cer_nospace': 42.1, 'skel_cer': 28.8, 'latin_recall': 4.8, 'rtf': 0.046, 'p95_s': 0.8}
+   youtube_plain {'n': 46, 'wer': 84.1, 'cer': 30.4, 'cer_nospace': 29.9, 'skel_cer': 18.5, 'latin_recall': None, 'rtf': 0.0441, 'p95_s': 0.5}
+REHEARSED

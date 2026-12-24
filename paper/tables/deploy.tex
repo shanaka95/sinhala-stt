@@ -1,7 +1,7 @@
 \begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{3pt}
 \caption{Deployment on \siwild: real-time factor, AWS Lambda \$ per audio hour, median cold start (s) and CER. Lambda: Arm, int8, one clip per request, threads at each system's faster setting; SPEAK-ASR is CTranslate2 int8 there, fp32 on the M3. Full results: Tables~\ref{tab:fullspeed},~\ref{tab:fulllambda}.}\label{tab:deploy}
 \begin{tabular}{llcccc}\toprule System & Where & RTF & \$/h & Cold & CER \\ \midrule
-Ours 24-layer int8 + WM & M3 CPU & 0.063 & -- & -- & 11.6 \\
+Ours 24-layer int8 + WM & M3 CPU & 0.063 & -- & -- & 11.4 \\
 SPEAK-ASR & M3 CPU & 0.907 & -- & -- & 8.7 \\
 Ours 24-layer, greedy & A4000 GPU & 0.003 & -- & -- & 12.6 \\
 SPEAK-ASR & A4000 GPU & 0.223 & -- & -- & 8.8 \\
@@ -10,6 +10,6 @@ Ours 24-layer + WM & Lambda 2\,GB & 0.335 & 0.032 & 14 & 11.6 \\
 Ours 24-layer + WM & Lambda 10\,GB & 0.084 & 0.040 & 9 & 11.6 \\
 Ours 12-layer + WM & Lambda 2\,GB & 0.257 & 0.025 & 11 & 16.2 \\
 Ours 12-layer + WM & Lambda 10\,GB & 0.068 & 0.033 & 7 & 16.2 \\
-SPEAK-ASR & Lambda 2\,GB & 4.587 & 0.440 & 78 & 9.6 \\
-SPEAK-ASR & Lambda 10\,GB & 1.410 & 0.677 & 21 & 9.6 \\
+SPEAK-ASR & Lambda 2\,GB & 4.587 & 0.440 & 78 & 9.7 \\
+SPEAK-ASR & Lambda 10\,GB & 1.410 & 0.677 & 21 & 9.7 \\
 \bottomrule\end{tabular}\end{table}
