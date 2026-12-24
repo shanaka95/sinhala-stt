@@ -6,6 +6,8 @@
 \usepackage{graphicx}\newcommand{\siwild}{SiWild}
 \renewcommand{\cite}[1]{}
 \newcommand{\suppl}{the supplement}
+\newfontfamily\sinhalafont{Sinhala Sangam MN}[Script=Sinhala,Scale=0.9]\newcommand{\si}[1]{{\sinhalafont #1}}
+\input{tables/numbers}
 \DeclareRobustCommand{\tpyname}{\textnormal{\ttfamily transcribe.py}}
 \renewcommand{\floatpagefraction}{.8}\renewcommand{\topfraction}{.95}\renewcommand{\textfraction}{.05}\setcounter{totalnumber}{5}\setcounter{topnumber}{4}\makeatletter\setlength{\@fptop}{0pt}\makeatother
 \begin{document}\renewcommand{\thetable}{S\arabic{table}}
@@ -22,6 +24,8 @@
 \IfFileExists{tables/full_pub.tex}{\input{tables/full_pub}}{}
 \IfFileExists{tables/full_speed.tex}{\input{tables/full_speed}}{}
 \input{tables/cs}
+\section*{Transcript quality}
+\input{notes}
 \IfFileExists{tables/full_lambda.tex}{\input{tables/full_lambda}}{}
 \IfFileExists{tables/full_segments.tex}{\input{tables/full_segments}}{}
 \end{document}

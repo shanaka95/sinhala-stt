@@ -283,4 +283,6 @@ Babble on bank, other minus ours+WM, utterance-level bootstrap: 0 dB TriLinSL+WM
 
 Word model on clips with no corpus overlap (ours+WM, all -> clean, n clean/n): siwild 11.7->12.0 (74/82); bank 4.3->4.3 (84/100); svab 8.8->8.8 (56/56); sabench 4.4->4.6 (7810/9292); yt 11.9->12.1 (382/405); cs 3.2->3.2 (62/62); omni 9.6->9.9 (73/111)
 
+Without the two sung clips (80 clips): own-t2+LM 11.0; SPEAK-ASR/whisper-si-exp-10-medium-all 8.9; janiduchamika+LM 17.8; hf-audio/omniasr-ctc-300m-v2 23.4; SPEAK-ASR - ours -2.2 [-3.9, -0.6] p=0.006
+
 Holm over 200 paired comparisons; key claims: ablation:fine-tuned vs base (greedy):siwild p=0.0001 -> 0.02; boot:SPEAK-ASR/whisper-si-exp-10-medium-all:siwild p=0.001 -> 0.047; ablation:noise training (t2) vs before (teacher24):siwild p=0.0001 -> 0.02; babble:0:tri p=0.0001 -> 0.02; boot:janiduchamika+LM:bank p=0.0048 -> 0.182

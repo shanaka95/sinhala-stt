@@ -4261,6 +4261,19 @@
  "en_career_clips": 17,
  "int8lm_maxd": 0.2927114840472242,
  "int8lm_maxci": 1.1732827696997714,
+ "nosong": {
+  "n": 80,
+  "cer": {
+   "own-t2+LM": 11.041133635111198,
+   "SPEAK-ASR/whisper-si-exp-10-medium-all": 8.85652430623893,
+   "janiduchamika+LM": 17.78193269041527,
+   "hf-audio/omniasr-ctc-300m-v2": 23.35170242078331
+  },
+  "speak_d": -2.1846093288722694,
+  "speak_lo": -3.8612244220815213,
+  "speak_hi": -0.6217740852253408,
+  "speak_p": 0.006
+ },
  "holm": {
   "m": 200,
   "adj": {

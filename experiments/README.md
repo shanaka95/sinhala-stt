@@ -74,6 +74,7 @@ cd paper && tectonic -X compile --keep-logs main.tex
 - CPU int8 rerun: `eval/results_rerun/` with environment `env.txt` (ONNX Runtime 1.32.0, librosa 0.11.0, numpy 1.26.4); determinism test `eval/det_cpu.py`. Older runs, environment unrecorded, in `eval/results/superseded/`.
 - Server a and b STT logs, copied from `sinhala-tts/server_backup`, are in `experiments/server_a/` (stage 1, 12-layer distillation) and `experiments/server_b/` (stage 2, `t2.log`).
 - Final panel review (2026-12-24): package in `paper/review_final/`; new analyses in `eval/analyze.py` T11 (English/no-English SiWild split, per-video sign test, utterance-level babble bootstrap, Holm over all reported comparisons, clean-clip CER against the word-model corpus, int8 equivalence); `eval/results/siwild_latin_tokens.tsv`; validator V8 (`eval/results/validation.2026-12-24-1510.json`, 787 checks, 1 rounding mismatch). Earlier validation record: `eval/results/superseded/validation.2026-12-23.json`.
+- Independent reviews round 19 (2026-12-24): `paper/review_final/independent2/`; `eval/analyze.py` T12 (SiWild without the two sung clips) and `make_tables.py` `costratio_same_min` (Lambda cost ratio at equal memory and threads); validator `eval/results/validation.2026-12-24-1554.json` (787 checks, same 1 rounding mismatch).
 
 ## Keeping it safe
 

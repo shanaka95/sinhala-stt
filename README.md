@@ -2,9 +2,9 @@
 
 Code, per-clip results and paper source for a compact Sinhala speech recogniser (omniASR-CTC-300M fine-tuned in two stages, with a word model), the SiWild test set, and its deployment on CPUs, Apple silicon, GPUs and AWS Lambda.
 
-- Test set: [shanaka95/SiWild](https://huggingface.co/datasets/shanaka95/SiWild) (82 clips from 9 YouTube videos, test only)
+- Test set: [shanaka95/SiWild](https://huggingface.co/datasets/shanaka95/SiWild) (82 test clips from 7 YouTube videos; two are sung English, see the dataset card)
 - Models: [shanaka95/sinhala-stt](https://huggingface.co/shanaka95/sinhala-stt) (int8 ONNX, 24 and 12 layers, word model, PyTorch weights)
-- Paper: `paper/main.tex` (6 pages) and `paper/supplement.tex` (full tables)
+- Paper: `paper/main.tex` (6 pages plus references in the body; `main.pdf` is 11 pages with Appendix A) and `paper/supplement.tex` (the same full tables, for the 6-page version)
 
 ## Quick start
 ```
@@ -19,7 +19,7 @@ This repository lets you check every number in the paper.
 | Folder | What it holds |
 |---|---|
 | `code/stage1/` | Stage-1 data packing (`prep.py`, `prepall.sh`, `seg_omni.py`), training (`train.py`), layer pruning (`prune.py`), int8 export (`export.py`) |
-| `code/stage2/` | `train_t2_original.py`, the exact script of the released run; `train.py`, the same script plus `--seed` and `--no_real`, used for the seed and ablation runs; `run_seeds.sh`; `noisebank.py` |
+| `code/stage2/` | `train_t2_original.py`, the exact script of the released run; `train.py`, the same script plus `--seed` and `--no_real`, used for the seed and ablation runs; `run_seeds.sh` (the noise bank it uses is `code/data_and_lm/noisebank.py`) |
 | `code/data_and_lm/` | Word-model corpus (`lm_corpus.py`, `lm_filter.py`), training-only noise bank (`noisebank.py`) |
 | `code/server_eval/` | GPU scoring (`bench.py`, `bench_lm.py`, `lm_eval.py`), stage-2 labelling (`build_extra.py`, `label_parl.py`, `parl_align.py`), public test splits (`build_pub.py`), job scripts (`run_exp.sh`, `run_pub.sh`, `speed_gpu.sh`) |
 | `eval/` | SiWild cutting (`make_clips.py`), the transcription pages (`review.py`, `make_pass2.py`), CPU scoring (`eval_lm.py`, `speed_cpu.py`), Qwen3 scoring (`qwen/run_qwen.py`), contamination checks (`checks/`), and `analyze.py` + `make_tables.py`, which turn per-clip outputs into every table and number |
@@ -37,7 +37,13 @@ cd eval
 uv run --with cmudict --with rapidfuzz --with numpy python analyze.py   # -> results/summary.md, summary.json
 python3 make_tables.py                                                 # -> ../paper/tables/*.tex, numbers.tex
 ```
-`analyze.py` reads only references (manifests) and saved hypotheses. Every number in the paper's text comes from `tables/numbers.tex`. An unknown key stops the LaTeX build.
+`analyze.py` reads only references (manifests) and saved hypotheses. Every number in the paper's text comes from `tables/numbers.tex`. An unknown key stops the LaTeX build. Needs [uv](https://docs.astral.sh/uv/). `validate_claims.py` also needs the model download (it reads the released vocabulary).
+
+## Re-running systems from audio (GPU)
+1. SiWild audio: download the dataset from Hugging Face (65 CC BY clips). The 17 clips of the news programme are not redistributed: download that video (ID and clip times in `siwild.jsonl`) and cut the clips at the listed `start_s`/`end_s`.
+2. Write a manifest like `eval/ytnoisy/manifest.jsonl` pointing at your audio paths; the public test splits are rebuilt with `code/server_eval/build_pub.py`.
+3. Score a system: `MANIFEST=<manifest> RESULTS=results.json python code/server_eval/bench.py <kind> <model_id> [name]`, where kind is `own`, `own_int8`, `ctc`, `omni_ctc`, `whisper` or `whisper_lora`; word-model decoding: `python code/server_eval/bench_lm.py <manifest> <out.json>`. `code/server_eval/run_exp.sh` and `run_pub.sh` hold the exact calls used.
+4. CPU timing and int8 scoring: `eval/eval_lm.py`, `eval/speed_cpu.py`.
 
 ## Training commands (as run)
 - Stage 1, on one RTX 3060 12 GB: `train.py --layers 24 --steps 5000 --eval 500 --lr 7e-5 --sec 45 --accum 2 --vram 6.8 --patience 4 --out runs/teacher24`
@@ -65,5 +71,5 @@ python3 make_tables.py                                                 # -> ../p
 
 ## Licences
 - Code: MIT
-- SiWild: see `siwild/README.md`
+- SiWild: see the dataset card at https://huggingface.co/datasets/shanaka95/SiWild
 - Model weights: research use only, because stage 2 includes CC BY-NC 4.0 data

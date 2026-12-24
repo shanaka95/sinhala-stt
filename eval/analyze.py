@@ -325,6 +325,14 @@ out["en_career_clips"] = sum(1 for k in EN if VIDEO[k] == CAREER)
 # int8 CPU build with the word model against fp16 GPU: largest observed difference and largest interval bound over all sets
 _q = out["ablation"].get("int8 CPU vs fp16 GPU, with word model", {})
 if _q: out["int8lm_maxd"] = max(abs(v[0]) for v in _q.values()); out["int8lm_maxci"] = max(max(abs(v[1]), abs(v[2])) for v in _q.values())
+# ---------- T12 (2026-12-24, independent reviews): two SiWild clips are sung English (a carol, "happy birthday"); the music rule should have
+# excluded them. Sensitivity only: the released set and every other number keep them.
+SONGS = ["Y9wLKbgyP8A_00924", "CuM9s0HUQpI_00272"]
+_ks = [k for k in ORDER["siwild"] if k not in SONGS]; assert len(_ks) == len(ORDER["siwild"]) - 2
+_ns = {s_: score(s_, _ks)[0] for s_ in [OURS, SP, JL, "hf-audio/omniasr-ctc-300m-v2"] if has(s_, _ks)}
+_b = boot(SP, OURS, _ks)
+out["nosong"] = {"n": len(_ks), "cer": _ns, "speak_d": _b[0], "speak_lo": _b[1], "speak_hi": _b[2], "speak_p": _b[3]}
+P(f"\nWithout the two sung clips ({len(_ks)} clips): " + "; ".join(f"{k_} {v:.1f}" for k_, v in _ns.items()) + f"; SPEAK-ASR - ours {_b[0]:.1f} [{_b[1]:.1f}, {_b[2]:.1f}] p={_b[3]:.3g}")
 # family of all paired comparisons reported (Tables III, VI, IX and the checks above), Holm-adjusted
 fam = []
 for s_, row in out["boot"].items():
