@@ -1,0 +1,16 @@
+\begin{table}[!ht]\centering\footnotesize
+\caption{Paired comparisons the text relies on (\siwild{} unless stated): bootstrap $p$ and $p$ after Holm correction over all 200 paired comparisons computed (all listed in the released \texttt{summary.json}).}\label{tab:holm}
+\begin{tabular}{lcc}\toprule Comparison & $p$ & Holm $p$ \\ \midrule
+Fine-tuned $-$ base, greedy (clips) & $<$0.001 & 0.020 \\
+Fine-tuned $-$ base, greedy (videos) & 0.001 & 0.030 \\
+Stage 2 $-$ stage 1, greedy (clips) & $<$0.001 & 0.020 \\
+Stage 2 $-$ stage 1, greedy (videos) & 0.001 & 0.054 \\
+Real-noise module (clips) & 0.382 & 1.000 \\
+Word model (videos) & 0.121 & 1.000 \\
+SPEAK-ASR $-$ ours (clips) & 0.001 & 0.047 \\
+SPEAK-ASR $-$ ours (videos) & 0.001 & 0.062 \\
+janiduchamika + WM $-$ ours, no-EN clips & 0.927 & 1.000 \\
+janiduchamika + WM $-$ ours, bank & 0.005 & 0.182 \\
+TriLinSL + WM $-$ ours, bank babble 0\,dB & $<$0.001 & 0.020 \\
+TriLinSL + WM $-$ ours, bank babble 5\,dB & 0.271 & 1.000 \\
+\bottomrule\end{tabular}\end{table}

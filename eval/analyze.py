@@ -263,5 +263,85 @@ for s in [s for s in PRETTY if any(has(s, ORDER[x]) for x in LS)]:
 out["latin_n"] = {x: sum(1 for k in ORDER[x] for w in norm(REF[k]).split() if re.fullmatch('[a-z]{2,}', w)) for x in LS}
 P("\nReference English words per set: " + ", ".join(f"{x} {sum(1 for k in ORDER[x] for w in norm(REF[k]).split() if re.fullmatch('[a-z]{2,}', w))}" for x in LS))
 
+# ---------- T11 checks added after the final panel review (2026-12-24) ----------
+from math import comb
+def sign_test(a, b, ks):
+    "per-video direction of CER(a) - CER(b) on SiWild: (videos where a is better, videos, exact two-sided binomial p)"
+    vs = sorted(set(VIDEO[k] for k in ks)); d = [score(a, [k for k in ks if VIDEO[k] == v])[0] - score(b, [k for k in ks if VIDEO[k] == v])[0] for v in vs]
+    w, n = sum(x < 0 for x in d), sum(x != 0 for x in d); t = min(w, n - w)
+    return w, n, min(1., 2 * sum(comb(n, i) for i in range(t + 1)) / 2 ** n)
+assert sign_test(OURS, OURS, ORDER["siwild"])[1] == 0
+SP, JL, TL, BASE = "SPEAK-ASR/whisper-si-exp-10-medium-all", "janiduchamika+LM", "TriLinSL+LM", "hf-audio/omniasr-ctc-300m-v2"
+out["vsign"] = {nm_: sign_test(a, b, ORDER["siwild"]) for a, b, nm_ in [(SP, OURS, "speak"), ("own-t2", BASE, "ft"), ("own-t2", "own-teacher24", "stage2"),
+                ("own-t2", "own-nonoise", "realnoise"), (JL, OURS, "janidu")] if has(a, ORDER["siwild"]) and has(b, ORDER["siwild"])}
+P("\nSiWild per-video sign test (a better in k of n videos, p): " + "; ".join(f"{k} {w}/{n} p={pv:.3g}" for k, (w, n, pv) in out["vsign"].items()))
+# SiWild split by whether the reference contains an English (Latin-script) word: the spelling convention only matters on the second group
+EN = [k for k in ORDER["siwild"] if re.search("[a-z]", norm(REF[k]))]; NOEN = [k for k in ORDER["siwild"] if k not in EN]
+split_sys = [s for s in [OURS, "own-t2", JL, TL, SP, BASE, "hf-audio/omniasr-ctc-1b-v2", "qwen3-si-8bit", "kasunw/whisper-large-v3-sinhala"] if has(s, ORDER["siwild"])]
+out["enssplit"] = {"n_en": len(EN), "n_noen": len(NOEN), "cer": {s: {"noen": score(s, NOEN)[0], "en": score(s, EN)[0]} for s in split_sys},
+                   "boot_janidu_noen": boot(JL, OURS, NOEN), "boot_tri_noen": boot(TL, OURS, NOEN), "boot_ft_noen": boot("own-t2", BASE, NOEN)}
+P(f"\nSiWild without English ({len(NOEN)} clips) / with English ({len(EN)}): " + "; ".join(f"{nm(s)} {v['noen']:.1f}/{v['en']:.1f}" for s, v in out["enssplit"]["cer"].items()))
+P("  janiduchamika+WM minus ours on the clips without English: %+.1f [%+.1f, %+.1f] p=%.3g" % out["enssplit"]["boot_janidu_noen"])
+# held-out babble at 0 and 5 dB on bank: paired bootstrap over the 100 utterances, each with its 3 noise draws (draws of one utterance are not independent)
+def boot_groups(a, b, groups, n=10000, seed=0):
+    A = np.array([np.array([clip_stats(a, k) for k in g], float).sum(0) for g in groups]); B = np.array([np.array([clip_stats(b, k) for k in g], float).sum(0) for g in groups])
+    i = np.random.default_rng(seed).integers(0, len(groups), (n, len(groups)))
+    d = 100 * (A[i, 0].sum(1) / A[i, 1].sum(1) - B[i, 0].sum(1) / B[i, 1].sum(1)); obs = 100 * (A[:, 0].sum() / A[:, 1].sum() - B[:, 0].sum() / B[:, 1].sum())
+    return obs, np.percentile(d, 2.5), np.percentile(d, 97.5), max(min(1., 2 * min((d <= 0).mean(), (d >= 0).mean())), 1 / n)
+out["babble_boot"] = {}
+for snr in (0, 5):
+    G = collections.defaultdict(list)
+    for k in SET:
+        m = re.fullmatch(rf"babble{snr}_s(\d)_bank", SET[k])
+        if m: G[k.rsplit("_", 1)[1]].append(k)
+    groups = [G[i] for i in sorted(G)]
+    if groups and all(has(s, sum(groups, [])) for s in (OURS, TL)):
+        assert all(len(g) == 3 for g in groups)
+        out["babble_boot"][str(snr)] = {"tri": boot_groups(TL, OURS, groups), "janidu": boot_groups(JL, OURS, groups) if has(JL, sum(groups, [])) else None,
+                                        "speak": boot_groups(SP, OURS, groups) if has(SP, sum(groups, [])) else None}
+P("\nBabble on bank, other minus ours+WM, utterance-level bootstrap: " + "; ".join(f"{snr} dB TriLinSL+WM {v['tri'][0]:+.1f} [{v['tri'][1]:+.1f}, {v['tri'][2]:+.1f}] p={v['tri'][3]:.3g}" for snr, v in out["babble_boot"].items()))
+out["curve_systems"] = sorted({s for s in out.get("curve", {})})
+# word-model overlap: CER on the clips of every set whose reference shares no five-word run (and no whole line) with the word-model corpus
+if os.path.exists("checks/lm_overlap.json"):
+    lo = json.load(open("checks/lm_overlap.json")); badk = {(lo["order"][i][0], os.path.splitext(lo["order"][i][1])[0]) for i in set(lo["gram_ids"]) | set(lo["exact_ids"])}
+    setname = {"yt": ("yt_clean", "yt_noisy")}
+    out["lmclean"] = {}
+    for x in ["siwild", "bank", "svab", "sabench", "yt", "cs", "omni"]:
+        ks = ORDER.get(x, []); names = setname.get(x, (x,)); cl = [k for k in ks if not any((nmx, k) in badk for nmx in names)]
+        if cl and has(OURS, ks):
+            out["lmclean"][x] = {"n": len(ks), "n_clean": len(cl), "all": score(OURS, ks)[0], "clean": score(OURS, cl)[0], "greedy_all": score("own-t2", ks)[0] if has("own-t2", ks) else None,
+                                 "greedy_clean": score("own-t2", cl)[0] if has("own-t2", cl) else None}
+    out["lmclean_maxdiff"] = max(abs(v["clean"] - v["all"]) for v in out["lmclean"].values())
+    sab = lo["out"]["sabench"]; out["lmclean_sabench_excluded"] = len(ORDER.get("sabench", [])) - out.get("n_sabench_clean", 0)
+    P("\nWord model on clips with no corpus overlap (ours+WM, all -> clean, n clean/n): " + "; ".join(f"{x} {v['all']:.1f}->{v['clean']:.1f} ({v['n_clean']}/{v['n']})" for x, v in out["lmclean"].items()))
+# the Latin-script (English) tokens of the SiWild references, released so the English-vs-loanword decisions can be checked
+with open(f"{R}/siwild_latin_tokens.tsv", "w", encoding="utf8") as f:
+    f.write("clip\ttoken\n"); [f.write(f"{k}\t{w}\n") for k in ORDER["siwild"] for w in norm(REF[k]).split() if re.search("[a-z]", w)]
+# EN recall on SiWild without its one career-talk video, which holds half the clips with English
+CAREER = "Jm2v8CZAuqQ"; ks_nc = [k for k in ORDER["siwild"] if VIDEO[k] != CAREER]
+out["latin_nocareer"] = {s: latin(s, ks_nc) for s in [OURS, SP, BASE, JL] if has(s, ks_nc)}
+out["latin_nocareer_n"] = sum(1 for k in ks_nc for w in norm(REF[k]).split() if re.fullmatch("[a-z]{2,}", w))
+out["en_career_clips"] = sum(1 for k in EN if VIDEO[k] == CAREER)
+# int8 CPU build with the word model against fp16 GPU: largest observed difference and largest interval bound over all sets
+_q = out["ablation"].get("int8 CPU vs fp16 GPU, with word model", {})
+if _q: out["int8lm_maxd"] = max(abs(v[0]) for v in _q.values()); out["int8lm_maxci"] = max(max(abs(v[1]), abs(v[2])) for v in _q.values())
+# family of all paired comparisons reported (Tables III, VI, IX and the checks above), Holm-adjusted
+fam = []
+for s_, row in out["boot"].items():
+    for x, v in row.items(): fam.append((f"boot:{s_}:{x}", v[3]))
+for w_, row in out["ablation"].items():
+    for x, v in row.items(): fam.append((f"ablation:{w_}:{x}", v[3]))
+for k_, v in out["vboot"].items(): fam.append((f"vboot:{k_}", v[3]))
+for s_, row in out.get("pub_boot", {}).items():
+    for x, v in row.items(): fam.append((f"pub_boot:{s_}:{x}", v[3]))
+for snr, v in out["babble_boot"].items(): fam.append((f"babble:{snr}:tri", v["tri"][3]))
+fam.append(("enssplit:janidu_noen", out["enssplit"]["boot_janidu_noen"][3]))
+srt = sorted(fam, key=lambda t: t[1]); M = len(srt); adjp, run = {}, 0.
+for i, (k_, pv) in enumerate(srt): run = max(run, min(1., (M - i) * pv)); adjp[k_] = run
+out["holm"] = {"m": M, "adj": adjp, "raw": dict(fam)}
+assert all(adjp[k_] >= pv for k_, pv in fam)
+P(f"\nHolm over {M} paired comparisons; key claims: " + "; ".join(f"{k_} p={dict(fam)[k_]:.3g} -> {adjp[k_]:.3g}" for k_ in ["ablation:fine-tuned vs base (greedy):siwild", f"boot:{SP}:siwild",
+    "ablation:noise training (t2) vs before (teacher24):siwild", "babble:0:tri", f"boot:{JL}:bank"] if k_ in adjp))
+
 open(f"{R}/summary.md", "w", encoding="utf8").write("\n".join(md) + "\n"); json.dump(out, open(f"{R}/summary.json", "w"), default=float, indent=1)
 print("\n".join(md))

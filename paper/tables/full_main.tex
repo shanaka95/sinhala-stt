@@ -1,5 +1,5 @@
-\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{4pt}
-\caption{Main results: CER \% (WER \% in brackets), pooled over clips; lower is better. \emph{Script-blind} CER maps both texts to a consonant skeleton, so an English word written in Sinhala letters counts as correct. \emph{EN recall}: share of the reference's English words that the hypothesis spells identically in Latin script (116 words in \siwild, 132 words in SVAB). Best value per column in bold. \siwild{} references: second pass.}\label{tab:fullmain}
+\begin{table*}[!ht]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Main results: CER \% (WER \% in brackets), pooled over clips; lower is better. \emph{Script-blind} CER maps both texts to a consonant skeleton, so an English word written in Sinhala letters counts as correct. \emph{EN recall}: share of the reference's English words that the hypothesis spells identically in Latin script (116 words in \siwild, 132 words in SVAB; only words of two or more Latin letters count, against 118 Latin tokens in \siwild). Best CER per column in bold. \siwild{} references: second pass.}\label{tab:fullmain}
 \begin{tabular}{lr ccc cc cc}\toprule
  & & \multicolumn{3}{c}{CER (WER)} & \multicolumn{2}{c}{Script-blind CER} & \multicolumn{2}{c}{EN recall} \\ \cmidrule(lr){3-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
 System & Params (M) & \siwild{} (noisy) & Bank (clean) & SVAB (code-sw.) & \siwild & SVAB & \siwild & SVAB \\ \midrule

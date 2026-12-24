@@ -1,16 +1,16 @@
 \begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{5pt}
 \caption{Effect of each component: CER difference in points (negative = the first system is better), with the 95\% paired-bootstrap interval over clips (10,000 resamples). $^\ast$: interval excludes zero.}\label{tab:fullablation}
 \begin{tabular}{lccc}\toprule Comparison & \siwild & Bank & SVAB \\ \midrule
-Fine-tuning (ours greedy $-$ base) & $-10.9$$^\ast$ \scriptsize[-13.6, -8.4] & $-3.5$$^\ast$ \scriptsize[-5.2, -2.1] & $-26.5$$^\ast$ \scriptsize[-31.2, -21.8] \\
-Stage 2 (stage 2 $-$ stage 1, greedy) & $-2.9$$^\ast$ \scriptsize[-4.0, -1.7] & $-2.3$$^\ast$ \scriptsize[-3.1, -1.5] & $-3.1$$^\ast$ \scriptsize[-4.5, -1.7] \\
-\quad real-noise module only & $+0.3$ \scriptsize[-0.4, +1.0] & $+0.5$ \scriptsize[+0.0, +1.0] & $-0.3$ \scriptsize[-2.1, +1.4] \\
-\quad stage-2 data only & $-3.2$$^\ast$ \scriptsize[-4.3, -2.0] & $-2.8$$^\ast$ \scriptsize[-3.6, -2.0] & $-2.8$$^\ast$ \scriptsize[-4.5, -0.9] \\
-Word model (with $-$ without) & $-0.9$$^\ast$ \scriptsize[-1.6, -0.2] & $-3.3$$^\ast$ \scriptsize[-4.1, -2.7] & $-2.5$$^\ast$ \scriptsize[-4.1, -1.0] \\
-int8 CPU $-$ fp16 GPU (greedy) & $+0.1$ \scriptsize[-0.2, +0.5] & $-0.1$ \scriptsize[-0.3, +0.1] & $+1.1$$^\ast$ \scriptsize[+0.2, +2.1] \\
-int8 CPU $-$ fp16 GPU (word model) & $-0.3$ \scriptsize[-0.7, +0.1] & $+0.0$ \scriptsize[-0.2, +0.2] & $-0.2$ \scriptsize[-1.2, +0.6] \\
-12 layers $-$ 24 layers (int8, greedy) & $+3.7$$^\ast$ \scriptsize[+2.5, +4.9] & $+2.5$$^\ast$ \scriptsize[+1.6, +3.4] & $+2.5$$^\ast$ \scriptsize[+0.6, +4.5] \\
-SPEAK-ASR beam 5 $-$ greedy & $+0.0$ \scriptsize[-0.4, +0.4] & $-0.1$ \scriptsize[-0.4, +0.1] & $+2.0$ \scriptsize[-0.1, +4.6] \\
-kasunw beam 5 $-$ greedy & $-1.8$$^\ast$ \scriptsize[-2.7, -1.0] & $-0.1$ \scriptsize[-0.4, +0.1] & $-0.5$ \scriptsize[-3.6, +2.7] \\
+Fine-tuning (ours greedy $-$ base) & $-10.9$$^\ast$ \scriptsize[$-13.6$, $-8.4$] & $-3.5$$^\ast$ \scriptsize[$-5.2$, $-2.1$] & $-26.5$$^\ast$ \scriptsize[$-31.2$, $-21.8$] \\
+Stage 2 (stage 2 $-$ stage 1, greedy) & $-2.9$$^\ast$ \scriptsize[$-4.0$, $-1.7$] & $-2.3$$^\ast$ \scriptsize[$-3.1$, $-1.5$] & $-3.1$$^\ast$ \scriptsize[$-4.5$, $-1.7$] \\
+\quad real-noise module only & $+0.3$ \scriptsize[$-0.4$, $+1.0$] & $+0.5$ \scriptsize[$+0.0$, $+1.0$] & $-0.3$ \scriptsize[$-2.1$, $+1.4$] \\
+\quad stage-2 data only & $-3.2$$^\ast$ \scriptsize[$-4.3$, $-2.0$] & $-2.8$$^\ast$ \scriptsize[$-3.6$, $-2.0$] & $-2.8$$^\ast$ \scriptsize[$-4.5$, $-0.9$] \\
+Word model (with $-$ without) & $-0.9$$^\ast$ \scriptsize[$-1.6$, $-0.2$] & $-3.3$$^\ast$ \scriptsize[$-4.1$, $-2.7$] & $-2.5$$^\ast$ \scriptsize[$-4.1$, $-1.0$] \\
+int8 CPU $-$ fp16 GPU (greedy) & $+0.1$ \scriptsize[$-0.2$, $+0.5$] & $-0.1$ \scriptsize[$-0.3$, $+0.1$] & $+1.1$$^\ast$ \scriptsize[$+0.2$, $+2.1$] \\
+int8 CPU $-$ fp16 GPU (word model) & $-0.3$ \scriptsize[$-0.7$, $+0.1$] & $+0.0$ \scriptsize[$-0.2$, $+0.2$] & $-0.2$ \scriptsize[$-1.2$, $+0.6$] \\
+12 layers $-$ 24 layers (int8, greedy) & $+3.7$$^\ast$ \scriptsize[$+2.5$, $+4.9$] & $+2.5$$^\ast$ \scriptsize[$+1.6$, $+3.4$] & $+2.5$$^\ast$ \scriptsize[$+0.6$, $+4.5$] \\
+SPEAK-ASR beam 5 $-$ greedy & $+0.0$ \scriptsize[$-0.4$, $+0.4$] & $-0.1$ \scriptsize[$-0.4$, $+0.1$] & $+2.0$ \scriptsize[$-0.1$, $+4.6$] \\
+kasunw beam 5 $-$ greedy & $-1.8$$^\ast$ \scriptsize[$-2.7$, $-1.0$] & $-0.1$ \scriptsize[$-0.4$, $+0.1$] & $-0.5$ \scriptsize[$-3.6$, $+2.7$] \\
 \midrule \multicolumn{4}{l}{\textit{Stage 2 repeated with three seeds: mean $\pm$ s.d. CER}} \\
 Greedy & 12.6 $\pm$ 0.0 & 7.3 $\pm$ 0.3 & 11.3 $\pm$ 0.2 \\
 + word model & 11.6 $\pm$ 0.1 & 4.0 $\pm$ 0.3 & 8.8 $\pm$ 0.5 \\

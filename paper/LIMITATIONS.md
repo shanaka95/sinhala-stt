@@ -7,6 +7,9 @@ What the evidence behind the paper does not settle, in order of how much it coul
 - **Annotator and drafting bias.** The annotator built one of the compared systems (ours). Pass-1 transcripts began as SPEAK-ASR drafts. Scoring against the blind pass-2 references moved each system by about a tenth of a point, far less than SPEAK-ASR's lead. Anchoring shared by both passes can only be ruled out by an independent annotator.
 - **The other own sets are tiny.** Bank is one speaker, and SVAB is synthetic speech in one voice.
 - **Held-out noise is held-out files of familiar types.** No system trained on these noise files, but babble, music and noise are types the training mixed in. Robustness to unseen noise types is not tested.
+- **SiWild speakers and noise level are not described.** Speakers (count, gender, age, dialect) were not annotated, and no SNR was measured for the clips. The transcription rule for English is a per-word judgment (said as English: Latin script; loanword said the Sinhala way, e.g. කාර් 'car': Sinhala script), with no list fixed in advance; the 118 Latin tokens are in `eval/results/siwild_latin_tokens.tsv`. Colloquial forms are written as spoken.
+- **Video-level evidence is weak.** With seven videos (17/17/17/15/13/2/1 clips), a sign test over videos cannot go below p = 0.016; SPEAK-ASR's lead in 6 of 7 videos gives p = 0.125, and its video-level bootstrap does not survive Holm correction over all 200 comparisons (adjusted p = 0.062).
+- **Code-switched clips are concentrated.** 17 of the 34 clips with English come from one career talk. Without that video, EN recall is 33% for ours and 71% for SPEAK-ASR (58 words).
 
 ## Training and comparison
 - **Partial distillation from a compared system.** Stage 2 uses 3.4 h of podcast labels from SPEAK-ASR and keeps clips that stage 1 already agrees with. Part of our gain over the base model may come from SPEAK-ASR's knowledge.
@@ -15,6 +18,10 @@ What the evidence behind the paper does not settle, in order of how much it coul
 - **Code-switching.** Our lead on code-switched speech is mostly the spelling convention (English words written in Latin script, as in our references). With script-blind scoring, SPEAK-ASR is ahead of ours on SiWild and SVAB.
 - **Not the most accurate system.** SPEAK-ASR's Whisper-medium is more accurate on SiWild. With our word model, TriLinSL is more accurate in noise and music on bank speech. Qwen3-ASR and TriLinSL are more accurate on SA-B.
 - **The real-noise module only helps in heavy noise.** Alone it changes nothing measurable on SiWild or the clean sets.
+- **Our CTC lead is an English-word lead.** On the 48 SiWild clips without English, janiduchamika XLS-R with our word model is level with ours (8.9 vs 9.0%, p = 0.93); our lead over the CTC models comes from the 34 clips with English (15.4 vs 31.4%). Over the whole set and script-blind, ours is 7.9 vs 8.6.
+- **The stage-2 gain is not only "conversational data".** The arm without the real-noise module also adds OpenSLR-52 replay, 20,000 more updates and 3.4 h of SPEAK-ASR podcast labels, so the gain cannot be credited to conversational speech alone.
+- **Word-model corpus filter.** The corpus was filtered against our own validation and development-test transcripts, not against the public test sets chosen later. Overlap with each set is in the appendix table of test sets; dropping overlapping clips changes our CER by at most 0.3 points on any set.
+- **Whisper baselines ran without a word model.** Our CTC models use an n-gram word model; the Whisper fine-tunes were decoded without one.
 
 ## Speed and deployment
 - **Hardware coverage.** CPU timing is on one Apple M3 laptop. GPU timing is on one RTX A4000 at batch size 1. Lambda timing is in one region (ap-south-1), at December 2026 on-demand prices.
@@ -26,3 +33,4 @@ What the evidence behind the paper does not settle, in order of how much it coul
 
 ## Release
 - **Licence.** The weights are for research use only (CC BY-NC), because part of the stage-2 data carries that licence.
+- **Identifiability and removal.** SiWild names each source video and channel, as CC BY attribution requires, so speakers can be identified from the public videos. Consent beyond the public licence is not documented; a clip is removed on request through the GitHub repository's issue tracker.

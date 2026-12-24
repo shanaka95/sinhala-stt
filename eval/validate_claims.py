@@ -2,6 +2,8 @@
 V1 server run logs vs the result files they wrote; V2 SiWild/bank/SVAB CER re-scored with a separate edit-distance implementation;
 V3 Lambda RTF and cost from raw lambda.jsonl using *billed* ms; V4 GPU speed from raw per-clip timings; V5 training data hours and steps
 from the training logs; V6 hardware named in the raw records. Prints one line per check and a FAIL count; writes results/validation.json."""
+import time as _t
+OUTV = "results/validation.json" if not __import__("os").path.exists("results/validation.json") else _t.strftime("results/validation.%Y-%m-%d-%H%M.json")   # never overwrite an earlier run
 import json, os, re, glob, collections, statistics as st
 from norm import norm
 H = os.path.dirname(os.path.abspath(__file__)); X = f"{H}/../experiments"; os.chdir(H)
@@ -58,6 +60,21 @@ for name in hyp:
         e = sum(lev(norm(REF[k]), norm(hyp[name][k])) for k in ks); n = sum(len(norm(REF[k])) for k in ks)
         chk("V2", f"{name} {s} CER", round(100 * e / n, 2), round(S["main"][name][s][0], 2), 0.01)
 
+# V8 (2026-12-24 panel review): SiWild split by English words, and the per-video sign test, re-derived with lev()
+def cer_on(name, ks): return round(100 * sum(lev(norm(REF[k]), norm(hyp[name][k])) for k in ks) / sum(len(norm(REF[k])) for k in ks), 2)
+EN = [k for k in ORD["siwild"] if re.search("[a-z]", norm(REF[k]))]; NOEN = [k for k in ORD["siwild"] if k not in EN]
+chk("V8", "SiWild clips with English", len(EN), int(S["enssplit"]["n_en"]), 0)
+for name in ("own-t2+LM", "janiduchamika+LM", "own-t2", "hf-audio/omniasr-ctc-300m-v2", "hf-audio/omniasr-ctc-1b-v2"):
+    if name in hyp and all(k in hyp[name] for k in ORD["siwild"]):
+        for part, ks in (("noen", NOEN), ("en", EN)): chk("V8", f"{name} SiWild {part} CER", cer_on(name, ks), round(S["enssplit"]["cer"][name][part], 2), 0.01)
+from math import comb
+SPK = "SPEAK-ASR/whisper-si-exp-10-medium-all"
+if SPK in hyp:
+    vids = sorted({k[:11] for k in ORD["siwild"]}); d = [cer_on(SPK, [k for k in ORD["siwild"] if k[:11] == v]) - cer_on("own-t2+LM", [k for k in ORD["siwild"] if k[:11] == v]) for v in vids]
+    w, n = sum(x < 0 for x in d), sum(x != 0 for x in d)
+    chk("V8", "SPEAK-ASR better in videos", w, S["vsign"]["speak"][0], 0)
+    chk("V8", "sign-test p", round(min(1, 2 * sum(comb(n, i) for i in range(min(w, n - w) + 1)) / 2 ** n), 3), round(S["vsign"]["speak"][2], 3), 0.001)
+
 # V3: Lambda from raw records: warm requests (not the first after a configuration change), RTF from billed ms, cost from the price list
 L = jl("results/speed/lambda.jsonl"); LS = json.load(open("results/speed/lambda_summary.json"))
 G = collections.defaultdict(list)
@@ -96,7 +113,7 @@ for n in ("seed1", "seed2", "nonoise"): print(f"info V5       {n}: {train_info(f
 print("info V6       GPU (speed files):", {d[n].get("gpu") for d in reps for n in d})
 print("info V6       server c env:", open("results/speed/speed_env.txt").read().strip().replace("\n", " | "))
 print("info V6       Lambda vCPUs seen per memory:", sorted({(r["memory_mb"], r["cpus"]) for r in L}))
-json.dump(dict(out, fails=fails), open("results/validation.json", "w"), indent=1, ensure_ascii=False)
+json.dump(dict(out, fails=fails), open(OUTV, "w"), indent=1, ensure_ascii=False)
 print(f"\n{sum(len(v) for v in out.values())} checks, {len(fails)} FAIL")
 
 # V7: numbers typed into the text (not generated): SiWild statistics, contamination counts, model sizes, best checkpoint
@@ -119,5 +136,5 @@ chk("V7", "Sinhala letters/signs in U+0D82-U+0DF3", sum(0x0D82 <= ord(c[0]) <= 0
 s12 = float(re.search(r"params M ([\d.]+)", open(f"{X}/server_a/more.log").read()).group(1)); chk("V7", "12-layer params M (training log)", s12, 164.4, 0.05)
 chk("V7", "24-layer params M", json.load(open("results/results_siwild.json"))["own-t2"]["params_M"], 315.6, 0.05)
 bs = re.search(r"EVAL (\d+) (\S+) .*\n(?:.*\n)*?TRAINDONE best \2", s2); chk("V7", "stage-2 best checkpoint step", int(bs.group(1)) if bs else None, 19000, 0)
-json.dump(dict(out, fails=fails), open("results/validation.json", "w"), indent=1, ensure_ascii=False)
+json.dump(dict(out, fails=fails), open(OUTV, "w"), indent=1, ensure_ascii=False)
 print(f"\nwith V7: {sum(len(v) for v in out.values())} checks, {len(fails)} FAIL")

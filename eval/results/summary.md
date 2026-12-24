@@ -273,3 +273,14 @@ Paired bootstrap on public splits, CER(other) - CER(ours + word model):
 | Qwen3-ASR-0.6B Sinhala (MLX 8-bit) | 49 | 77 | 66 | 82 |
 
 Reference English words per set: siwild 116, svab 132, yt 801, cs 525
+
+SiWild per-video sign test (a better in k of n videos, p): speak 6/7 p=0.125; ft 5/6 p=0.219; stage2 5/7 p=0.453; realnoise 2/6 p=0.688; janidu 1/7 p=0.125
+
+SiWild without English (48 clips) / with English (34): Ours + word model 9.0/15.4; Ours (greedy) 10.4/15.6; janiduchamika XLS-R + our word model 8.9/31.4; TriLinSL w2v-BERT 2.0 + our word model 10.6/31.6; SPEAK-ASR Whisper-medium 5.8/12.9; Base: omniASR-CTC-300M 15.3/34.7; omniASR-CTC-1B 12.4/29.9; Qwen3-ASR-0.6B Sinhala (MLX 8-bit) 13.8/25.5; kasunw Whisper-large-v3 14.3/35.4
+  janiduchamika+WM minus ours on the clips without English: -0.1 [-1.7, +1.5] p=0.927
+
+Babble on bank, other minus ours+WM, utterance-level bootstrap: 0 dB TriLinSL+WM +6.0 [+4.6, +7.4] p=0.0001; 5 dB TriLinSL+WM +0.6 [-0.4, +1.6] p=0.271
+
+Word model on clips with no corpus overlap (ours+WM, all -> clean, n clean/n): siwild 11.7->12.0 (74/82); bank 4.3->4.3 (84/100); svab 8.8->8.8 (56/56); sabench 4.4->4.6 (7810/9292); yt 11.9->12.1 (382/405); cs 3.2->3.2 (62/62); omni 9.6->9.9 (73/111)
+
+Holm over 200 paired comparisons; key claims: ablation:fine-tuned vs base (greedy):siwild p=0.0001 -> 0.02; boot:SPEAK-ASR/whisper-si-exp-10-medium-all:siwild p=0.001 -> 0.047; ablation:noise training (t2) vs before (teacher24):siwild p=0.0001 -> 0.02; babble:0:tri p=0.0001 -> 0.02; boot:janiduchamika+LM:bank p=0.0048 -> 0.182

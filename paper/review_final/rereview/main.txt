@@ -1,0 +1,2105 @@
+=== PAGE 1 ===
+Sinhala Speech Recognition Beyond Read Speech:
+A Verified Noisy, Code-Switched Test Set and a
+Compact CTC Recogniser
+Shanaka A. Samarakoon
+Independent Researcher
+Germany
+shanaka95@gmail.com
+ORCID 0000-0002-8872-0795
+Abstract—Public Sinhala speech recognisers are tested almost
+only on read speech, often on test sets that overlap their training
+data. We release SiWild, 82 clips of real, noisy Sinhala from
+YouTube, 34 of them code-switched, with verified transcripts, and
+use it with seven other test sets to evaluate 11 public recognisers
+and our own, stating for every set what each system trained
+on. Our recogniser is a 316M-parameter CTC model fine-tuned
+from omniASR-CTC-300M with real-noise mixing, a Sinhala-
+plus-Latin output layer and a word language model; its int8 CPU
+build with the word model is within 0.3 points of fp16 on every
+set. On SiWild it halves the base model’s character error rate
+(23.6% to 11.7%) . It leads the other CTC models on clips with
+English words (15.4% against 29.9% for the best), but on the
+48 clips without English a CTC baseline with our word model
+is level (8.9 vs. 9.0%), and a Whisper-medium fine-tune with 2.4
+times the parameters is better overall (8.8%). In 0 dB babble
+from held-out files of a noise type seen in training, its error
+is 32.1% against 38.0% for the best of four other systems run
+under noise; an ablation ties this robustness to the noise mixing
+and the final stage’s gain on SiWild to its training data. Its lead
+on code-switched speech is mostly a spelling convention. Test set,
+per-clip outputs and scripts are released.
+Index Terms—Sinhala, speech recognition, code-switching,
+noise robustness, benchmark, low-resource
+I. INTRODUCTION
+Everyday Sinhala is rarely read from a script. It is spoken
+in vlogs, calls and meetings, often over music, traﬀic or other
+voices, and it mixes in English (“MacBook එකක්ගත්තා”, “I
+bought a MacBook”). Published Sinhala recognisers, however,
+are trained and tested mostly on splits of one read-speech
+corpus, OpenSLR-52 [1]. A 2026 review [2] found that none
+of the peer-reviewed systems it covered reports results on
+noisy speech, and no annotated Sinhala–English code-switched
+speech corpus in the literature it covered. Community models
+on the Hugging Face Hub report error rates on unnamed
+or overlapping test sets, and FLEURS [3] does not include
+Sinhala.
+We first address this measurement gap and then build a
+recogniser against it:
+• SiWild, 82 clips (14.2 min) of real, noisy, partly code-
+switched Sinhala from seven YouTube videos, transcribed
+by a native speaker in two passes, with the bias from
+machine drafts measured.
+• A contamination-aware comparison of 11 public recog-
+nisers and ours on eight test sets, stating for each set what
+each system trained on.
+• A compact recogniser: a 316M-parameter CTC model
+with real-noise training, a Sinhala-plus-Latin output layer,
+a word model and an int8 CPU build, with each choice
+tested by paired bootstrap, and timed on CPU, GPU and
+AWS Lambda.
+The results are mixed, and we report them as they are: our
+model leads the other CTC models on SiWild through its
+English words, but a CTC baseline with our word model is
+level on clips without English and better on clean read speech
+of one speaker, and a larger Whisper fine-tune is more accurate
+on SiWild.
+II. RELATED WORK
+Sinhala ASR moved from HMM and hybrid DNN–HMM
+systems on subsets of OpenSLR-52 [4] to end-to-end LF-
+MMI models [5]; Warusawithana et al. corrected OpenSLR-
+52 transcription errors [6]. Public Sinhala models today fine-
+tune multilingual encoders: wav2vec 2.0 and XLS-R [7]–[9],
+MMS [10], w2v-BERT 2.0 [11], Whisper [12], Omnilingual
+ASR [13] and Qwen3-ASR [14]. Their reported error rates are
+rarely comparable across papers [2].
+Vistaar [15] showed that Indian-language ASR rankings
+change across domains; IndicVoices [16] collects sponta-
+neous speech in 22 Indian languages, and Speech Robust
+Bench [17] tests ASR under many corruptions. Code-switching
+benchmarks exist for Hindi– and Bengali–English [18] and
+Mandarin–English [19], and CS-FLEURS [20] covers 113
+mostly synthetic language pairs, none with Sinhala. For
+Sinhala, SinhalaASR-Bench [21] freezes 9,292 OpenSLR-52
+utterances, SPEAK-ASR released a YouTube corpus [22],
+and small code-switched [23] and voice-agent [24] sets have
+appeared. To our knowledge none combines real background
+noise, code-switching and verified transcripts in a set that
+published systems have not trained on.
+Noise robustness is usually trained by mixing speech with
+recorded noise, music and babble [25], room impulse re-
+sponses [26] and speed perturbation [27]. CTC models [28]
+
+=== PAGE 2 ===
+decode in one pass, combine with 𝑛-gram word models [29],
+[30] and quantise easily; layer distillation [31] trades accuracy
+for speed.
+III. THE SIWILD TEST SET
+Sources and clips. We searched YouTube for Sinhala vlogs,
+talks and news with audible background sound, keeping Cre-
+ative Commons Attribution (CC BY) videos and one standard-
+licence news programme uploaded on 21 December 2026, after
+every baseline was released (sources and per-video results:
+Table XIV in the appendix). No video appears in any training
+list we could inspect (Section V). From each video we drew
+windows of 6–14 s, moved each edge to the quietest 30-ms
+frame within ±1.5 s, and kept windows in which at least 60%
+of frames were 10 dB above the video’s quiet level, at least
+20 s apart and at most 17 per video: 130 candidates.
+Transcription. The author, a native speaker, transcribed
+every clip in two passes in a keyboard-driven web page. Pass 1
+showed a draft by SPEAK-ASR Whisper-medium [32], which
+the annotator accepted, corrected, or rejected (music over
+speech, unclear speech). Pass 2 showed the pass-1 transcript
+with every word that any of three systems disagreed with
+highlighted, next to the three hypotheses (ours, SPEAK-ASR,
+and janiduchamika XLS-R with our word model) in random
+order without names; the annotator confirmed or corrected it.
+Pass 2 gives the compared systems the same second look, so
+that pass 1’s bias towards its drafting system can be measured
+(Section VI-F). Colloquial forms and numbers are written as
+spoken, punctuation is not scored, and a word cut by the clip
+edge is dropped. A word said as English is written in Latin
+script and a loanword said the Sinhala way (කාර්, ‘car’) in
+Sinhala script, decided word by word without a fixed list; the
+Latin tokens are released. Speakers were not annotated. Pass 2
+changed 6 of the 82 transcripts (0.2% of letters) and rejected
+none; scores use the pass-2 references.
+Statistics and licence. Pass 1 kept 82 clips (3 accepted as
+drafted, 79 corrected) and rejected 48 (46 for music). The clips
+last 5.4–15.4 s (mean 10.4 s) and hold 1,690 words; 34 contain
+English words (118 tokens), 17 of them from one career talk.
+We release the audio of the CC BY clips with attribution,
+and for the standard-licence video only its ID, clip times and
+transcripts.
+IV. RECOGNISER
+Model. We start from omniASR-CTC-300M v2 [13], [33],
+a 24-layer wav2vec-style encoder with a 10,288-symbol CTC
+head, and replace the head with 118 symbols (blank, padding,
+space, the 79 Sinhala letters and signs of U+0D82–U+0DF3,
+a–z, 0–9), copying rows the base head already has. The
+model has 315.6M parameters. Text is normalised (NFC, zero-
+width joiners and punctuation removed, Latin lower-cased) for
+training and scoring.
+Stage 1 (204 h) uses OpenSLR-52 [34] (176.9 h, with ev-
+ery SinhalaASR-Bench speaker and sentence removed), the
+SPEAK-ASR YouTube train split (7.2 h) [22], the Omnilingual
+train split cut into pieces of at most 14 s by forced alignment
+(7.4 h), a code-switched train split (1.2 h) [23], business lec-
+tures (1.6 h) [35] and LibriSpeech dev sets [36] (10.1 h, to
+keep Latin spelling), with speed, telephone-band, coloured-
+noise and concatenation augmentation, 8-bit AdamW and early
+stopping on validation CER (at most 5,000 updates of 90 s).
+Stage 2 (144 h, “real noise”) continues from stage 1 with
+80 h of OpenSLR-52 and three conversational sources: Sri
+Lankan parliament speech from WorldSpeech [37] (33.2 h,
+labelled by the oﬀicial record), podcast and vlog clips from
+46 public YouTube videos (3.4 h, labelled by SPEAK-ASR
+Whisper-medium, so partly distilled from a compared system)
+and YODAS2 segments with uploaded subtitles [38] (0.1 h);
+parliament and podcast clips are kept only when stage 1
+roughly agrees with their labels. A real-acoustics module
+adds room impulse responses [26] (probability 0.25), MUSAN
+noise, music, 3–6-speaker babble or point sounds [25] (0.45,
+0–20 dB SNR), 8 kHz 𝜇-law coding and clipping (0.15 each).
+Noise and RIR files are split 80/20 by file; the held-out 20%
+is used only for testing. It runs for 20,000 updates of 180 s of
+audio (learning rate 5 × 10−5, 3× for the head, 500 warm-up
+steps, cosine decay; 5.5 h), keeping the best checkpoint (step
+19,000).
+Word model and builds. A 4-gram KenLM [29] on about
+26M sentences of FineWeb-2 [39], Wikipedia and training
+transcripts, mostly web text, with any sentence sharing a five-
+word run with our validation or development-test transcripts
+removed (the public test sets were chosen later; dropping the
+clips that overlap the corpus changes our CER on any set by
+at most 0.3 points), is used in pyctcdecode [30] beam search
+(width 48, 𝛼= 𝛽= 0.5, set on held-out parliament and podcast
+clips before testing). An int8 ONNX build [40] runs on CPU.
+A 12-layer variant (164.4M) keeps the stage-1 layers whose
+removal raised CTC loss least and is distilled from stage 1; it
+predates stage 2.
+V. EXPERIMENTAL SETUP
+Test sets (Table XIII in the appendix). Besides SiWild we
+use two small independent sets, 100 banking utterances by
+one speaker [41] and 56 code-switched voice-agent commands
+synthesised with a commercial voice (SVAB [24]), and the full
+public test splits of SinhalaASR-Bench (SA-B) [21], SPEAK-
+ASR YouTube [22], a code-switched corpus (CS) [23] and
+Omnilingual (Omni) [13]. For the noise curve, bank and SVAB
+clips are mixed with held-out noise, music or babble at 20, 10,
+5 and 0 dB with three noise draws each.
+Contamination. We never trained on SA-B speakers or
+sentences, the CS test speakers, or any SiWild video. But
+400 of the 405 YouTube test clips come from videos also
+in its train split, which we, SPEAK-ASR and Qwen3 trained
+on; 7,473 SA-B utterances are in the train split of SPEAK-
+ASR’s OpenSLR-52 release; the janiduchamika, kasunw and
+SinhaSpeech models name OpenSLR-52 as training data, and
+heymeowcat names SA-B itself; SinhaSpeech’s training set
+is private. SA-B thus measures training overlap for these
+baselines and generalisation for ours. Our word-model corpus
+contains 283 SA-B sentences and shares a five-word run with
+
+=== PAGE 3 ===
+1,308, so we also report the 7,810 clips with neither (“SA-B
+clean”).
+Systems.
+The
+base
+model;
+omniASR-CTC-1B
+and
+omniASR-LLM-300M [13]; Whisper fine-tunes by SPEAK-
+ASR (LoRA on Whisper-medium) [32], kasunw (large-v3)
+[42] and three Whisper-small models [43]; CTC fine-tunes
+janiduchamika (XLS-R) [44] and TriLinSL (w2v-BERT 2.0)
+[45], each also with our word model; and Qwen3-ASR-0.6B
+Sinhala (8-bit MLX, run as its card prescribes) [46]. Whisper
+models decode greedily with the language fixed to Sinhala.
+Audio over 28 s is split at its quietest point, identically for all
+GPU systems (only Omni has such clips);
+Metrics. CER (main metric, as Sinhala word boundaries are
+inconsistent) and WER are pooled over clips after one shared
+normaliser. A script-blind CER maps both texts to a consonant
+skeleton, so an English word written in Sinhala letters matches
+its Latin spelling (cf. transliteration-based code-switching met-
+rics [47]); EN recall is the share of reference English words
+spelled identically. Differences use a paired bootstrap over
+clips [48] (10,000 resamples, 95% intervals); for SiWild we
+also resample whole videos. Over all 200 paired comparisons
+we report, Holm correction keeps the fine-tuning and stage-2
+gains, the 0 dB babble gap and SPEAK-ASR’s per-clip lead
+significant (adjusted 𝑝≤0.047). Seven videos allow only
+weak video-level tests: SPEAK-ASR’s lead in six of seven
+videos has a sign-test 𝑝of 0.125, and its video-level bootstrap
+does not survive the correction (adjusted 𝑝= 0.062). Noise-
+curve results are means over three noise draws.
+Hardware. GPU runs: one NVIDIA RTX A4000 (16 GB)
+with PyTorch 2.8.0, CUDA 12.8 and Transformers 5.27.1 in
+fp16. CPU and Apple-silicon runs: an Apple M3 laptop (8
+cores, 24 GB) with ONNX Runtime 1.32 and MLX. Serverless:
+AWS Lambda container images (ap-south-1, Arm and x86, 2–
+10 GB). Training: stage 1 on an RTX 3060 (12 GB); stage 2
+and the seed repeats on an RTX A4000.
+VI. RESULTS
+One script scored every system on the same audio with the
+same normaliser; Table I gives CER on all eight sets, and the
+appendix adds WER and confidence intervals.
+A. Independent test sets
+SiWild. Fine-tuning cuts the base model’s greedy CER
+from 23.6% to 12.6% (−10.9 points, 95% CI [−18.2, −5.2]
+when whole videos are resampled), and the word model
+brings it to 11.7%. This beats every CTC model, including
+omniASR-CTC-1B (19.8%) and both CTC fine-tunes with our
+word model, every other Whisper fine-tune, and the Qwen3-
+ASR Sinhala model (18.8%). The lead over the CTC models
+comes from the 34 clips with English words (ours 15.4%,
+janiduchamika with our word model 31.4%); on the other
+48 the two are level (9.0 vs. 8.9%, 𝑝= 0.927; Table VIII),
+and there fine-tuning cuts the base model’s greedy CER by a
+third (15.3 to 10.4%). SPEAK-ASR Whisper-medium is better,
+at 8.8% (−2.9 points; video-level CI [−5.5, −1.2]). Its lead
+holds in six of the seven videos (Table XIV in the appendix)
+and whichever video is left out, and beam search does not
+change it; part of it may come from its having drafted pass 1
+(Section VI-F).
+Bank and SVAB. On clean read speech of one speaker,
+janiduchamika XLS-R with our word model is 1.0 points
+better than ours (𝑝= 0.005) and TriLinSL with it is level;
+all other systems, SPEAK-ASR included, are worse. On code-
+switched SVAB ours is best (8.8%), level with Qwen3-ASR
+(𝑝= 0.108), while SPEAK-ASR and the CTC baselines write
+English words in Sinhala letters or drop them (Section VI-E).
+B. Public test splits
+SA-B ranks systems differently from SiWild. Without hav-
+ing seen SA-B speakers or sentences, ours reaches 6.6%
+greedy CER (6.6% on SA-B clean), behind SPEAK-ASR
+(2.6%), which trained on 7,473 SA-B utterances, Qwen3-
+ASR (4.6%) and TriLinSL (5.3%); with the word model, ours
+reaches 4.4% and TriLinSL 4.0%. Qwen3 and TriLinSL do not
+disclose enough about their training data to rule out overlap,
+while janiduchamika, which names the whole of OpenSLR-52,
+reaches 6.5%, and heymeowcat’s Whisper-small, which names
+SA-B itself, reaches 3.6% here but 34.1% on SiWild. The
+base model, which takes no language input, writes Bengali,
+Kannada or other Indic letters in 81.8% of its SA-B outputs.
+On conversational YouTube, where ours, SPEAK-ASR and
+Qwen3 trained on other clips of the same videos, ours scores
+13.2% greedy and 11.9% with the word model, SPEAK-ASR
+12.5% (not significantly different, 𝑝= 0.520) and Qwen3
+16.2%, while the other public systems score 28.7–48.8%.
+C. Held-out noise
+Table II mixes clean speech with noise files no system
+trained on. In babble, the hardest condition, ours degrades
+least of the systems run under noise: at 0 dB on bank speech
+it scores 32.1% against 38.0% for TriLinSL with our word
+model (+6.0 points, 95% CI [+4.6, +7.4] over utterances; at
+5 dB the gap, +0.6 [−0.4, +1.6], is not significant), 47.7%
+for janiduchamika with it and 53.2% for SPEAK-ASR. In
+noise and music, however, TriLinSL with our word model
+stays ahead of ours on bank speech at every SNR (0 dB noise:
+8.7% vs. 10.4%). On code-switched SVAB our model, greedy
+or with the word model, leads in every condition. The noise
+types match stage-2 training; SiWild is the test with unseen
+acoustics.
+D. Component contributions
+Table III isolates one component per row. Stage 2 lowers
+greedy CER on every set (SiWild −2.9 points). Splitting stage
+2 shows where that gain comes from: the real-noise module
+alone changes nothing on SiWild (+0.3 points, 𝑝= 0.382;
+per video 𝑝= 0.408) or the clean sets, and stage 2 without
+the module (its conversational data, OpenSLR-52 replay and
+20,000 more updates) gives −3.2. The module pays off in
+heavy noise: greedy CER at 0 dB babble on bank is 72.1%
+for stage 1, 63.4% for stage 2 without the module and 36.1%
+with it. Across three stage-2 seeds no set’s s.d. exceeds 0.5
+
+=== PAGE 4 ===
+TABLE I
+CER % POOLED OVER CLIPS; BEST PER COLUMN IN BOLD. LEFT: SETS NO SYSTEM IS KNOWN TO HAVE TRAINED ON. RIGHT: FULL PUBLIC TEST SPLITS; †: TRAINED, BY
+ITS CARD OR BY US, ON THAT SET’S SPEAKERS AND SENTENCES (SA-B) OR OTHER CLIPS OF ITS VIDEOS (YOUTUBE); ‡: PRIVATE TRAINING DATA, OVERLAP LIKELY.
+SA-B CLEAN: THE 7,810 CLIPS SHARING NO FIVE-WORD RUN WITH OUR WORD-MODEL CORPUS. WM: OUR WORD MODEL; –: NOT RUN. QWEN3 ON OMNI: 28 S PIECES
+LIKE ALL SYSTEMS (WHOLE CLIPS: 35.0%). WER AND THE BEAM-SEARCH RUNS ARE IN THE APPENDIX.
+Independent
+Public test splits
+System
+Params (M)
+SiWild
+Bank
+SVAB
+SA-B
+SA-B clean
+YouTube
+CS
+Omni
+Ours + word model
+316
+11.7
+4.3
+8.8
+4.4
+4.6
+11.9†
+3.2
+9.6
+Ours, greedy
+316
+12.6
+7.6
+11.3
+6.6
+6.6
+13.2†
+4.3
+8.5
+Ours int8 CPU + WM
+316
+11.4
+4.3
+8.6
+–
+–
+–
+–
+–
+Ours 12-layer int8 + WM
+164
+16.6
+6.4
+12.9
+–
+–
+–
+–
+–
+Ours, stage 1 only
+316
+15.5
+9.9
+14.4
+8.9
+9.0
+17.7†
+7.2
+10.6
+omniASR-CTC-300M (base)
+326
+23.6
+11.1
+37.8
+75.8
+79.2
+34.4
+58.5
+12.6
+omniASR-CTC-1B
+976
+19.8
+8.9
+41.0
+48.9
+52.3
+29.4
+54.1
+9.2
+omniASR-LLM-300M
+1638
+22.9
+6.5
+43.9
+15.4
+16.3
+31.3
+67.3
+8.9
+SPEAK-ASR Whisper-medium
+764
+8.8
+6.0
+21.9
+2.6†
+2.7†
+12.5†
+21.1
+15.5
+kasunw Whisper-large-v3
+1544
+23.3
+7.4
+28.5
+6.7†
+6.7†
+33.2
+55.0
+21.0
+SinhaSpeech Whisper-small
+242
+25.3
+6.6
+37.7
+5.6†
+6.4†
+5.8‡
+52.8
+15.9
+heymeowcat Whisper-small
+242
+34.1
+6.9
+41.7
+3.6†
+3.7†
+37.0
+68.2
+45.9
+Lingalingeswaran Whisper-small
+242
+49.5
+11.2
+36.9
+9.2
+9.3
+48.8
+67.4
+46.9
+janiduchamika XLS-R
+316
+20.8
+6.0
+42.6
+6.5†
+7.2†
+30.3
+65.5
+12.9
+janiduchamika XLS-R + WM
+316
+18.5
+3.2
+41.3
+5.8†
+6.6†
+28.7
+65.3
+11.4
+TriLinSL w2v-BERT 2.0
+606
+20.7
+6.0
+39.7
+5.3
+5.4
+30.7
+61.7
+12.4
+TriLinSL w2v-BERT 2.0 + WM
+606
+19.6
+3.7
+39.4
+4.0
+4.2
+30.1
+61.3
+12.2
+Qwen3-ASR-0.6B Sinhala
+782
+18.8
+6.7
+11.2
+4.6
+4.7
+16.2†
+10.0
+13.0
+TABLE II
+CER % WITH HELD-OUT MUSAN FILES OF NOISE TYPES USED IN STAGE-2
+TRAINING (N0, M0: NOISE, MUSIC AT 0 DB; B5, B0: BABBLE AT 5, 0 DB), MEAN
+OF THREE DRAWS (S.D. ≤4.2). ONLY THESE SYSTEMS WERE RUN UNDER NOISE;
+BOLD: BEST; ALL CONDITIONS IN THE APPENDIX.
+Bank (read)
+SVAB (code-sw.)
+System
+clean
+N0
+M0
+B5
+B0
+clean
+B0
+Ours + word model
+4.3
+10.4 14.1 11.9 32.1
+8.8
+43.3
+Ours, greedy
+7.6
+14.6 18.5 16.8 36.1 11.3
+43.1
+Ours, stage 1 only
+9.9
+22.8 32.3 38.1 72.1 14.4
+61.2
+SPEAK-ASR Whisper-medium
+6.0
+15.4 18.5 23.2 53.2 21.9
+56.6
+janiduchamika XLS-R + WM
+3.2
+12.4 19.4 17.2 47.7 41.3
+64.1
+TriLinSL w2v-BERT 2.0 + WM
+3.7
+8.7
+12.4 12.5 38.0 39.4
+64.7
+omniASR-CTC-300M (base)
+11.1 29.2 39.6 40.3 79.2 37.8
+73.0
+TABLE III
+EFFECT OF EACH COMPONENT: PAIRED CER DIFFERENCE IN POINTS (NEGATIVE:
+FIRST SYSTEM BETTER); ∗: 95% BOOTSTRAP INTERVAL EXCLUDES ZERO.
+INTERVALS, BEAM-SEARCH AND SEED ROWS ARE IN THE APPENDIX.
+Comparison
+SiWild
+Bank
+SVAB
+Fine-tuned −base (greedy)
+−10.9∗
+−3.5∗
+−26.5∗
+Stage 2 −stage 1 (greedy)
+−2.9∗
+−2.3∗
+−3.1∗
+real-noise module only
++0.3
++0.5
+−0.3
+stage-2 data only
+−3.2∗
+−2.8∗
+−2.8∗
+With −without word model
+−0.9∗
+−3.3∗
+−2.5∗
+int8 CPU −fp16 GPU, greedy
++0.1
+−0.1
++1.1∗
+int8 CPU −fp16 GPU, WM
+−0.3
++0.0
+−0.2
+12 −24 layers (int8, greedy)
++3.7∗
++2.5∗
++2.5∗
+points (SiWild: 11.6±0.1 with the word model). The word
+model helps everywhere, most on clean speech, but on SiWild
+its −0.9-point gain is not significant when whole videos are
+resampled (𝑝= 0.121). With the word model the int8 CPU
+build is within 0.3 points of fp16 on every set (all 95%
+intervals within ±1.2); greedily it loses +1.1 points on SVAB.
+The 12-layer model costs 2.5–3.7 points, partly because it lacks
+stage 2. Beam search does not help SPEAK-ASR and helps
+kasunw only on SiWild, so greedy decoding does not handicap
+the Whisper baselines.
+E. Code-switching: hearing or spelling?
+Our references write English words in Latin script, as our
+model does; a model that hears “MacBook” but writes මැක්බ˘ක්
+is charged for every letter. The script-blind CER (Table VIII)
+removes that charge, and then SPEAK-ASR is ahead of ours
+on SiWild (6.6 vs. 7.9) and SVAB (4.6 vs. 6.5), and the
+CTC baselines’ SVAB error falls from about 40% to about
+10%. Our code-switching lead is therefore mostly the spelling
+convention, not better hearing. The convention still matters for
+search and English-language tools, though it scores users who
+write loanwords in Sinhala script as wrong: ours keeps 75%
+of SVAB’s English words in Latin script against 7% (base)
+and 46% (SPEAK-ASR).
+F. How much the draft favoured SPEAK-ASR
+Against pass-1 references, drafted by SPEAK-ASR, and
+blind pass-2 references, SPEAK-ASR scores 8.7% and 8.8%,
+ours 11.7% and 11.7%; one pass-2 edit, a verbatim copy of
+a system line with a non-word, was reverted on re-listening.
+The detectable drafting bias is thus about a tenth of a point, far
+below SPEAK-ASR’s lead, though anchoring shared by both
+passes needs a second annotator to rule out.
+
+=== PAGE 5 ===
+TABLE IV
+DEPLOYMENT ON SIWILD: RTF, LAMBDA $ PER AUDIO HOUR, MEDIAN COLD
+START (S), CER. LAMBDA: ARM, INT8, ONE CLIP PER REQUEST; SPEAK-ASR IS
+CTRANSLATE2 INT8 THERE, FP32 ON THE M3. DETAILS: TABLES X, XI.
+System
+Where
+RTF
+$/h
+Cold CER
+Ours 24-layer int8 + WM M3 CPU
+0.063
+–
+–
+11.4
+SPEAK-ASR
+M3 CPU
+0.907
+–
+–
+8.7
+Ours 24-layer, greedy
+A4000 GPU
+0.003
+–
+–
+12.6
+SPEAK-ASR
+A4000 GPU
+0.223
+–
+–
+8.8
+Ours 24-layer + WM
+Lambda 2 GB
+0.335 0.032
+14
+11.6
+Ours 24-layer + WM
+Lambda 10 GB 0.084 0.040
+9
+11.6
+Ours 12-layer + WM
+Lambda 2 GB
+0.257 0.025
+11
+16.2
+Ours 12-layer + WM
+Lambda 10 GB 0.068 0.033
+7
+16.2
+SPEAK-ASR
+Lambda 2 GB
+4.587 0.440
+78
+9.7
+SPEAK-ASR
+Lambda 10 GB 1.410 0.677
+21
+9.7
+G. Speed and deployment
+On an Apple M3 CPU (Table IV) our int8 model with the
+word model transcribes SiWild at a real-time factor (RTF)
+of 0.063, while SPEAK-ASR needs 0.907 and kasunw 2.865,
+near or slower than real time in PyTorch and CTranslate2.
+On an RTX A4000 the gap is 0.003 against 0.223. On AWS
+Lambda with 10 GB, ours returns a typical clip in 0.8 s of
+billed time (90th percentile 1.5 s) for $0.040 per audio hour;
+SPEAK-ASR is slower than real time at every memory size
+and costs 14–17 times as much. Below 10 GB, pinning our
+threads to the CPU quota cuts our 4 GB RTF from 0.28 to
+0.16 (Table XI). Cutting audio at pauses into segments of at
+most 5 s for live use raises our SiWild CER from 11.4 to 12.3%
+(Table XII). Cold starts, a known cost of serverless inference
+[49], [50], take 9–14 s for ours and 21–78 s for SPEAK-ASR
+(medians), so a near-real-time service needs warm instances.
+Whisper decodes token by token, at 10.4 tokens per Sinhala
+word in our measurement [51], so its 448-token limit is reached
+after about 23 s of Sinhala.
+VII. DISCUSSION AND LIMITATIONS
+What the evidence supports. (i) Fine-tuning omniASR-CTC-
+300M on mixed Sinhala speech gives large, significant gains
+over the base model on every set; the final stage helps on
+SiWild through its training data, and noise mixing only under
+heavy noise of the types it was trained on. (ii) The result
+leads the other CTC models on real noisy speech with English
+words, is level with the best of them without English, and
+degrades least in heavy babble of a trained noise type among
+the systems run under noise; in int8 with the word model it
+stays within 0.3 points of fp16 and runs faster than real time
+on a laptop CPU and on AWS Lambda, at less than a tenth of
+SPEAK-ASR’s Lambda cost. (iii) Rankings depend on the test
+set: a Whisper fine-tune leads on SiWild and, having trained
+on part of it, on SA-B; CTC models with our word model
+lead on clean read speech of one speaker; Qwen3-ASR and
+TriLinSL rank high on SA-B but low on SiWild. A read-speech
+benchmark alone says little about real-world accuracy.
+What it does not support. We do not claim to be the most
+accurate Sinhala recogniser: SPEAK-ASR is 2.9 points better
+on SiWild, and TriLinSL with our word model is better in
+noise and music on bank speech. We do not claim our model
+hears English words better; it writes them as the references
+do.
+Limitations. SiWild is small (82 clips, seven videos) and has
+one annotator, so its intervals are wide, video-level tests are
+weak and there is no agreement figure; its speakers were not
+annotated and its noise level was not measured; the annotator
+also built one of the compared systems, and pass-1 drafts came
+from another. Bank (one speaker) and SVAB (synthetic, one
+voice) are tiny. Stage 2 partly distils from SPEAK-ASR (3.4 h
+of podcast labels) and keeps clips that stage 1 already agrees
+with. The Whisper baselines ran without a word model. Several
+baselines do not disclose their training data, so “no known
+overlap” is not proof of none. Stage 1 was trained once. The
+weights are for research use only because part of stage 2 is
+CC BY-NC.
+VIII. CONCLUSION
+We released SiWild, a small verified test of real noisy,
+code-switched Sinhala, compared 11 public recognisers and
+ours on eight test sets with their training overlap explicit,
+and released a compact CTC recogniser. Fine-tuning on read
+and conversational speech and a word model halve the base
+model’s error on real noisy speech, real-noise mixing makes
+it degrade least of the systems we ran in heavy babble of
+a trained noise type, and it runs faster than real time on a
+laptop CPU and on AWS Lambda at less than a tenth of
+the Whisper baseline’s cost, while a CTC baseline with our
+word model is level on clips without English and better on
+clean read speech, and the larger Whisper fine-tune remains
+more accurate on SiWild. Sinhala ASR needs test sets that
+are disjoint from common training data and that state their
+spelling conventions, since both change which system looks
+best; larger, multi-annotator real-world test sets are the most
+useful next step.
+AVAILABILITY, ETHICS AND AI USE
+SiWild, every system’s per-clip output, the scripts that
+regenerate every table, a supplement with the full tables,
+the training code and the models are released: SiWild at
+https://huggingface.co/datasets/shanaka95/SiWild, code
+at https://github.com/shanaka95/sinhala-stt and models at
+https://huggingface.co/shanaka95/sinhala-stt. The weights are
+for research use only, because WorldSpeech is CC BY-NC 4.0,
+four Hub training sets carry no licence tag, and the podcast
+clips are standard-licence videos we use for training only.
+SiWild contains only speech its creators published. As CC BY
+attribution requires, it names each source video and channel,
+so speakers can be identified from the public videos; we add
+no speaker labels, and a clip is removed on request through
+the repository’s issue tracker. Its audio covers the 65 clips
+from CC BY videos; the news programme’s 17 clips are given
+as video ID, times and transcript. An AI assistant (Claude,
+Anthropic) helped write evaluation code, search the literature
+
+=== PAGE 6 ===
+and draft text; the author checked every number, reference and
+claim. No external funding; no competing interests.
+REFERENCES
+[1] O. Kjartansson, S. Sarin, K. Pipatsrisawat, M. Jansche, and L. Ha,
+“Crowd-sourced speech corpora for Javanese, Sundanese, Sinhala,
+Nepali, and Bangladeshi Bengali,” in Proc. SLTU, 2018, pp. 52–55.
+[2] C. Dinuwan, S. Jayasena, and B. Karunarathne, “Automatic speech
+recognition for low-resource Sinhala: A critical review of methods,
+challenges, and future directions,” arXiv:2610.05681, 2026.
+[3] A. Conneau et al., “FLEURS: Few-shot learning evaluation of universal
+representations of speech,” in Proc. IEEE SLT, 2023, pp. 798–805.
+[4] N. A. K. H. S. Karunathilaka, V. Welgama, T. Nadungodage, and
+R. Weerasinghe, “Low-resource Sinhala speech recognition using deep
+learning,” in Proc. ICTer, 2020, pp. 196–201.
+[5] B. Gamage, R. Pushpananda, T. Nadungodage, and R. Weerasinghe,
+“Improve Sinhala speech recognition through e2e LF-MMI model,”
+in Proc. ICON, 2021, pp. 213–219. [Online]. Available: https:
+//aclanthology.org/2021.icon-main.26
+[6] D. Warusawithana, N. Kulaweera, L. Weerasinghe, and B. Karunarathne,
+“A systematic approach to derive a refined speech corpus for Sinhala,”
+in Proc. LREC, 2022, pp. 5107–5113.
+[7] A. Baevski, H. Zhou, A. Mohamed, and M. Auli, “wav2vec 2.0: A
+framework for self-supervised learning of speech representations,” in
+Proc. NeurIPS, vol. 33, 2020, pp. 12 449–12 460.
+[8] A. Babu et al., “XLS-R: Self-supervised cross-lingual speech represen-
+tation learning at scale,” in Proc. Interspeech, 2022, pp. 2278–2282.
+[9] T. Javed et al., “Towards building ASR systems for the next billion
+users,” in Proc. AAAI, vol. 36, no. 10, 2022, pp. 10 813–10 821.
+[10] V. Pratap et al., “Scaling speech technology to 1,000+ languages,” J.
+Mach. Learn. Res., vol. 25, no. 97, pp. 1–52, 2024.
+[11] Seamless Communication, L. Barrault et al., “Seamless: Multilingual
+expressive and streaming speech translation,” arXiv:2312.05187, 2023.
+[12] A. Radford, J. W. Kim, T. Xu, G. Brockman, C. McLeavey, and
+I. Sutskever, “Robust speech recognition via large-scale weak super-
+vision,” in Proc. ICML, ser. PMLR, vol. 202, 2023, pp. 28 492–28 518.
+[13] Omnilingual ASR Team et al., “Omnilingual ASR: Open-source mul-
+tilingual speech recognition for 1600+ languages,” arXiv:2511.09690,
+2025.
+[14] Qwen Team, “Qwen3-ASR technical report,” arXiv:2601.21337, 2026.
+[15] K. S. Bhogale, S. Sundaresan, A. Raman, T. Javed, M. M. Khapra, and
+P. Kumar, “Vistaar: Diverse benchmarks and training sets for Indian
+language ASR,” in Proc. Interspeech, 2023, pp. 4384–4388.
+[16] T. Javed et al., “IndicVoices: Towards building an inclusive multilingual
+speech dataset for Indian languages,” arXiv:2403.01926, 2024.
+[17] M. A. Shah, D. Solans Noguero, M. A. Heikkila, B. Raj, and N. Kourtel-
+lis, “Speech robust bench: A robustness benchmark for speech recogni-
+tion,” arXiv:2403.07937, 2024.
+[18] A. Diwan et al., “MUCS 2021: Multilingual and code-switching ASR
+challenges for low resource Indian languages,” in Proc. Interspeech,
+2021, pp. 2446–2450.
+[19] H. Lovenia et al., “ASCEND: A spontaneous Chinese-English dataset
+for code-switching in multi-turn conversation,” in Proc. LREC, 2022,
+pp. 7259–7268.
+[20] B. Yan, I. Hamed, S. Shimizu et al., “CS-FLEURS: A massively mul-
+tilingual and code-switched speech dataset,” arXiv:2509.14161, 2025.
+[21] heymeowcat, “SinhalaASR-Bench: a frozen Sinhala evaluation set (9,292
+OpenSLR-52 utterances, CC BY-SA 4.0),” https://huggingface.co/datas
+ets/heymeowcat/SinhalaASR-Bench, 2026, accessed Dec. 2026.
+[22] SPEAK-ASR, “youtube-sinhala-asr (dataset),” https://huggingface.co/d
+atasets/SPEAK-ASR/youtube-sinhala-asr, 2026, accessed Dec. 2026.
+[23] anonymous-asr review, “sinhala-code-switched-asr (dataset),” https://hu
+ggingface.co/datasets/anonymous-asr-review/sinhala-code-switched-a
+sr, 2025, accessed Dec. 2026.
+[24] Pathumi, “SVAB: Sinhala voice agent benchmark v1.0 (dataset, CC BY
+4.0),” https://huggingface.co/datasets/Pathumi/svab, 2025, accessed
+Dec. 2026.
+[25] D. Snyder, G. Chen, and D. Povey, “MUSAN: A music, speech, and
+noise corpus,” arXiv:1510.08484, 2015.
+[26] T. Ko, V. Peddinti, D. Povey, M. L. Seltzer, and S. Khudanpur, “A
+study on data augmentation of reverberant speech for robust speech
+recognition,” in Proc. IEEE ICASSP, 2017, pp. 5220–5224.
+[27] T. Ko, V. Peddinti, D. Povey, and S. Khudanpur, “Audio augmentation
+for speech recognition,” in Proc. Interspeech, 2015, pp. 3586–3589.
+[28] A. Graves, S. Fernández, F. Gomez, and J. Schmidhuber, “Connection-
+ist temporal classification: Labelling unsegmented sequence data with
+recurrent neural networks,” in Proc. ICML, 2006, pp. 369–376.
+[29] K. Heafield, “KenLM: Faster and smaller language model queries,” in
+Proc. WMT, 2011, pp. 187–197.
+[30] Kensho Technologies, “pyctcdecode: A fast and lightweight CTC beam
+search decoder with KenLM support,” https://github.com/kensho-techn
+ologies/pyctcdecode, 2021.
+[31] H.-J. Chang, S.-w. Yang, and H.-y. Lee, “DistilHuBERT: Speech rep-
+resentation learning by layer-wise distillation of hidden-unit BERT,” in
+Proc. IEEE ICASSP, 2022, pp. 7087–7091.
+[32] SPEAK-ASR,
+“whisper-si-exp-10-medium-all
+(LoRA
+on
+Whisper-
+medium),” https://huggingface.co/SPEAK-ASR/whisper-si-exp-1
+0-medium-all, 2026, accessed Dec. 2026.
+[33] hf-audio, “omniasr-ctc-300m-v2 (Transformers conversion of omni-
+ASR_CTC_300M_v2),” https://huggingface.co/hf-audio/omniasr-ctc
+-300m-v2, 2026, accessed Dec. 2026.
+[34] SPEAK-ASR, “openslr-sinhala-asr (dataset),” https://huggingface.co/dat
+asets/SPEAK-ASR/openslr-sinhala-asr, 2026, accessed Dec. 2026.
+[35] ——, “biz-brains-academy-sinhala (dataset),” https://huggingface.co/d
+atasets/SPEAK-ASR/biz-brains-academy-sinhala, 2026, accessed Dec.
+2026.
+[36] V. Panayotov, G. Chen, D. Povey, and S. Khudanpur, “Librispeech:
+An ASR corpus based on public domain audio books,” in Proc. IEEE
+ICASSP, 2015, pp. 5206–5210.
+[37] A. Asonitis, L. A. Lanzendörfer, F. Berdoz, and R. Wattenhofer,
+“WorldSpeech: A multilingual speech corpus from around the world,”
+arXiv:2605.09167, 2026.
+[38] X. Li, S. Takamichi, T. Saeki, W. Chen, S. Shiota, and S. Watanabe,
+“YODAS: YouTube-oriented dataset for audio and speech,” in Proc.
+IEEE ASRU, 2023.
+[39] G. Penedo et al., “FineWeb2: One pipeline to scale them all – adapting
+pre-training data processing to every language,” arXiv:2506.20920,
+2025.
+[40] ONNX Runtime developers, “ONNX Runtime,” https://onnxruntime.ai,
+2021.
+[41] IshanSuga, “sinhala-bank-speech (dataset, MIT),” https://huggingface.
+co/datasets/IshanSuga/sinhala-bank-speech, 2024, accessed Dec. 2026.
+[42] kasunw, “whisper-large-v3-sinhala,” https://huggingface.co/kasunw/wh
+isper-large-v3-sinhala, 2024, accessed Dec. 2026.
+[43] SinhaSpeech, heymeowcat, and Lingalingeswaran, “Community Sinhala
+Whisper-small
+fine-tunes:
+Sinhaspeech/whisper-small-sinhala-run12-
+best,
+heymeowcat/whisper-small-sinhala,
+lingalingeswaran/whisper-
+small-sinhala,” Hugging Face Hub, 2025, accessed Dec. 2026.
+[44] janiduchamika, “wav2vec2-xls-r-300m-sinhala-general-185k,” https://hu
+ggingface.co/janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185
+k, 2025, accessed Dec. 2026.
+[45] TriLinSL, “w2v-bert-2.0-sinhala-30h,” https://huggingface.co/TriLinSL/
+w2v-bert-2.0-sinhala-30h, 2026, accessed Dec. 2026.
+[46] Nerdstorm, “Qwen3-ASR 0.6b Sinhala, 8-bit MLX (revision 2),” https:
+//huggingface.co/Nerdstorm/Qwen3-ASR-0.6B-Sinhala-8bit, 2026,
+accessed Dec. 2026.
+[47] I. Hamed et al., “Benchmarking evaluation metrics for code-switching
+automatic speech recognition,” arXiv:2211.16319, 2022.
+[48] M. Bisani and H. Ney, “Bootstrap estimates for confidence intervals in
+ASR performance evaluation,” in Proc. IEEE ICASSP, vol. 1, 2004, pp.
+409–412.
+[49] V. Ishakian, V. Muthusamy, and A. Slominski, “Serving deep learning
+models in a serverless platform,” in Proc. IEEE IC2E, 2018, pp. 257–
+262.
+[50] Y. Wu, T. T. A. Dinh, G. Hu, M. Zhang, Y. M. Chee, and B. C. Ooi,
+“Serverless data science – are we there yet? A case study of model
+serving,” in Proc. ACM SIGMOD, 2022, pp. 1866–1875.
+[51] A. Petrov, E. La Malfa, P. H. S. Torr, and A. Bibi, “Language model
+tokenizers introduce unfairness between languages,” in Proc. NeurIPS,
+vol. 36, 2023, arXiv:2305.15425.
+
+=== PAGE 7 ===
+APPENDIX A
+FULL RESULTS
+Every table below is generated from the released per-clip outputs by eval/analyze.py and eval/make_tables.py;
+nothing is typed by hand.
+TABLE V
+MAIN RESULTS: CER % (WER % IN BRACKETS), POOLED OVER CLIPS; LOWER IS BETTER. SCRIPT-BLIND CER MAPS BOTH TEXTS TO A CONSONANT SKELETON, SO AN
+ENGLISH WORD WRITTEN IN SINHALA LETTERS COUNTS AS CORRECT. EN RECALL: SHARE OF THE REFERENCE’S ENGLISH WORDS THAT THE HYPOTHESIS SPELLS
+IDENTICALLY IN LATIN SCRIPT (116 WORDS IN SIWILD, 132 WORDS IN SVAB). BEST CER PER COLUMN IN BOLD. SIWILD REFERENCES: SECOND PASS.
+CER (WER)
+Script-blind CER
+EN recall
+System
+Params (M)
+SiWild (noisy)
+Bank (clean)
+SVAB (code-sw.)
+SiWild
+SVAB
+SiWild
+SVAB
+Ours
+Ours + word model
+316
+11.7 (28.5)
+4.3 (17.2)
+8.8 (18.7)
+7.9
+6.5
+50
+75
+Ours, greedy
+316
+12.6 (38.2)
+7.6 (34.0)
+11.3 (34.4)
+8.0
+7.4
+40
+57
+Ours int8 CPU + word model
+316
+11.4 (27.9)
+4.3 (17.7)
+8.6 (18.5)
+7.8
+5.5
+52
+77
+Ours int8 CPU, greedy
+316
+12.7 (37.8)
+7.5 (34.2)
+12.4 (33.7)
+7.8
+7.8
+41
+58
+Ours 12-layer int8 + word model
+164
+16.6 (35.7)
+6.4 (22.5)
+12.9 (25.3)
+12.7
+9.6
+34
+72
+Ours 12-layer int8, greedy
+164
+16.4 (48.6)
+10.1 (45.0)
+14.9 (44.7)
+11.2
+9.3
+21
+36
+Ours, stage 1 only
+316
+15.5 (48.5)
+9.9 (47.1)
+14.4 (44.5)
+10.6
+8.6
+27
+48
+Omnilingual ASR (not fine-tuned)
+omniASR-CTC-300M (our base)
+326
+23.6 (61.7)
+11.1 (52.6)
+37.8 (60.4)
+11.7
+6.5
+4
+7
+omniASR-CTC-1B
+976
+19.8 (49.9)
+8.9 (42.5)
+41.0 (64.6)
+9.2
+12.0
+4
+1
+omniASR-LLM-300M
+1638
+22.9 (47.3)
+6.5 (33.9)
+43.9 (60.7)
+11.6
+9.3
+0
+2
+Sinhala Whisper fine-tunes
+SPEAK-ASR Whisper-medium
+764
+8.8 (22.2)
+6.0 (26.0)
+21.9 (33.5)
+6.6
+4.6
+74
+46
+beam 5
+764
+8.9 (22.8)
+5.9 (25.7)
+24.0 (34.0)
+6.8
+3.6
+74
+42
+kasunw Whisper-large-v3
+1544
+23.3 (54.1)
+7.4 (35.1)
+28.5 (45.4)
+11.4
+4.5
+3
+36
+beam 5
+1544
+21.5 (52.0)
+7.2 (34.9)
+28.0 (43.8)
+9.9
+3.7
+3
+37
+SinhaSpeech Whisper-small
+242
+25.3 (53.5)
+6.6 (23.0)
+37.7 (48.9)
+10.7
+11.8
+29
+5
+heymeowcat Whisper-small
+242
+34.1 (56.5)
+6.9 (25.2)
+41.7 (52.9)
+24.7
+9.3
+0
+4
+Lingalingeswaran Whisper-small
+242
+49.5 (77.8)
+11.2 (48.4)
+36.9 (63.2)
+30.9
+10.4
+3
+27
+Sinhala CTC fine-tunes
+janiduchamika XLS-R
+316
+20.8 (51.9)
+6.0 (29.1)
+42.6 (54.1)
+10.0
+8.4
+0
+0
++ our word model
+316
+18.5 (38.7)
+3.2 (15.9)
+41.3 (50.6)
+8.6
+8.6
+0
+0
+TriLinSL w2v-BERT 2.0
+606
+20.7 (54.6)
+6.0 (31.1)
+39.7 (58.5)
+8.5
+10.9
+0
+0
++ our word model
+606
+19.6 (43.3)
+3.7 (19.0)
+39.4 (55.5)
+9.1
+12.4
+1
+0
+Sinhala Qwen3-ASR fine-tune
+Qwen3-ASR-0.6B Sinhala (8-bit)
+782
+18.8 (41.0)
+6.7 (25.9)
+11.2 (25.1)
+11.0
+6.4
+49
+77
+
+=== PAGE 8 ===
+TABLE VI
+EFFECT OF EACH COMPONENT: CER DIFFERENCE IN POINTS (NEGATIVE = THE FIRST SYSTEM IS BETTER), WITH THE 95% PAIRED-BOOTSTRAP INTERVAL OVER CLIPS
+(10,000 RESAMPLES). ∗: INTERVAL EXCLUDES ZERO.
+Comparison
+SiWild
+Bank
+SVAB
+Fine-tuning (ours greedy −base)
+−10.9∗[−13.6, −8.4]
+−3.5∗[−5.2, −2.1]
+−26.5∗[−31.2, −21.8]
+Stage 2 (stage 2 −stage 1, greedy)
+−2.9∗[−4.0, −1.7]
+−2.3∗[−3.1, −1.5]
+−3.1∗[−4.5, −1.7]
+real-noise module only
++0.3 [−0.4, +1.0]
++0.5 [+0.0, +1.0]
+−0.3 [−2.1, +1.4]
+stage-2 data only
+−3.2∗[−4.3, −2.0]
+−2.8∗[−3.6, −2.0]
+−2.8∗[−4.5, −0.9]
+Word model (with −without)
+−0.9∗[−1.6, −0.2]
+−3.3∗[−4.1, −2.7]
+−2.5∗[−4.1, −1.0]
+int8 CPU −fp16 GPU (greedy)
++0.1 [−0.2, +0.5]
+−0.1 [−0.3, +0.1]
++1.1∗[+0.2, +2.1]
+int8 CPU −fp16 GPU (word model)
+−0.3 [−0.7, +0.1]
++0.0 [−0.2, +0.2]
+−0.2 [−1.2, +0.6]
+12 layers −24 layers (int8, greedy)
++3.7∗[+2.5, +4.9]
++2.5∗[+1.6, +3.4]
++2.5∗[+0.6, +4.5]
+SPEAK-ASR beam 5 −greedy
++0.0 [−0.4, +0.4]
+−0.1 [−0.4, +0.1]
++2.0 [−0.1, +4.6]
+kasunw beam 5 −greedy
+−1.8∗[−2.7, −1.0]
+−0.1 [−0.4, +0.1]
+−0.5 [−3.6, +2.7]
+Stage 2 repeated with three seeds: mean ± s.d. CER
+Greedy
+12.6 ± 0.0
+7.3 ± 0.3
+11.3 ± 0.2
++ word model
+11.6 ± 0.1
+4.0 ± 0.3
+8.8 ± 0.5
+TABLE VII
+HELD-OUT NOISE: BANK (CLEAN READ SPEECH, 100 CLIPS) AND SVAB (CODE-SWITCHED, 56 CLIPS) MIXED WITH MUSAN NOISE, MUSIC OR 3–6-SPEAKER BABBLE
+THAT NO SYSTEM WAS TRAINED ON, AT EACH SNR. CER %, MEAN ± S.D. OVER THREE INDEPENDENT NOISE DRAWS (DIFFERENT NOISE FILES AND OFFSETS). BEST
+MEAN PER COLUMN IN BOLD.
+Noise (dB SNR)
+Music (dB SNR)
+Babble (dB SNR)
+System
+clean
+20
+10
+5
+0
+20
+10
+5
+0
+20
+10
+5
+0
+Bank
+Ours + word model
+4.3
+4.6±0.3
+5.5±0.3
+6.7±0.2 10.4±0.6 4.7±0.1
+5.5±0.3
+7.2±0.4 14.1±1.0 4.9±0.1
+7.1±0.1 11.9±0.3 32.1±1.0
+Ours, greedy
+7.6
+8.1±0.2
+9.5±0.3 11.3±0.3 14.6±0.3 8.1±0.2
+9.8±0.5 11.6±0.7 18.5±0.9 8.4±0.1 11.5±0.3 16.8±0.2 36.1±1.2
+Ours, seed 1
+–
+7.8±0.3
+9.2±0.1 10.9±0.3 14.9±0.4 7.9±0.1
+9.7±0.3 11.6±0.2 18.0±0.5 8.0±0.1 11.0±0.1 16.6±0.2 36.7±0.6
+Ours, seed 2
+–
+7.8±0.2
+8.9±0.1 10.8±0.3 14.6±0.4 8.0±0.0
+9.3±0.7 11.7±0.5 18.2±1.3 8.2±0.1 10.9±0.1 16.8±0.0 37.0±0.5
+Ours, stage 2 without real noise
+–
+7.7±0.1
+9.2±0.0 11.5±0.3 16.8±0.9 7.9±0.2
+9.9±0.3 13.1±0.8 25.2±2.3 8.2±0.3 13.6±0.0 27.4±2.0 63.4±2.6
+Ours, stage 1 only
+9.9
+11.0±0.4 13.3±0.4 16.5±0.2 22.8±1.3 11.4±0.1 14.3±0.4 18.8±0.4 32.3±2.0 12.1±0.3 20.3±0.5 38.1±2.0 72.1±2.4
+SPEAK-ASR Whisper-medium
+6.0
+6.7±0.2
+8.8±0.3 10.7±0.7 15.4±0.4 7.0±0.2
+8.5±0.1 10.9±0.6 18.5±0.5 8.0±0.7 13.1±0.5 23.2±1.0 53.2±1.3
+janiduchamika XLS-R + our word model
+3.2
+4.0±0.3
+5.5±0.2
+7.5±0.4 12.4±0.6 4.4±0.1
+5.7±0.2
+8.6±0.2 19.4±1.7 4.4±0.2
+7.8±0.6 17.2±0.7 47.7±1.4
+janiduchamika XLS-R
+6.0
+7.0±0.2
+8.9±0.3 11.3±0.3 16.4±0.5 7.4±0.2
+9.3±0.3 12.2±0.5 23.7±1.4 7.6±0.1 12.2±0.5 22.5±1.0 54.1±1.3
+TriLinSL w2v-BERT 2.0 + our word model
+3.7
+3.8±0.1
+4.5±0.1
+5.6±0.1
+8.7±0.3
+3.9±0.2
+4.7±0.1
+6.0±0.3 12.4±0.6 4.2±0.0
+6.7±0.4 12.5±0.2 38.0±0.2
+omniASR-CTC-300M (our base)
+11.1 13.3±0.8 15.6±1.1 19.4±0.9 29.2±1.0 13.4±0.2 16.5±0.3 21.6±1.1 39.6±4.2 14.6±0.9 21.9±0.6 40.3±0.8 79.2±2.1
+SVAB
+Ours + word model
+8.8
+8.8±0.3 10.9±0.6 14.3±1.5 19.1±2.4 8.9±0.1 10.2±0.7 14.1±1.6 22.1±1.4 8.9±0.4 11.7±0.2 19.5±2.2 43.3±2.0
+Ours, greedy
+11.3 12.3±0.2 13.4±0.2 16.7±1.2 21.9±2.1 12.0±0.3 13.5±0.7 17.6±1.0 26.0±1.9 12.6±0.1 14.7±0.2 22.5±1.6 43.1±1.3
+Ours, seed 1
+–
+12.2±0.2 13.9±0.5 17.5±1.1 22.2±2.3 11.9±0.2 13.2±0.6 17.6±1.0 25.4±0.9 12.5±0.2 14.9±0.4 22.6±1.2 43.8±1.2
+Ours, seed 2
+–
+11.5±0.3 13.0±0.6 15.7±1.3 21.2±2.5 11.3±0.2 12.5±0.6 16.6±1.1 25.9±2.0 11.9±0.5 14.5±0.5 22.3±1.6 43.0±1.0
+Ours, stage 2 without real noise
+–
+12.4±0.4 14.1±0.5 18.4±1.2 24.3±2.1 12.6±0.1 13.9±0.6 18.7±1.7 30.7±2.2 12.9±0.3 17.1±0.1 29.8±2.8 56.3±0.9
+Ours, stage 1 only
+14.4 15.0±0.5 17.0±0.3 22.7±1.2 29.5±2.7 15.3±0.2 17.1±0.7 23.2±1.5 36.0±1.2 15.6±0.3 21.4±0.5 34.9±2.2 61.2±1.7
+SPEAK-ASR Whisper-medium
+21.9 21.0±0.7 22.3±1.7 24.3±2.5 31.3±3.0 20.5±1.1 21.3±0.3 22.3±1.5 29.5±0.7 23.2±0.9 23.7±1.4 33.7±1.3 56.6±1.2
+janiduchamika XLS-R + our word model
+41.3 41.3±0.2 42.7±0.2 45.2±0.8 49.1±1.9 41.3±0.2 43.0±0.8 46.4±0.7 53.4±1.2 41.4±0.2 44.3±0.3 50.9±0.4 64.1±0.6
+janiduchamika XLS-R
+42.6 42.9±0.2 44.3±0.5 47.7±1.5 51.5±1.3 43.1±0.4 45.0±0.7 48.8±0.4 55.6±0.8 43.3±0.4 47.2±0.6 53.9±1.1 68.6±0.9
+TriLinSL w2v-BERT 2.0 + our word model 39.4 39.5±0.3 41.1±0.8 44.0±0.2 47.0±1.4 39.4±0.4 41.2±0.4 43.5±0.9 48.4±0.5 39.9±0.4 42.5±0.4 49.2±1.3 64.7±1.3
+omniASR-CTC-300M (our base)
+37.8 37.8±0.4 39.4±0.6 43.4±1.7 50.0±2.2 38.2±0.1 40.3±0.7 44.9±0.9 54.8±2.5 38.3±0.6 42.2±0.8 50.1±1.2 73.0±0.5
+TABLE VIII
+CODE-SWITCHING. SCRIPT-BLIND CER % COUNTS AN ENGLISH WORD WRITTEN IN SINHALA LETTERS AS CORRECT. EN RECALL %: SHARE OF THE REFERENCE’S
+ENGLISH WORDS SPELLED IDENTICALLY IN LATIN SCRIPT (116 IN SIWILD, 132 IN SVAB; ONLY WORDS OF TWO OR MORE LATIN LETTERS COUNT). SIWILD BY CLIP:
+CER ON THE CLIPS WHOSE REFERENCE HAS NO ENGLISH WORD AND ON THOSE THAT HAVE ONE. WITHOUT THE CAREER-TALK VIDEO, WHICH HOLDS 17 OF THE
+ENGLISH CLIPS, SIWILD EN RECALL IS 33 FOR OURS AND 71 FOR SPEAK-ASR (58 WORDS).
+CER
+SiWild CER by clip
+Script-blind
+EN recall
+System
+SiWild SVAB no EN (48) EN (34) SiWild SVAB SiWild SVAB
+Ours + word model
+11.7
+8.8
+9.0
+15.4
+7.9
+6.5
+50
+75
+Ours, greedy
+12.6
+11.3
+10.4
+15.6
+8.0
+7.4
+40
+57
+omniASR-CTC-300M (base)
+23.6
+37.8
+15.3
+34.7
+11.7
+6.5
+4
+7
+SPEAK-ASR Whisper-medium
+8.8
+21.9
+5.8
+12.9
+6.6
+4.6
+74
+46
+kasunw Whisper-large-v3
+23.3
+28.5
+14.3
+35.4
+11.4
+4.5
+3
+36
+Qwen3-ASR-0.6B Sinhala
+18.8
+11.2
+13.8
+25.5
+11.0
+6.4
+49
+77
+janiduchamika XLS-R + WM
+18.5
+41.3
+8.9
+31.4
+8.6
+8.6
+0
+0
+TriLinSL w2v-BERT 2.0 + WM
+19.6
+39.4
+10.6
+31.6
+9.1
+12.4
+1
+0
+
+=== PAGE 9 ===
+TABLE IX
+FULL PUBLIC TEST SPLITS: CER % (WER %). SA-BENCH CLEAN: THE 7,810 SINHALAASR-BENCH CLIPS WHOSE SENTENCE SHARES NO FIVE-WORD RUN WITH OUR
+WORD-MODEL CORPUS. SEE TABLE XIII FOR WHICH SYSTEMS TRAINED ON WHICH TEST MATERIAL. BEST PER COLUMN IN BOLD.
+System
+SA-Bench (9,292)
+SA-Bench clean (7,810)
+YouTube (405)
+YT noisy (15)
+Code-sw. (62)
+Omnilingual (111)
+Ours + word model
+4.4 (22.3)
+4.6 (23.1)
+11.9 (29.4)
+15.7 (33.1)
+3.2 (10.2)
+9.6 (24.5)
+Ours, greedy
+6.6 (32.3)
+6.6 (32.4)
+13.2 (37.8)
+17.8 (43.5)
+4.3 (16.9)
+8.5 (28.2)
+Ours 12-layer int8, greedy
+8.1 (37.2)
+8.2 (37.1)
+16.7 (48.1)
+21.1 (59.7)
+8.7 (30.9)
+11.1 (37.8)
+Ours, stage 1 only
+8.9 (40.8)
+9.0 (40.7)
+17.7 (49.8)
+21.7 (57.3)
+7.2 (24.3)
+10.6 (37.3)
+omniASR-CTC-300M (our base)
+75.8 (92.9)
+79.2 (94.9)
+34.4 (68.3)
+41.4 (80.2)
+58.5 (68.8)
+12.6 (48.4)
+omniASR-CTC-1B
+48.9 (71.9)
+52.3 (74.3)
+29.4 (57.7)
+35.1 (65.7)
+54.1 (61.4)
+9.2 (36.2)
+omniASR-LLM-300M
+15.4 (50.2)
+16.3 (51.7)
+31.3 (55.8)
+33.1 (62.9)
+67.3 (66.9)
+8.9 (28.1)
+SPEAK-ASR Whisper-medium
+2.6 (12.2)
+2.7 (12.6)
+12.5 (23.7)
+15.7 (28.2)
+21.1 (28.8)
+15.5 (36.9)
+kasunw Whisper-large-v3
+6.7 (30.7)
+6.7 (30.9)
+33.2 (61.9)
+32.9 (64.9)
+55.0 (56.8)
+21.0 (52.5)
+SinhaSpeech Whisper-small
+5.6 (20.8)
+6.4 (22.1)
+5.8 (15.9)
+2.8 (11.7)
+52.8 (56.5)
+15.9 (33.9)
+heymeowcat Whisper-small
+3.6 (16.7)
+3.7 (16.8)
+37.0 (59.6)
+35.8 (65.3)
+68.2 (71.9)
+45.9 (77.3)
+Lingalingeswaran Whisper-small
+9.2 (37.4)
+9.3 (37.6)
+48.8 (82.4)
+61.4 (106.5)
+67.4 (72.4)
+46.9 (78.6)
+janiduchamika XLS-R
+6.5 (23.7)
+7.2 (24.1)
+30.3 (60.0)
+31.1 (67.3)
+65.5 (69.9)
+12.9 (46.9)
++ our word model
+5.8 (20.7)
+6.6 (22.1)
+28.7 (50.8)
+28.1 (55.6)
+65.3 (66.7)
+11.4 (35.5)
+TriLinSL w2v-BERT 2.0
+5.3 (27.2)
+5.4 (27.3)
+30.7 (63.6)
+31.0 (69.8)
+61.7 (66.1)
+12.4 (48.7)
++ our word model
+4.0 (20.9)
+4.2 (21.7)
+30.1 (54.6)
+31.0 (58.1)
+61.3 (62.1)
+12.2 (37.4)
+Qwen3-ASR-0.6B Sinhala (8-bit)
+4.6 (20.8)
+4.7 (21.2)
+16.2 (33.8)
+18.5 (41.9)
+10.0 (16.8)
+35.0 (55.7)
+audio split at 28 s
+–
+–
+–
+–
+–
+13.0 (34.7)
+TABLE X
+SPEED ON THE 82 SIWILD CLIPS (14.2 MIN) ON OTHERWISE IDLE HARDWARE: REAL-TIME FACTOR (PROCESSING TIME / AUDIO DURATION; LOWER IS FASTER), MEAN ±
+S.D. OVER 𝑛FULL PASSES, AND THE SIWILD CER OF THE SAME RUN, WHICH CHECKS THAT EACH BUILD TRANSCRIBES AS IN THE MAIN RESULTS. ONE CLIP AT A TIME
+AFTER A WARM-UP CLIP; AUDIO LOADING EXCLUDED. OURS: THE RELEASED transcribe.py, DECODING INCLUDED. APPLE M3: 8 CORES, 24 GB. WHISPER MODELS
+DECODE GREEDILY WITH UP TO 440 NEW TOKENS; THE CTRANSLATE2 RUNS RAISE ITS DECODING LIMIT, WHICH OTHERWISE STOPS SINHALA OUTPUTS AT 224 TOKENS.
+System
+Hardware, runtime
+RTF
+𝑛CER
+Ours 12-layer int8
+M3 CPU, ONNX Runtime int8 0.043 ± 0.001 5
+16.4
+Ours 12-layer int8 + word model M3 CPU, ONNX Runtime int8 0.045 ± 0.000 5
+16.6
+Ours 24-layer int8
+M3 CPU, ONNX Runtime int8 0.062 ± 0.000 5
+12.7
+Ours 24-layer int8 + word model M3 CPU, ONNX Runtime int8 0.063 ± 0.000 5
+11.4
+Ours 24-layer
+M3 CPU, PyTorch fp32
+0.048
+1
+12.8
+Ours 24-layer, greedy
+RTX A4000, fp16
+0.003 ± 0.000 3
+12.6
+SPEAK-ASR Whisper-medium
+M3 CPU, CTranslate2 int8
+1.527
+1
+9.9
+SPEAK-ASR Whisper-medium
+M3 CPU, PyTorch fp32
+0.907
+1
+8.7
+SPEAK-ASR Whisper-medium
+RTX A4000, fp16
+0.223 ± 0.004 3
+8.8
+kasunw Whisper-large-v3
+M3 CPU, CTranslate2 int8
+4.523
+1
+23.1
+kasunw Whisper-large-v3
+M3 CPU, PyTorch fp32
+2.865
+1
+23.2
+kasunw Whisper-large-v3
+RTX A4000, fp16
+0.334 ± 0.016 3
+23.3
+Qwen3-ASR-0.6B Sinhala (8-bit) M3 GPU, MLX
+0.162 ± 0.000 3
+18.8
+janiduchamika XLS-R
+M3 CPU, ONNX int8
+0.048
+1
+21.4
+janiduchamika XLS-R
+M3 CPU, PyTorch fp32
+0.047
+1
+20.7
+janiduchamika XLS-R
+RTX A4000, fp16
+0.003 ± 0.000 3
+20.8
+TriLinSL w2v-BERT 2.0
+M3 CPU, PyTorch fp32
+0.081
+1
+20.5
+TriLinSL w2v-BERT 2.0
+RTX A4000, fp16
+0.024 ± 0.001 3
+20.7
+omniASR-CTC-300M (our base)
+M3 CPU, PyTorch fp32
+0.049
+1
+23.6
+omniASR-CTC-300M (our base)
+RTX A4000, fp16
+0.003 ± 0.000 3
+23.6
+omniASR-CTC-1B
+M3 CPU, PyTorch fp32
+0.112
+1
+19.8
+
+=== PAGE 10 ===
+TABLE XI
+AWS LAMBDA (AP-SOUTH-1), CONTAINER IMAGE, ONE 16 KHZ WAV CLIP PER REQUEST, THE 82 SIWILD CLIPS. WARM: LAMBDA-BILLED DURATION PER CLIP, RTF =
+SUMMED DURATION / SUMMED AUDIO OVER ALL PASSES (± S.D. BETWEEN PASSES; EACH PASS IS ONE LAMBDA ENVIRONMENT), THREADS: RUNTIME DEFAULT (ONE PER
+VISIBLE CORE) OR PINNED TO THE VCPU QUOTA (1 PER 1,769 MB; OURS ALSO WITHOUT SPIN-WAITING), COST = RTF × MEMORY × THE GB-SECOND PRICE (ARM
+$0.0000133334, X86 $0.0000166667) PLUS $0.20 PER MILLION REQUESTS AT ONE REQUEST PER 10 S OF AUDIO. ROUND TRIP: MEASURED FROM A CLIENT IN
+GERMANY, SO IT INCLUDES ABOUT 1.2 S OF NETWORK. COLD: FIRST REQUEST AFTER A CONFIGURATION CHANGE, ROUND TRIP, MEDIAN AND MAXIMUM OF 5 (THE
+MAXIMUM IS USUALLY THE FIRST START AFTER THE IMAGE WAS DEPLOYED). CER ON SIWILD OF THE TEXTS LAMBDA RETURNED. VCPU AS REPORTED BY THE
+RUNTIME. PINNED AT 10 GB, ONE PASS IN FIVE FOR EACH OF OUR MODELS RAN ABOUT TWICE AS SLOW FROM ITS FIRST TO ITS LAST CLIP; EACH PASS IS ONE LAMBDA
+ENVIRONMENT, SO WE ATTRIBUTE IT TO THE HOST AND KEEP IT IN THE MEAN. PINNING SPEAK-ASR TO 5 THREADS AT 10 GB SLOWED EVERY PASS, SO ITS DEFAULT IS
+USED THERE. BURST: 20 SIMULTANEOUS REQUESTS TO THE 4 GB 24-LAYER FUNCTION ALL STARTED COLD (MEDIAN ROUND TRIP 11.7 S, MAXIMUM 13.7 S).
+Function
+MB vCPU threads passes
+RTF
+median / p90 s round trip s $/audio-h cold s (med / max) CER
+Ours 24-layer int8 + WM, Arm
+2048
+2
+def.
+2
+0.344 ± 0.016
+3.57 / 4.98
+4.98
+0.033
+13.9 / 111
+11.6
+Ours 24-layer int8 + WM, Arm
+2048
+2
+1
+3
+0.335 ± 0.003
+3.48 / 4.84
+4.26
+0.032
+–
+11.6
+Ours 24-layer int8 + WM, Arm
+4096
+3
+def.
+2
+0.283 ± 0.001
+2.91 / 4.01
+4.30
+0.054
+10.3 / 12
+11.7
+Ours 24-layer int8 + WM, Arm
+4096
+3
+2
+3
+0.155 ± 0.002
+1.62 / 2.28
+2.55
+0.030
+–
+11.6
+Ours 24-layer int8 + WM, Arm
+10240
+6
+def.
+5
+0.103 ± 0.005
+1.07 / 1.48
+1.71
+0.049
+8.9 / 11
+11.6
+Ours 24-layer int8 + WM, Arm
+10240
+6
+5
+5
+0.084 ± 0.035
+0.76 / 1.50
+1.16
+0.040
+–
+11.6
+Ours 24-layer int8 + WM, x86
+2048
+2
+def.
+2
+0.458 ± 0.015
+4.73 / 6.56
+6.30
+0.055
+19.6 / 31
+11.5
+Ours 24-layer int8 + WM, x86
+4096
+3
+def.
+2
+0.278 ± 0.051
+2.79 / 4.00
+4.65
+0.067
+14.4 / 15
+11.5
+Ours 24-layer int8 + WM, x86
+10240
+6
+def.
+1
+0.119
+1.20 / 1.67
+1.86
+0.071
+12.8 / 16
+11.7
+Ours 12-layer int8 + WM, Arm
+2048
+2
+def.
+2
+0.345 ± 0.148
+3.25 / 5.71
+4.84
+0.033
+10.6 / 48
+16.4
+Ours 12-layer int8 + WM, Arm
+2048
+2
+1
+3
+0.257 ± 0.015
+2.68 / 3.70
+3.45
+0.025
+–
+16.2
+Ours 12-layer int8 + WM, Arm
+4096
+3
+def.
+2
+0.327 ± 0.169
+3.03 / 5.64
+4.49
+0.063
+9.7 / 16
+16.4
+Ours 12-layer int8 + WM, Arm
+4096
+3
+2
+3
+0.127 ± 0.009
+1.29 / 1.83
+2.03
+0.025
+–
+16.2
+Ours 12-layer int8 + WM, Arm
+10240
+6
+def.
+4
+0.075 ± 0.000
+0.78 / 1.07
+1.16
+0.036
+7.4 / 8
+16.3
+Ours 12-layer int8 + WM, Arm
+10240
+6
+5
+5
+0.068 ± 0.022
+0.65 / 1.10
+0.98
+0.033
+–
+16.2
+SPEAK-ASR int8 (faster-whisper), Arm
+2048
+2
+def.
+3
+4.606 ± 0.135
+46.36 / 66.01
+47.46
+0.442
+78.2 / 84
+9.8
+SPEAK-ASR int8 (faster-whisper), Arm
+2048
+2
+1
+3
+4.587 ± 0.352
+46.11 / 63.70
+47.65
+0.440
+–
+9.7
+SPEAK-ASR int8 (faster-whisper), Arm
+4096
+3
+def.
+2
+2.590 ± 0.032
+25.94 / 37.28
+28.67
+0.497
+41.3 / 48
+9.8
+SPEAK-ASR int8 (faster-whisper), Arm
+4096
+3
+2
+3
+2.415 ± 0.105
+24.45 / 33.69
+26.59
+0.464
+–
+9.7
+SPEAK-ASR int8 (faster-whisper), Arm 10240
+6
+def.
+4
+1.410 ± 0.319
+14.40 / 20.93
+15.91
+0.677
+20.6 / 21
+9.7
+SPEAK-ASR int8 (faster-whisper), Arm 10240
+6
+5
+3
+3.461 ± 0.736
+34.84 / 54.01
+36.09
+1.662
+–
+9.7
+TABLE XII
+SEGMENT LENGTH: CER % OF OUR 24-LAYER INT8 MODEL ON CPU WHEN AUDIO IS CUT AT ITS QUIETEST 0.2 S INTO SEGMENTS OF AT MOST 𝐿SECONDS, AS A LIVE
+SERVICE WOULD TO RETURN TEXT SOON AFTER EACH PAUSE (TEXT FOR A SEGMENT IS READY ONE RECOGNITION TIME AFTER IT ENDS). 𝐿= 20 IS THE SHIPPED SETTING.
+GREEDY / WITH THE WORD MODEL.
+𝐿(s)
+SiWild
+Bank
+SVAB
+2
+18.9 / 17.7
+18.5 / 15.5
+19.2 / 14.5
+3
+16.0 / 14.1
+14.1 / 10.5
+15.8 / 10.7
+5
+14.6 / 12.3
+9.0 / 5.6
+12.4 / 8.6
+8
+13.5 / 11.4
+7.7 / 4.4
+12.4 / 8.6
+20
+12.7 / 11.4
+7.5 / 4.3
+12.4 / 8.6
+TABLE XIII
+TEST SETS AND KNOWN OVERLAP WITH TRAINING DATA. LM: CLIPS WHOSE REFERENCE SHARES A FIVE-WORD RUN WITH OUR WORD-MODEL CORPUS (NONE OCCURS
+VERBATIM EXCEPT 283 SINHALAASR-BENCH SENTENCES). THE NOISE CURVE ADDS 5,616 CLIPS (BANK AND SVAB × 3 NOISE TYPES × 4 SNRS × 3 DRAWS).
+Set
+Clips
+Hours
+Speech
+LM
+Overlap with training data
+SiWild (ours)
+82
+0.24
+real
+noise,
+vlogs/news,
+code-
+switched
+8
+none: no source video in any training list we could
+check
+Bank [41]
+100
+0.19
+clean read, one speaker, banking
+16
+none known (training data of baselines undisclosed)
+SVAB [24]
+56
+0.05
+synthetic
+TTS,
+voice-agent
+com-
+mands, code-switched
+0
+none known
+SinhalaASR-Bench [21]
+9,292
+11.31
+read OpenSLR-52 utterances
+1308
+all
+22
+speakers
+excluded
+from
+ours;
+7,473
+of
+9,292 utterances in SPEAK-ASR’s OpenSLR train
+split;
+janiduchamika,
+kasunw
+and
+SinhaSpeech
+name OpenSLR-52 as training data, heymeowcat
+SinhalaASR-Bench itself
+SPEAK-ASR YouTube test [22]
+405
+0.93
+YouTube talk
+23
+400 of 405 clips come from 48 videos that also appear
+in its train split, which ours and SPEAK-ASR trained
+on; Qwen3 trained on both splits, re-split by channel;
+SinhaSpeech’s training set is private
+Code-switched test [23]
+62
+0.14
+read, code-switched
+0
+test speakers 04–06 disjoint from train speakers 01–03
+Omnilingual test [13]
+111
+1.92
+mixed, crowd-sourced
+38
+its train split is in our training data and in Omnilingual
+ASR’s
+
+=== PAGE 11 ===
+TABLE XIV
+SIWILD SOURCES. CANDIDATES: CLIPS CUT AUTOMATICALLY; KEPT: CLIPS WITH INTELLIGIBLE SPEECH AFTER PASS 1. LATIN: KEPT CLIPS WHOSE TRANSCRIPT CONTAINS
+ENGLISH WORDS. LAST FOUR COLUMNS: CER % PER VIDEO FOR OURS WITH THE WORD MODEL, SPEAK-ASR WHISPER-MEDIUM, JANIDUCHAMIKA XLS-R WITH OUR
+WORD MODEL, AND THE BASE OMNIASR-CTC-300M. LICENCE CC-BY = CREATIVE COMMONS ATTRIBUTION; STD = STANDARD YOUTUBE LICENCE (AUDIO NOT
+REDISTRIBUTED). TWO FURTHER VIDEOS (17 CANDIDATE CLIPS) GAVE NO USABLE CLIP; THEY ARE NOT LISTED BUT ARE COUNTED IN THE TOTALS.
+Video ID
+Channel (genre)
+Licence
+Uploaded
+Cand.
+Kept
+Latin
+Min.
+Ours+LM
+SPEAK
+janidu+LM
+Base
+7-W6OEWwie0
+Mee Massoo TV (TV news)
+std
+2026-12-21
+17
+17
+2
+3.0
+8.3
+7.1
+9.4
+15.8
+Jm2v8CZAuqQ
+Dr Ru Somaweera (career talk)
+CC-BY
+2026-01-22
+17
+17
+17
+2.9
+12.8
+9.9
+33.6
+35.2
+kbQncWnWuQQ
+IAM lanka (travel talk)
+CC-BY
+2021-08-17
+17
+17
+0
+3.0
+6.9
+3.5
+6.9
+12.9
+1lDUfJzR1Fg
+TREKKORA (tech vlog)
+CC-BY
+2026-05-25
+17
+15
+8
+2.6
+18.4
+15.1
+25.0
+28.5
+-d9z76I6THI
+Crazy Madz Diaries (travel vlog)
+CC-BY
+2025-07-13
+17
+13
+4
+2.1
+10.6
+12.5
+14.8
+28.4
+Y9wLKbgyP8A
+Timeless with Kalpa Chatu (city walk)
+CC-BY
+2021-12-13
+12
+2
+2
+0.4
+35.6
+6.3
+44.4
+31.2
+CuM9s0HUQpI
+its.nadija (party vlog)
+CC-BY
+2026-11-11
+16
+1
+1
+0.1
+95.2
+0.0
+119.0
+100.0
+Total
+130
+82
+34
+14.2
+11.7
+8.8
+18.5
+23.6

@@ -1,0 +1,4667 @@
+{
+ "V1": [
+  {
+   "check": "run_draft.log own-teacher24 bank",
+   "got": 9.9,
+   "paper": 9.9,
+   "ok": true
+  },
+  {
+   "check": "run_draft.log own-teacher24 svab",
+   "got": 14.4,
+   "paper": 14.4,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2-rerun siwild",
+   "got": 12.6,
+   "paper": 12.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR-beam5 bank",
+   "got": 5.9,
+   "paper": 5.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR-beam5 svab",
+   "got": 24.0,
+   "paper": 24.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR-beam5 siwild",
+   "got": 8.7,
+   "paper": 8.7,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log kasunw-beam5 bank",
+   "got": 7.2,
+   "paper": 7.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log kasunw-beam5 svab",
+   "got": 28.0,
+   "paper": 28.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log kasunw-beam5 siwild",
+   "got": 21.4,
+   "paper": 21.4,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-s12-int8-cpu bank",
+   "got": 10.1,
+   "paper": 10.1,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-s12-int8-cpu svab",
+   "got": 14.9,
+   "paper": 14.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-s12-int8-cpu siwild",
+   "got": 16.4,
+   "paper": 16.4,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 noise20_s0_bank",
+   "got": 8.3,
+   "paper": 8.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 noise20_s0_svab",
+   "got": 12.2,
+   "paper": 12.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 noise10_s0_bank",
+   "got": 9.6,
+   "paper": 9.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 noise10_s0_svab",
+   "got": 13.5,
+   "paper": 13.5,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 noise5_s0_bank",
+   "got": 10.9,
+   "paper": 10.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 noise5_s0_svab",
+   "got": 16.0,
+   "paper": 16.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 noise0_s0_bank",
+   "got": 14.9,
+   "paper": 14.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 noise0_s0_svab",
+   "got": 22.5,
+   "paper": 22.5,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 music20_s0_bank",
+   "got": 7.9,
+   "paper": 7.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 music20_s0_svab",
+   "got": 12.1,
+   "paper": 12.1,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 music10_s0_bank",
+   "got": 10.2,
+   "paper": 10.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 music10_s0_svab",
+   "got": 14.3,
+   "paper": 14.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 music5_s0_bank",
+   "got": 11.2,
+   "paper": 11.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 music5_s0_svab",
+   "got": 16.8,
+   "paper": 16.8,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 music0_s0_bank",
+   "got": 17.6,
+   "paper": 17.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 music0_s0_svab",
+   "got": 24.4,
+   "paper": 24.4,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 babble20_s0_bank",
+   "got": 8.5,
+   "paper": 8.5,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 babble20_s0_svab",
+   "got": 12.5,
+   "paper": 12.5,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 babble10_s0_bank",
+   "got": 11.2,
+   "paper": 11.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 babble10_s0_svab",
+   "got": 14.4,
+   "paper": 14.4,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 babble5_s0_bank",
+   "got": 17.0,
+   "paper": 17.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 babble5_s0_svab",
+   "got": 24.2,
+   "paper": 24.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 babble0_s0_bank",
+   "got": 34.6,
+   "paper": 34.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 babble0_s0_svab",
+   "got": 42.3,
+   "paper": 42.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 noise20_s1_bank",
+   "got": 8.1,
+   "paper": 8.1,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 noise20_s1_svab",
+   "got": 12.4,
+   "paper": 12.4,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 noise10_s1_bank",
+   "got": 9.7,
+   "paper": 9.7,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 noise10_s1_svab",
+   "got": 13.2,
+   "paper": 13.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 noise5_s1_bank",
+   "got": 11.5,
+   "paper": 11.5,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 noise5_s1_svab",
+   "got": 15.9,
+   "paper": 15.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 noise0_s1_bank",
+   "got": 14.4,
+   "paper": 14.4,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 noise0_s1_svab",
+   "got": 19.6,
+   "paper": 19.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 music20_s1_bank",
+   "got": 8.3,
+   "paper": 8.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 music20_s1_svab",
+   "got": 12.2,
+   "paper": 12.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 music10_s1_bank",
+   "got": 9.9,
+   "paper": 9.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 music10_s1_svab",
+   "got": 12.8,
+   "paper": 12.8,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 music5_s1_bank",
+   "got": 12.5,
+   "paper": 12.5,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 music5_s1_svab",
+   "got": 17.3,
+   "paper": 17.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 music0_s1_bank",
+   "got": 18.7,
+   "paper": 18.7,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 music0_s1_svab",
+   "got": 28.1,
+   "paper": 28.1,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 babble20_s1_bank",
+   "got": 8.4,
+   "paper": 8.4,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 babble20_s1_svab",
+   "got": 12.7,
+   "paper": 12.7,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 babble10_s1_bank",
+   "got": 11.8,
+   "paper": 11.8,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 babble10_s1_svab",
+   "got": 14.7,
+   "paper": 14.7,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 babble5_s1_bank",
+   "got": 16.8,
+   "paper": 16.8,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 babble5_s1_svab",
+   "got": 22.0,
+   "paper": 22.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 babble0_s1_bank",
+   "got": 36.8,
+   "paper": 36.8,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 babble0_s1_svab",
+   "got": 44.6,
+   "paper": 44.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 noise20_s2_bank",
+   "got": 7.8,
+   "paper": 7.8,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 noise20_s2_svab",
+   "got": 12.2,
+   "paper": 12.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 noise10_s2_bank",
+   "got": 9.1,
+   "paper": 9.1,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 noise10_s2_svab",
+   "got": 13.6,
+   "paper": 13.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 noise5_s2_bank",
+   "got": 11.5,
+   "paper": 11.5,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 noise5_s2_svab",
+   "got": 18.0,
+   "paper": 18.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 noise0_s2_bank",
+   "got": 14.6,
+   "paper": 14.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 noise0_s2_svab",
+   "got": 23.8,
+   "paper": 23.8,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 music20_s2_bank",
+   "got": 8.2,
+   "paper": 8.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 music20_s2_svab",
+   "got": 11.7,
+   "paper": 11.7,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 music10_s2_bank",
+   "got": 9.3,
+   "paper": 9.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 music10_s2_svab",
+   "got": 13.3,
+   "paper": 13.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 music5_s2_bank",
+   "got": 11.3,
+   "paper": 11.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 music5_s2_svab",
+   "got": 18.7,
+   "paper": 18.7,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 music0_s2_bank",
+   "got": 19.3,
+   "paper": 19.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 music0_s2_svab",
+   "got": 25.4,
+   "paper": 25.4,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 babble20_s2_bank",
+   "got": 8.3,
+   "paper": 8.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 babble20_s2_svab",
+   "got": 12.4,
+   "paper": 12.4,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 babble10_s2_bank",
+   "got": 11.5,
+   "paper": 11.5,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 babble10_s2_svab",
+   "got": 14.9,
+   "paper": 14.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 babble5_s2_bank",
+   "got": 16.6,
+   "paper": 16.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 babble5_s2_svab",
+   "got": 21.1,
+   "paper": 21.1,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 babble0_s2_bank",
+   "got": 36.8,
+   "paper": 36.8,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-t2 babble0_s2_svab",
+   "got": 42.5,
+   "paper": 42.5,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 noise20_s0_bank",
+   "got": 11.5,
+   "paper": 11.5,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 noise20_s0_svab",
+   "got": 15.2,
+   "paper": 15.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 noise10_s0_bank",
+   "got": 13.8,
+   "paper": 13.8,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 noise10_s0_svab",
+   "got": 16.7,
+   "paper": 16.7,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 noise5_s0_bank",
+   "got": 16.4,
+   "paper": 16.4,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 noise5_s0_svab",
+   "got": 22.5,
+   "paper": 22.5,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 noise0_s0_bank",
+   "got": 23.3,
+   "paper": 23.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 noise0_s0_svab",
+   "got": 30.6,
+   "paper": 30.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 music20_s0_bank",
+   "got": 11.5,
+   "paper": 11.5,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 music20_s0_svab",
+   "got": 15.2,
+   "paper": 15.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 music10_s0_bank",
+   "got": 13.9,
+   "paper": 13.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 music10_s0_svab",
+   "got": 17.9,
+   "paper": 17.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 music5_s0_bank",
+   "got": 18.5,
+   "paper": 18.5,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 music5_s0_svab",
+   "got": 22.0,
+   "paper": 22.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 music0_s0_bank",
+   "got": 30.0,
+   "paper": 30.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 music0_s0_svab",
+   "got": 34.9,
+   "paper": 34.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 babble20_s0_bank",
+   "got": 11.9,
+   "paper": 11.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 babble20_s0_svab",
+   "got": 15.7,
+   "paper": 15.7,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 babble10_s0_bank",
+   "got": 20.9,
+   "paper": 20.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 babble10_s0_svab",
+   "got": 21.0,
+   "paper": 21.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 babble5_s0_bank",
+   "got": 38.5,
+   "paper": 38.5,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 babble5_s0_svab",
+   "got": 37.4,
+   "paper": 37.4,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 babble0_s0_bank",
+   "got": 72.9,
+   "paper": 72.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 babble0_s0_svab",
+   "got": 59.3,
+   "paper": 59.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 noise20_s1_bank",
+   "got": 10.8,
+   "paper": 10.8,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 noise20_s1_svab",
+   "got": 15.4,
+   "paper": 15.4,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 noise10_s1_bank",
+   "got": 13.3,
+   "paper": 13.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 noise10_s1_svab",
+   "got": 17.2,
+   "paper": 17.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 noise5_s1_bank",
+   "got": 16.3,
+   "paper": 16.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 noise5_s1_svab",
+   "got": 21.6,
+   "paper": 21.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 noise0_s1_bank",
+   "got": 23.8,
+   "paper": 23.8,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 noise0_s1_svab",
+   "got": 26.4,
+   "paper": 26.4,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 music20_s1_bank",
+   "got": 11.4,
+   "paper": 11.4,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 music20_s1_svab",
+   "got": 15.6,
+   "paper": 15.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 music10_s1_bank",
+   "got": 14.6,
+   "paper": 14.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 music10_s1_svab",
+   "got": 17.1,
+   "paper": 17.1,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 music5_s1_bank",
+   "got": 18.7,
+   "paper": 18.7,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 music5_s1_svab",
+   "got": 22.7,
+   "paper": 22.7,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 music0_s1_bank",
+   "got": 33.6,
+   "paper": 33.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 music0_s1_svab",
+   "got": 37.3,
+   "paper": 37.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 babble20_s1_bank",
+   "got": 11.9,
+   "paper": 11.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 babble20_s1_svab",
+   "got": 15.2,
+   "paper": 15.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 babble10_s1_bank",
+   "got": 20.2,
+   "paper": 20.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 babble10_s1_svab",
+   "got": 21.3,
+   "paper": 21.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 babble5_s1_bank",
+   "got": 39.9,
+   "paper": 39.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 babble5_s1_svab",
+   "got": 34.0,
+   "paper": 34.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 babble0_s1_bank",
+   "got": 74.1,
+   "paper": 74.1,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 babble0_s1_svab",
+   "got": 62.3,
+   "paper": 62.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 noise20_s2_bank",
+   "got": 10.6,
+   "paper": 10.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 noise20_s2_svab",
+   "got": 14.4,
+   "paper": 14.4,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 noise10_s2_bank",
+   "got": 12.9,
+   "paper": 12.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 noise10_s2_svab",
+   "got": 17.1,
+   "paper": 17.1,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 noise5_s2_bank",
+   "got": 16.7,
+   "paper": 16.7,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 noise5_s2_svab",
+   "got": 23.9,
+   "paper": 23.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 noise0_s2_bank",
+   "got": 21.3,
+   "paper": 21.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 noise0_s2_svab",
+   "got": 31.6,
+   "paper": 31.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 music20_s2_bank",
+   "got": 11.4,
+   "paper": 11.4,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 music20_s2_svab",
+   "got": 15.1,
+   "paper": 15.1,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 music10_s2_bank",
+   "got": 14.4,
+   "paper": 14.4,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 music10_s2_svab",
+   "got": 16.5,
+   "paper": 16.5,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 music5_s2_bank",
+   "got": 19.2,
+   "paper": 19.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 music5_s2_svab",
+   "got": 25.0,
+   "paper": 25.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 music0_s2_bank",
+   "got": 33.3,
+   "paper": 33.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 music0_s2_svab",
+   "got": 35.9,
+   "paper": 35.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 babble20_s2_bank",
+   "got": 12.4,
+   "paper": 12.4,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 babble20_s2_svab",
+   "got": 15.8,
+   "paper": 15.8,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 babble10_s2_bank",
+   "got": 19.9,
+   "paper": 19.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 babble10_s2_svab",
+   "got": 22.0,
+   "paper": 22.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 babble5_s2_bank",
+   "got": 35.8,
+   "paper": 35.8,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 babble5_s2_svab",
+   "got": 33.2,
+   "paper": 33.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 babble0_s2_bank",
+   "got": 69.5,
+   "paper": 69.5,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log own-teacher24 babble0_s2_svab",
+   "got": 62.1,
+   "paper": 62.1,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 noise20_s0_bank",
+   "got": 13.8,
+   "paper": 13.8,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 noise20_s0_svab",
+   "got": 37.9,
+   "paper": 37.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 noise10_s0_bank",
+   "got": 14.9,
+   "paper": 14.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 noise10_s0_svab",
+   "got": 39.1,
+   "paper": 39.1,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 noise5_s0_bank",
+   "got": 18.9,
+   "paper": 18.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 noise5_s0_svab",
+   "got": 42.8,
+   "paper": 42.8,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 noise0_s0_bank",
+   "got": 28.1,
+   "paper": 28.1,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 noise0_s0_svab",
+   "got": 49.4,
+   "paper": 49.4,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 music20_s0_bank",
+   "got": 13.3,
+   "paper": 13.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 music20_s0_svab",
+   "got": 38.3,
+   "paper": 38.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 music10_s0_bank",
+   "got": 16.7,
+   "paper": 16.7,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 music10_s0_svab",
+   "got": 41.1,
+   "paper": 41.1,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 music5_s0_bank",
+   "got": 20.7,
+   "paper": 20.7,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 music5_s0_svab",
+   "got": 44.1,
+   "paper": 44.1,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 music0_s0_bank",
+   "got": 34.8,
+   "paper": 34.8,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 music0_s0_svab",
+   "got": 52.7,
+   "paper": 52.7,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 babble20_s0_bank",
+   "got": 15.1,
+   "paper": 15.1,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 babble20_s0_svab",
+   "got": 38.3,
+   "paper": 38.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 babble10_s0_bank",
+   "got": 22.3,
+   "paper": 22.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 babble10_s0_svab",
+   "got": 41.4,
+   "paper": 41.4,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 babble5_s0_bank",
+   "got": 39.5,
+   "paper": 39.5,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 babble5_s0_svab",
+   "got": 49.5,
+   "paper": 49.5,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 babble0_s0_bank",
+   "got": 78.3,
+   "paper": 78.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 babble0_s0_svab",
+   "got": 73.0,
+   "paper": 73.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 noise20_s1_bank",
+   "got": 12.3,
+   "paper": 12.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 noise20_s1_svab",
+   "got": 37.3,
+   "paper": 37.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 noise10_s1_bank",
+   "got": 15.1,
+   "paper": 15.1,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 noise10_s1_svab",
+   "got": 40.2,
+   "paper": 40.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 noise5_s1_bank",
+   "got": 20.4,
+   "paper": 20.4,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 noise5_s1_svab",
+   "got": 42.0,
+   "paper": 42.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 noise0_s1_bank",
+   "got": 30.0,
+   "paper": 30.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 noise0_s1_svab",
+   "got": 48.2,
+   "paper": 48.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 music20_s1_bank",
+   "got": 13.6,
+   "paper": 13.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 music20_s1_svab",
+   "got": 38.3,
+   "paper": 38.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 music10_s1_bank",
+   "got": 16.2,
+   "paper": 16.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 music10_s1_svab",
+   "got": 40.2,
+   "paper": 40.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 music5_s1_bank",
+   "got": 22.8,
+   "paper": 22.8,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 music5_s1_svab",
+   "got": 44.7,
+   "paper": 44.7,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 music0_s1_bank",
+   "got": 41.3,
+   "paper": 41.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 music0_s1_svab",
+   "got": 57.6,
+   "paper": 57.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 babble20_s1_bank",
+   "got": 15.0,
+   "paper": 15.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 babble20_s1_svab",
+   "got": 37.7,
+   "paper": 37.7,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 babble10_s1_bank",
+   "got": 21.2,
+   "paper": 21.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 babble10_s1_svab",
+   "got": 42.0,
+   "paper": 42.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 babble5_s1_bank",
+   "got": 41.2,
+   "paper": 41.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 babble5_s1_svab",
+   "got": 51.4,
+   "paper": 51.4,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 babble0_s1_bank",
+   "got": 81.5,
+   "paper": 81.5,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 babble0_s1_svab",
+   "got": 72.5,
+   "paper": 72.5,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 noise20_s2_bank",
+   "got": 13.7,
+   "paper": 13.7,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 noise20_s2_svab",
+   "got": 38.1,
+   "paper": 38.1,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 noise10_s2_bank",
+   "got": 16.9,
+   "paper": 16.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 noise10_s2_svab",
+   "got": 39.0,
+   "paper": 39.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 noise5_s2_bank",
+   "got": 18.7,
+   "paper": 18.7,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 noise5_s2_svab",
+   "got": 45.3,
+   "paper": 45.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 noise0_s2_bank",
+   "got": 29.6,
+   "paper": 29.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 noise0_s2_svab",
+   "got": 52.5,
+   "paper": 52.5,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 music20_s2_bank",
+   "got": 13.3,
+   "paper": 13.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 music20_s2_svab",
+   "got": 38.1,
+   "paper": 38.1,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 music10_s2_bank",
+   "got": 16.5,
+   "paper": 16.5,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 music10_s2_svab",
+   "got": 39.6,
+   "paper": 39.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 music5_s2_bank",
+   "got": 21.2,
+   "paper": 21.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 music5_s2_svab",
+   "got": 45.9,
+   "paper": 45.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 music0_s2_bank",
+   "got": 42.6,
+   "paper": 42.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 music0_s2_svab",
+   "got": 54.0,
+   "paper": 54.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 babble20_s2_bank",
+   "got": 13.5,
+   "paper": 13.5,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 babble20_s2_svab",
+   "got": 38.9,
+   "paper": 38.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 babble10_s2_bank",
+   "got": 22.1,
+   "paper": 22.1,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 babble10_s2_svab",
+   "got": 43.0,
+   "paper": 43.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 babble5_s2_bank",
+   "got": 40.3,
+   "paper": 40.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 babble5_s2_svab",
+   "got": 49.2,
+   "paper": 49.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 babble0_s2_bank",
+   "got": 77.8,
+   "paper": 77.8,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log hf-audio/omniasr-ctc-300m-v2 babble0_s2_svab",
+   "got": 73.5,
+   "paper": 73.5,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k noise20_s0_bank",
+   "got": 7.0,
+   "paper": 7.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k noise20_s0_svab",
+   "got": 42.9,
+   "paper": 42.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k noise10_s0_bank",
+   "got": 8.8,
+   "paper": 8.8,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k noise10_s0_svab",
+   "got": 43.7,
+   "paper": 43.7,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k noise5_s0_bank",
+   "got": 11.6,
+   "paper": 11.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k noise5_s0_svab",
+   "got": 48.9,
+   "paper": 48.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k noise0_s0_bank",
+   "got": 16.8,
+   "paper": 16.8,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k noise0_s0_svab",
+   "got": 51.1,
+   "paper": 51.1,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k music20_s0_bank",
+   "got": 7.3,
+   "paper": 7.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k music20_s0_svab",
+   "got": 42.9,
+   "paper": 42.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k music10_s0_bank",
+   "got": 9.2,
+   "paper": 9.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k music10_s0_svab",
+   "got": 45.8,
+   "paper": 45.8,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k music5_s0_bank",
+   "got": 11.6,
+   "paper": 11.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k music5_s0_svab",
+   "got": 48.7,
+   "paper": 48.7,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k music0_s0_bank",
+   "got": 22.2,
+   "paper": 22.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k music0_s0_svab",
+   "got": 54.8,
+   "paper": 54.8,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k babble20_s0_bank",
+   "got": 7.5,
+   "paper": 7.5,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k babble20_s0_svab",
+   "got": 42.8,
+   "paper": 42.8,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k babble10_s0_bank",
+   "got": 12.0,
+   "paper": 12.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k babble10_s0_svab",
+   "got": 47.8,
+   "paper": 47.8,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k babble5_s0_bank",
+   "got": 23.7,
+   "paper": 23.7,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k babble5_s0_svab",
+   "got": 55.0,
+   "paper": 55.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k babble0_s0_bank",
+   "got": 53.6,
+   "paper": 53.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k babble0_s0_svab",
+   "got": 67.5,
+   "paper": 67.5,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k noise20_s1_bank",
+   "got": 6.9,
+   "paper": 6.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k noise20_s1_svab",
+   "got": 42.6,
+   "paper": 42.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k noise10_s1_bank",
+   "got": 9.2,
+   "paper": 9.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k noise10_s1_svab",
+   "got": 44.7,
+   "paper": 44.7,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k noise5_s1_bank",
+   "got": 11.3,
+   "paper": 11.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k noise5_s1_svab",
+   "got": 46.0,
+   "paper": 46.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k noise0_s1_bank",
+   "got": 16.4,
+   "paper": 16.4,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k noise0_s1_svab",
+   "got": 50.4,
+   "paper": 50.4,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k music20_s1_bank",
+   "got": 7.3,
+   "paper": 7.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k music20_s1_svab",
+   "got": 42.9,
+   "paper": 42.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k music10_s1_bank",
+   "got": 9.6,
+   "paper": 9.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k music10_s1_svab",
+   "got": 44.8,
+   "paper": 44.8,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k music5_s1_bank",
+   "got": 12.7,
+   "paper": 12.7,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k music5_s1_svab",
+   "got": 48.4,
+   "paper": 48.4,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k music0_s1_bank",
+   "got": 24.0,
+   "paper": 24.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k music0_s1_svab",
+   "got": 56.3,
+   "paper": 56.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k babble20_s1_bank",
+   "got": 7.6,
+   "paper": 7.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k babble20_s1_svab",
+   "got": 43.6,
+   "paper": 43.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k babble10_s1_bank",
+   "got": 12.7,
+   "paper": 12.7,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k babble10_s1_svab",
+   "got": 46.8,
+   "paper": 46.8,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k babble5_s1_bank",
+   "got": 21.8,
+   "paper": 21.8,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k babble5_s1_svab",
+   "got": 53.9,
+   "paper": 53.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k babble0_s1_bank",
+   "got": 55.6,
+   "paper": 55.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k babble0_s1_svab",
+   "got": 69.0,
+   "paper": 69.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k noise20_s2_bank",
+   "got": 7.2,
+   "paper": 7.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k noise20_s2_svab",
+   "got": 43.1,
+   "paper": 43.1,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k noise10_s2_bank",
+   "got": 8.8,
+   "paper": 8.8,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k noise10_s2_svab",
+   "got": 44.5,
+   "paper": 44.5,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k noise5_s2_bank",
+   "got": 10.9,
+   "paper": 10.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k noise5_s2_svab",
+   "got": 48.2,
+   "paper": 48.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k noise0_s2_bank",
+   "got": 15.9,
+   "paper": 15.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k noise0_s2_svab",
+   "got": 53.0,
+   "paper": 53.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k music20_s2_bank",
+   "got": 7.6,
+   "paper": 7.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k music20_s2_svab",
+   "got": 43.5,
+   "paper": 43.5,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k music10_s2_bank",
+   "got": 8.9,
+   "paper": 8.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k music10_s2_svab",
+   "got": 44.5,
+   "paper": 44.5,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k music5_s2_bank",
+   "got": 12.2,
+   "paper": 12.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k music5_s2_svab",
+   "got": 49.3,
+   "paper": 49.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k music0_s2_bank",
+   "got": 24.9,
+   "paper": 24.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k music0_s2_svab",
+   "got": 55.6,
+   "paper": 55.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k babble20_s2_bank",
+   "got": 7.7,
+   "paper": 7.7,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k babble20_s2_svab",
+   "got": 43.5,
+   "paper": 43.5,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k babble10_s2_bank",
+   "got": 11.9,
+   "paper": 11.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k babble10_s2_svab",
+   "got": 47.0,
+   "paper": 47.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k babble5_s2_bank",
+   "got": 22.0,
+   "paper": 22.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k babble5_s2_svab",
+   "got": 52.9,
+   "paper": 52.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k babble0_s2_bank",
+   "got": 53.1,
+   "paper": 53.1,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k babble0_s2_svab",
+   "got": 69.2,
+   "paper": 69.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h noise20_s0_bank",
+   "got": 6.2,
+   "paper": 6.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h noise20_s0_svab",
+   "got": 39.8,
+   "paper": 39.8,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h noise10_s0_bank",
+   "got": 7.5,
+   "paper": 7.5,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h noise10_s0_svab",
+   "got": 41.5,
+   "paper": 41.5,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h noise5_s0_bank",
+   "got": 8.6,
+   "paper": 8.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h noise5_s0_svab",
+   "got": 44.1,
+   "paper": 44.1,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h noise0_s0_bank",
+   "got": 11.6,
+   "paper": 11.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h noise0_s0_svab",
+   "got": 46.7,
+   "paper": 46.7,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h music20_s0_bank",
+   "got": 6.3,
+   "paper": 6.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h music20_s0_svab",
+   "got": 39.9,
+   "paper": 39.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h music10_s0_bank",
+   "got": 7.6,
+   "paper": 7.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h music10_s0_svab",
+   "got": 42.6,
+   "paper": 42.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h music5_s0_bank",
+   "got": 8.9,
+   "paper": 8.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h music5_s0_svab",
+   "got": 43.4,
+   "paper": 43.4,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h music0_s0_bank",
+   "got": 14.5,
+   "paper": 14.5,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h music0_s0_svab",
+   "got": 46.6,
+   "paper": 46.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h babble20_s0_bank",
+   "got": 7.0,
+   "paper": 7.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h babble20_s0_svab",
+   "got": 40.3,
+   "paper": 40.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h babble10_s0_bank",
+   "got": 9.8,
+   "paper": 9.8,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h babble10_s0_svab",
+   "got": 42.5,
+   "paper": 42.5,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h babble5_s0_bank",
+   "got": 15.0,
+   "paper": 15.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h babble5_s0_svab",
+   "got": 49.1,
+   "paper": 49.1,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h babble0_s0_bank",
+   "got": 37.8,
+   "paper": 37.8,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h babble0_s0_svab",
+   "got": 60.4,
+   "paper": 60.4,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h noise20_s1_bank",
+   "got": 6.5,
+   "paper": 6.5,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h noise20_s1_svab",
+   "got": 40.0,
+   "paper": 40.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h noise10_s1_bank",
+   "got": 7.2,
+   "paper": 7.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h noise10_s1_svab",
+   "got": 41.4,
+   "paper": 41.4,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h noise5_s1_bank",
+   "got": 8.5,
+   "paper": 8.5,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h noise5_s1_svab",
+   "got": 42.7,
+   "paper": 42.7,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h noise0_s1_bank",
+   "got": 11.5,
+   "paper": 11.5,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h noise0_s1_svab",
+   "got": 45.6,
+   "paper": 45.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h music20_s1_bank",
+   "got": 6.4,
+   "paper": 6.4,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h music20_s1_svab",
+   "got": 40.1,
+   "paper": 40.1,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h music10_s1_bank",
+   "got": 7.7,
+   "paper": 7.7,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h music10_s1_svab",
+   "got": 41.3,
+   "paper": 41.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h music5_s1_bank",
+   "got": 9.3,
+   "paper": 9.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h music5_s1_svab",
+   "got": 42.8,
+   "paper": 42.8,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h music0_s1_bank",
+   "got": 15.4,
+   "paper": 15.4,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h music0_s1_svab",
+   "got": 48.1,
+   "paper": 48.1,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h babble20_s1_bank",
+   "got": 7.1,
+   "paper": 7.1,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h babble20_s1_svab",
+   "got": 39.9,
+   "paper": 39.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h babble10_s1_bank",
+   "got": 10.1,
+   "paper": 10.1,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h babble10_s1_svab",
+   "got": 42.0,
+   "paper": 42.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h babble5_s1_bank",
+   "got": 15.9,
+   "paper": 15.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h babble5_s1_svab",
+   "got": 48.5,
+   "paper": 48.5,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h babble0_s1_bank",
+   "got": 38.5,
+   "paper": 38.5,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h babble0_s1_svab",
+   "got": 59.6,
+   "paper": 59.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h noise20_s2_bank",
+   "got": 6.5,
+   "paper": 6.5,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h noise20_s2_svab",
+   "got": 40.2,
+   "paper": 40.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h noise10_s2_bank",
+   "got": 7.4,
+   "paper": 7.4,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h noise10_s2_svab",
+   "got": 41.2,
+   "paper": 41.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h noise5_s2_bank",
+   "got": 9.0,
+   "paper": 9.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h noise5_s2_svab",
+   "got": 44.1,
+   "paper": 44.1,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h noise0_s2_bank",
+   "got": 11.7,
+   "paper": 11.7,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h noise0_s2_svab",
+   "got": 47.9,
+   "paper": 47.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h music20_s2_bank",
+   "got": 6.3,
+   "paper": 6.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h music20_s2_svab",
+   "got": 40.0,
+   "paper": 40.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h music10_s2_bank",
+   "got": 7.7,
+   "paper": 7.7,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h music10_s2_svab",
+   "got": 40.4,
+   "paper": 40.4,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h music5_s2_bank",
+   "got": 8.9,
+   "paper": 8.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h music5_s2_svab",
+   "got": 43.9,
+   "paper": 43.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h music0_s2_bank",
+   "got": 16.0,
+   "paper": 16.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h music0_s2_svab",
+   "got": 47.1,
+   "paper": 47.1,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h babble20_s2_bank",
+   "got": 7.0,
+   "paper": 7.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h babble20_s2_svab",
+   "got": 40.2,
+   "paper": 40.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h babble10_s2_bank",
+   "got": 9.8,
+   "paper": 9.8,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h babble10_s2_svab",
+   "got": 43.6,
+   "paper": 43.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h babble5_s2_bank",
+   "got": 15.6,
+   "paper": 15.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h babble5_s2_svab",
+   "got": 47.1,
+   "paper": 47.1,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h babble0_s2_bank",
+   "got": 37.7,
+   "paper": 37.7,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log TriLinSL/w2v-bert-2.0-sinhala-30h babble0_s2_svab",
+   "got": 60.2,
+   "paper": 60.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all noise20_s0_bank",
+   "got": 6.6,
+   "paper": 6.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all noise20_s0_svab",
+   "got": 20.5,
+   "paper": 20.5,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all noise10_s0_bank",
+   "got": 9.0,
+   "paper": 9.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all noise10_s0_svab",
+   "got": 20.4,
+   "paper": 20.4,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all noise5_s0_bank",
+   "got": 9.9,
+   "paper": 9.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all noise5_s0_svab",
+   "got": 22.3,
+   "paper": 22.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all noise0_s0_bank",
+   "got": 15.0,
+   "paper": 15.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all noise0_s0_svab",
+   "got": 33.9,
+   "paper": 33.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all music20_s0_bank",
+   "got": 7.1,
+   "paper": 7.1,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all music20_s0_svab",
+   "got": 19.2,
+   "paper": 19.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all music10_s0_bank",
+   "got": 8.6,
+   "paper": 8.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all music10_s0_svab",
+   "got": 21.5,
+   "paper": 21.5,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all music5_s0_bank",
+   "got": 10.2,
+   "paper": 10.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all music5_s0_svab",
+   "got": 21.6,
+   "paper": 21.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all music0_s0_bank",
+   "got": 17.9,
+   "paper": 17.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all music0_s0_svab",
+   "got": 30.2,
+   "paper": 30.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all babble20_s0_bank",
+   "got": 7.6,
+   "paper": 7.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all babble20_s0_svab",
+   "got": 23.0,
+   "paper": 23.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all babble10_s0_bank",
+   "got": 13.0,
+   "paper": 13.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all babble10_s0_svab",
+   "got": 24.9,
+   "paper": 24.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all babble5_s0_bank",
+   "got": 24.2,
+   "paper": 24.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all babble5_s0_svab",
+   "got": 35.1,
+   "paper": 35.1,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all babble0_s0_bank",
+   "got": 53.3,
+   "paper": 53.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all babble0_s0_svab",
+   "got": 56.0,
+   "paper": 56.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all noise20_s1_bank",
+   "got": 6.7,
+   "paper": 6.7,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all noise20_s1_svab",
+   "got": 21.8,
+   "paper": 21.8,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all noise10_s1_bank",
+   "got": 9.0,
+   "paper": 9.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all noise10_s1_svab",
+   "got": 23.6,
+   "paper": 23.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all noise5_s1_bank",
+   "got": 10.9,
+   "paper": 10.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all noise5_s1_svab",
+   "got": 23.6,
+   "paper": 23.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all noise0_s1_bank",
+   "got": 15.6,
+   "paper": 15.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all noise0_s1_svab",
+   "got": 27.9,
+   "paper": 27.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all music20_s1_bank",
+   "got": 7.1,
+   "paper": 7.1,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all music20_s1_svab",
+   "got": 20.9,
+   "paper": 20.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all music10_s1_bank",
+   "got": 8.4,
+   "paper": 8.4,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all music10_s1_svab",
+   "got": 21.0,
+   "paper": 21.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all music5_s1_bank",
+   "got": 11.3,
+   "paper": 11.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all music5_s1_svab",
+   "got": 21.4,
+   "paper": 21.4,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all music0_s1_bank",
+   "got": 18.8,
+   "paper": 18.8,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all music0_s1_svab",
+   "got": 28.9,
+   "paper": 28.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all babble20_s1_bank",
+   "got": 8.8,
+   "paper": 8.8,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all babble20_s1_svab",
+   "got": 22.4,
+   "paper": 22.4,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all babble10_s1_bank",
+   "got": 13.7,
+   "paper": 13.7,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all babble10_s1_svab",
+   "got": 22.2,
+   "paper": 22.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all babble5_s1_bank",
+   "got": 23.3,
+   "paper": 23.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all babble5_s1_svab",
+   "got": 32.6,
+   "paper": 32.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all babble0_s1_bank",
+   "got": 54.4,
+   "paper": 54.4,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all babble0_s1_svab",
+   "got": 55.7,
+   "paper": 55.7,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all noise20_s2_bank",
+   "got": 7.0,
+   "paper": 7.0,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all noise20_s2_svab",
+   "got": 20.7,
+   "paper": 20.7,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all noise10_s2_bank",
+   "got": 8.5,
+   "paper": 8.5,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all noise10_s2_svab",
+   "got": 22.9,
+   "paper": 22.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all noise5_s2_bank",
+   "got": 11.3,
+   "paper": 11.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all noise5_s2_svab",
+   "got": 27.1,
+   "paper": 27.1,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all noise0_s2_bank",
+   "got": 15.6,
+   "paper": 15.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all noise0_s2_svab",
+   "got": 31.9,
+   "paper": 31.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all music20_s2_bank",
+   "got": 6.8,
+   "paper": 6.8,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all music20_s2_svab",
+   "got": 21.3,
+   "paper": 21.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all music10_s2_bank",
+   "got": 8.6,
+   "paper": 8.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all music10_s2_svab",
+   "got": 21.3,
+   "paper": 21.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all music5_s2_bank",
+   "got": 11.2,
+   "paper": 11.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all music5_s2_svab",
+   "got": 24.1,
+   "paper": 24.1,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all music0_s2_bank",
+   "got": 18.7,
+   "paper": 18.7,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all music0_s2_svab",
+   "got": 29.2,
+   "paper": 29.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all babble20_s2_bank",
+   "got": 7.6,
+   "paper": 7.6,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all babble20_s2_svab",
+   "got": 24.2,
+   "paper": 24.2,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all babble10_s2_bank",
+   "got": 12.7,
+   "paper": 12.7,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all babble10_s2_svab",
+   "got": 23.9,
+   "paper": 23.9,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all babble5_s2_bank",
+   "got": 22.3,
+   "paper": 22.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all babble5_s2_svab",
+   "got": 33.3,
+   "paper": 33.3,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all babble0_s2_bank",
+   "got": 51.8,
+   "paper": 51.8,
+   "ok": true
+  },
+  {
+   "check": "run_exp.log SPEAK-ASR/whisper-si-exp-10-medium-all babble0_s2_svab",
+   "got": 58.0,
+   "paper": 58.0,
+   "ok": true
+  },
+  {
+   "check": "run_indep.log own-t2 bank",
+   "got": 7.6,
+   "paper": 7.6,
+   "ok": true
+  },
+  {
+   "check": "run_indep.log own-t2 svab",
+   "got": 11.3,
+   "paper": 11.3,
+   "ok": true
+  },
+  {
+   "check": "run_indep.log hf-audio/omniasr-ctc-300m-v2 bank",
+   "got": 11.1,
+   "paper": 11.1,
+   "ok": true
+  },
+  {
+   "check": "run_indep.log hf-audio/omniasr-ctc-300m-v2 svab",
+   "got": 37.8,
+   "paper": 37.8,
+   "ok": true
+  },
+  {
+   "check": "run_indep.log own-t2 read",
+   "got": 8.8,
+   "paper": 8.8,
+   "ok": true
+  },
+  {
+   "check": "run_indep.log own-t2 youtube",
+   "got": 10.8,
+   "paper": 10.8,
+   "ok": true
+  },
+  {
+   "check": "run_indep.log own-t2 codesw",
+   "got": 4.2,
+   "paper": 4.2,
+   "ok": true
+  },
+  {
+   "check": "run_indep.log own-t2 omni",
+   "got": 8.6,
+   "paper": 8.6,
+   "ok": true
+  },
+  {
+   "check": "run_indep.log own-t2 youtube_mixed",
+   "got": 11.9,
+   "paper": 11.9,
+   "ok": true
+  },
+  {
+   "check": "run_indep.log own-t2 youtube_plain",
+   "got": 9.3,
+   "paper": 9.3,
+   "ok": true
+  },
+  {
+   "check": "run_indep.log own-t2 noise10",
+   "got": 10.3,
+   "paper": 10.3,
+   "ok": true
+  },
+  {
+   "check": "run_indep.log own-t2 music10",
+   "got": 10.1,
+   "paper": 10.1,
+   "ok": true
+  },
+  {
+   "check": "run_indep.log own-t2 babble10",
+   "got": 11.0,
+   "paper": 11.0,
+   "ok": true
+  },
+  {
+   "check": "run_indep.log own-t2 room",
+   "got": 12.5,
+   "paper": 12.5,
+   "ok": true
+  },
+  {
+   "check": "run_indep.log own-t2 webcam",
+   "got": 10.6,
+   "paper": 10.6,
+   "ok": true
+  },
+  {
+   "check": "run_indep.log own-t2 phone",
+   "got": 10.6,
+   "paper": 10.6,
+   "ok": true
+  },
+  {
+   "check": "run_indep.log SPEAK-ASR/whisper-si-exp-10-medium-all bank",
+   "got": 6.0,
+   "paper": 6.0,
+   "ok": true
+  },
+  {
+   "check": "run_indep.log SPEAK-ASR/whisper-si-exp-10-medium-all svab",
+   "got": 21.9,
+   "paper": 21.9,
+   "ok": true
+  },
+  {
+   "check": "run_indep.log hf-audio/omniasr-ctc-1b-v2 bank",
+   "got": 8.9,
+   "paper": 8.9,
+   "ok": true
+  },
+  {
+   "check": "run_indep.log hf-audio/omniasr-ctc-1b-v2 svab",
+   "got": 41.0,
+   "paper": 41.0,
+   "ok": true
+  },
+  {
+   "check": "run_indep.log hf-audio/omniasr-llm-300m-v2 bank",
+   "got": 6.5,
+   "paper": 6.5,
+   "ok": true
+  },
+  {
+   "check": "run_indep.log hf-audio/omniasr-llm-300m-v2 svab",
+   "got": 43.9,
+   "paper": 43.9,
+   "ok": true
+  },
+  {
+   "check": "run_indep.log kasunw/whisper-large-v3-sinhala bank",
+   "got": 7.4,
+   "paper": 7.4,
+   "ok": true
+  },
+  {
+   "check": "run_indep.log kasunw/whisper-large-v3-sinhala svab",
+   "got": 28.5,
+   "paper": 28.5,
+   "ok": true
+  },
+  {
+   "check": "run_indep.log TriLinSL/w2v-bert-2.0-sinhala-30h bank",
+   "got": 6.0,
+   "paper": 6.0,
+   "ok": true
+  },
+  {
+   "check": "run_indep.log TriLinSL/w2v-bert-2.0-sinhala-30h svab",
+   "got": 39.7,
+   "paper": 39.7,
+   "ok": true
+  },
+  {
+   "check": "run_indep.log SinhaSpeech/whisper-small-sinhala-run12-best bank",
+   "got": 6.6,
+   "paper": 6.6,
+   "ok": true
+  },
+  {
+   "check": "run_indep.log SinhaSpeech/whisper-small-sinhala-run12-best svab",
+   "got": 37.7,
+   "paper": 37.7,
+   "ok": true
+  },
+  {
+   "check": "run_indep.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k bank",
+   "got": 6.0,
+   "paper": 6.0,
+   "ok": true
+  },
+  {
+   "check": "run_indep.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k svab",
+   "got": 42.6,
+   "paper": 42.6,
+   "ok": true
+  },
+  {
+   "check": "run_indep.log heymeowcat/whisper-small-sinhala bank",
+   "got": 6.9,
+   "paper": 6.9,
+   "ok": true
+  },
+  {
+   "check": "run_indep.log heymeowcat/whisper-small-sinhala svab",
+   "got": 41.7,
+   "paper": 41.7,
+   "ok": true
+  },
+  {
+   "check": "run_indep.log Lingalingeswaran/whisper-small-sinhala bank",
+   "got": 11.2,
+   "paper": 11.2,
+   "ok": true
+  },
+  {
+   "check": "run_indep.log Lingalingeswaran/whisper-small-sinhala svab",
+   "got": 36.9,
+   "paper": 36.9,
+   "ok": true
+  },
+  {
+   "check": "run_pub.log own-t2 sabench",
+   "got": 6.6,
+   "paper": 6.6,
+   "ok": true
+  },
+  {
+   "check": "run_pub.log own-t2 yt_clean",
+   "got": 13.1,
+   "paper": 13.1,
+   "ok": true
+  },
+  {
+   "check": "run_pub.log own-t2 yt_noisy",
+   "got": 17.8,
+   "paper": 17.8,
+   "ok": true
+  },
+  {
+   "check": "run_pub.log own-t2 cs",
+   "got": 4.3,
+   "paper": 4.3,
+   "ok": true
+  },
+  {
+   "check": "run_pub.log own-t2 omni",
+   "got": 8.5,
+   "paper": 8.5,
+   "ok": true
+  },
+  {
+   "check": "run_pub.log own-teacher24 sabench",
+   "got": 8.9,
+   "paper": 8.9,
+   "ok": true
+  },
+  {
+   "check": "run_pub.log own-teacher24 yt_clean",
+   "got": 17.6,
+   "paper": 17.6,
+   "ok": true
+  },
+  {
+   "check": "run_pub.log own-teacher24 yt_noisy",
+   "got": 21.7,
+   "paper": 21.7,
+   "ok": true
+  },
+  {
+   "check": "run_pub.log own-teacher24 cs",
+   "got": 7.2,
+   "paper": 7.2,
+   "ok": true
+  },
+  {
+   "check": "run_pub.log own-teacher24 omni",
+   "got": 10.6,
+   "paper": 10.6,
+   "ok": true
+  },
+  {
+   "check": "run_pub.log hf-audio/omniasr-ctc-300m-v2 sabench",
+   "got": 75.8,
+   "paper": 75.8,
+   "ok": true
+  },
+  {
+   "check": "run_pub.log hf-audio/omniasr-ctc-300m-v2 yt_clean",
+   "got": 34.1,
+   "paper": 34.1,
+   "ok": true
+  },
+  {
+   "check": "run_pub.log hf-audio/omniasr-ctc-300m-v2 yt_noisy",
+   "got": 41.4,
+   "paper": 41.4,
+   "ok": true
+  },
+  {
+   "check": "run_pub.log hf-audio/omniasr-ctc-300m-v2 cs",
+   "got": 58.5,
+   "paper": 58.5,
+   "ok": true
+  },
+  {
+   "check": "run_pub.log hf-audio/omniasr-ctc-300m-v2 omni",
+   "got": 12.6,
+   "paper": 12.6,
+   "ok": true
+  },
+  {
+   "check": "run_pub.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k sabench",
+   "got": 6.5,
+   "paper": 6.5,
+   "ok": true
+  },
+  {
+   "check": "run_pub.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k yt_clean",
+   "got": 30.3,
+   "paper": 30.3,
+   "ok": true
+  },
+  {
+   "check": "run_pub.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k yt_noisy",
+   "got": 31.1,
+   "paper": 31.1,
+   "ok": true
+  },
+  {
+   "check": "run_pub.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k cs",
+   "got": 65.5,
+   "paper": 65.5,
+   "ok": true
+  },
+  {
+   "check": "run_pub.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k omni",
+   "got": 12.9,
+   "paper": 12.9,
+   "ok": true
+  },
+  {
+   "check": "run_pub.log TriLinSL/w2v-bert-2.0-sinhala-30h sabench",
+   "got": 5.3,
+   "paper": 5.3,
+   "ok": true
+  },
+  {
+   "check": "run_pub.log TriLinSL/w2v-bert-2.0-sinhala-30h yt_clean",
+   "got": 30.7,
+   "paper": 30.7,
+   "ok": true
+  },
+  {
+   "check": "run_pub.log TriLinSL/w2v-bert-2.0-sinhala-30h yt_noisy",
+   "got": 31.0,
+   "paper": 31.0,
+   "ok": true
+  },
+  {
+   "check": "run_pub.log TriLinSL/w2v-bert-2.0-sinhala-30h cs",
+   "got": 61.7,
+   "paper": 61.7,
+   "ok": true
+  },
+  {
+   "check": "run_pub.log TriLinSL/w2v-bert-2.0-sinhala-30h omni",
+   "got": 12.4,
+   "paper": 12.4,
+   "ok": true
+  },
+  {
+   "check": "run_pub.log SPEAK-ASR/whisper-si-exp-10-medium-all sabench",
+   "got": 2.6,
+   "paper": 2.6,
+   "ok": true
+  },
+  {
+   "check": "run_pub.log SPEAK-ASR/whisper-si-exp-10-medium-all yt_clean",
+   "got": 12.4,
+   "paper": 12.4,
+   "ok": true
+  },
+  {
+   "check": "run_pub.log SPEAK-ASR/whisper-si-exp-10-medium-all yt_noisy",
+   "got": 15.7,
+   "paper": 15.7,
+   "ok": true
+  },
+  {
+   "check": "run_pub.log SPEAK-ASR/whisper-si-exp-10-medium-all cs",
+   "got": 21.1,
+   "paper": 21.1,
+   "ok": true
+  },
+  {
+   "check": "run_pub.log SPEAK-ASR/whisper-si-exp-10-medium-all omni",
+   "got": 15.5,
+   "paper": 15.5,
+   "ok": true
+  },
+  {
+   "check": "run_pub.log kasunw/whisper-large-v3-sinhala sabench",
+   "got": 6.7,
+   "paper": 6.7,
+   "ok": true
+  },
+  {
+   "check": "run_pub.log kasunw/whisper-large-v3-sinhala yt_clean",
+   "got": 33.2,
+   "paper": 33.2,
+   "ok": true
+  },
+  {
+   "check": "run_pub.log kasunw/whisper-large-v3-sinhala yt_noisy",
+   "got": 32.9,
+   "paper": 32.9,
+   "ok": true
+  },
+  {
+   "check": "run_pub.log kasunw/whisper-large-v3-sinhala cs",
+   "got": 55.0,
+   "paper": 55.0,
+   "ok": true
+  },
+  {
+   "check": "run_pub.log kasunw/whisper-large-v3-sinhala omni",
+   "got": 21.0,
+   "paper": 21.0,
+   "ok": true
+  },
+  {
+   "check": "run_pub.log own-s12-int8-cpu sabench",
+   "got": 8.1,
+   "paper": 8.1,
+   "ok": true
+  },
+  {
+   "check": "run_pub.log own-s12-int8-cpu yt_clean",
+   "got": 16.6,
+   "paper": 16.6,
+   "ok": true
+  },
+  {
+   "check": "run_pub.log own-s12-int8-cpu yt_noisy",
+   "got": 21.1,
+   "paper": 21.1,
+   "ok": true
+  },
+  {
+   "check": "run_pub.log own-s12-int8-cpu cs",
+   "got": 8.7,
+   "paper": 8.7,
+   "ok": true
+  },
+  {
+   "check": "run_pub.log own-s12-int8-cpu omni",
+   "got": 11.1,
+   "paper": 11.1,
+   "ok": true
+  },
+  {
+   "check": "run_pub2.log SinhaSpeech/whisper-small-sinhala-run12-best sabench",
+   "got": 5.6,
+   "paper": 5.6,
+   "ok": true
+  },
+  {
+   "check": "run_pub2.log SinhaSpeech/whisper-small-sinhala-run12-best yt_clean",
+   "got": 5.9,
+   "paper": 5.9,
+   "ok": true
+  },
+  {
+   "check": "run_pub2.log SinhaSpeech/whisper-small-sinhala-run12-best yt_noisy",
+   "got": 2.8,
+   "paper": 2.8,
+   "ok": true
+  },
+  {
+   "check": "run_pub2.log SinhaSpeech/whisper-small-sinhala-run12-best cs",
+   "got": 52.8,
+   "paper": 52.8,
+   "ok": true
+  },
+  {
+   "check": "run_pub2.log SinhaSpeech/whisper-small-sinhala-run12-best omni",
+   "got": 15.9,
+   "paper": 15.9,
+   "ok": true
+  },
+  {
+   "check": "run_pub2.log heymeowcat/whisper-small-sinhala sabench",
+   "got": 3.6,
+   "paper": 3.6,
+   "ok": true
+  },
+  {
+   "check": "run_pub2.log heymeowcat/whisper-small-sinhala yt_clean",
+   "got": 37.1,
+   "paper": 37.1,
+   "ok": true
+  },
+  {
+   "check": "run_pub2.log heymeowcat/whisper-small-sinhala yt_noisy",
+   "got": 35.8,
+   "paper": 35.8,
+   "ok": true
+  },
+  {
+   "check": "run_pub2.log heymeowcat/whisper-small-sinhala cs",
+   "got": 68.2,
+   "paper": 68.2,
+   "ok": true
+  },
+  {
+   "check": "run_pub2.log heymeowcat/whisper-small-sinhala omni",
+   "got": 45.9,
+   "paper": 45.9,
+   "ok": true
+  },
+  {
+   "check": "run_pub2.log Lingalingeswaran/whisper-small-sinhala sabench",
+   "got": 9.2,
+   "paper": 9.2,
+   "ok": true
+  },
+  {
+   "check": "run_pub2.log Lingalingeswaran/whisper-small-sinhala yt_clean",
+   "got": 48.3,
+   "paper": 48.3,
+   "ok": true
+  },
+  {
+   "check": "run_pub2.log Lingalingeswaran/whisper-small-sinhala yt_noisy",
+   "got": 61.4,
+   "paper": 61.4,
+   "ok": true
+  },
+  {
+   "check": "run_pub2.log Lingalingeswaran/whisper-small-sinhala cs",
+   "got": 67.4,
+   "paper": 67.4,
+   "ok": true
+  },
+  {
+   "check": "run_pub2.log Lingalingeswaran/whisper-small-sinhala omni",
+   "got": 46.9,
+   "paper": 46.9,
+   "ok": true
+  },
+  {
+   "check": "run_pub2.log hf-audio/omniasr-ctc-1b-v2 sabench",
+   "got": 48.9,
+   "paper": 48.9,
+   "ok": true
+  },
+  {
+   "check": "run_pub2.log hf-audio/omniasr-ctc-1b-v2 yt_clean",
+   "got": 29.2,
+   "paper": 29.2,
+   "ok": true
+  },
+  {
+   "check": "run_pub2.log hf-audio/omniasr-ctc-1b-v2 yt_noisy",
+   "got": 35.1,
+   "paper": 35.1,
+   "ok": true
+  },
+  {
+   "check": "run_pub2.log hf-audio/omniasr-ctc-1b-v2 cs",
+   "got": 54.1,
+   "paper": 54.1,
+   "ok": true
+  },
+  {
+   "check": "run_pub2.log hf-audio/omniasr-ctc-1b-v2 omni",
+   "got": 9.2,
+   "paper": 9.2,
+   "ok": true
+  },
+  {
+   "check": "run_pub3.log hf-audio/omniasr-llm-300m-v2 sabench",
+   "got": 15.4,
+   "paper": 15.4,
+   "ok": true
+  },
+  {
+   "check": "run_pub3.log hf-audio/omniasr-llm-300m-v2 yt_clean",
+   "got": 31.2,
+   "paper": 31.2,
+   "ok": true
+  },
+  {
+   "check": "run_pub3.log hf-audio/omniasr-llm-300m-v2 yt_noisy",
+   "got": 33.1,
+   "paper": 33.1,
+   "ok": true
+  },
+  {
+   "check": "run_pub3.log hf-audio/omniasr-llm-300m-v2 cs",
+   "got": 67.3,
+   "paper": 67.3,
+   "ok": true
+  },
+  {
+   "check": "run_pub3.log hf-audio/omniasr-llm-300m-v2 omni",
+   "got": 8.9,
+   "paper": 8.9,
+   "ok": true
+  },
+  {
+   "check": "run_siwild.log own-t2 siwild",
+   "got": 12.6,
+   "paper": 12.6,
+   "ok": true
+  },
+  {
+   "check": "run_siwild.log own-teacher24 siwild",
+   "got": 15.5,
+   "paper": 15.5,
+   "ok": true
+  },
+  {
+   "check": "run_siwild.log hf-audio/omniasr-ctc-300m-v2 siwild",
+   "got": 23.6,
+   "paper": 23.6,
+   "ok": true
+  },
+  {
+   "check": "run_siwild.log hf-audio/omniasr-ctc-1b-v2 siwild",
+   "got": 19.9,
+   "paper": 19.9,
+   "ok": true
+  },
+  {
+   "check": "run_siwild.log hf-audio/omniasr-llm-300m-v2 siwild",
+   "got": 22.8,
+   "paper": 22.8,
+   "ok": true
+  },
+  {
+   "check": "run_siwild.log SPEAK-ASR/whisper-si-exp-10-medium-all siwild",
+   "got": 8.7,
+   "paper": 8.7,
+   "ok": true
+  },
+  {
+   "check": "run_siwild.log kasunw/whisper-large-v3-sinhala siwild",
+   "got": 23.2,
+   "paper": 23.2,
+   "ok": true
+  },
+  {
+   "check": "run_siwild.log TriLinSL/w2v-bert-2.0-sinhala-30h siwild",
+   "got": 20.5,
+   "paper": 20.5,
+   "ok": true
+  },
+  {
+   "check": "run_siwild.log SinhaSpeech/whisper-small-sinhala-run12-best siwild",
+   "got": 25.2,
+   "paper": 25.2,
+   "ok": true
+  },
+  {
+   "check": "run_siwild.log janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k siwild",
+   "got": 20.7,
+   "paper": 20.7,
+   "ok": true
+  },
+  {
+   "check": "run_siwild.log heymeowcat/whisper-small-sinhala siwild",
+   "got": 34.1,
+   "paper": 34.1,
+   "ok": true
+  },
+  {
+   "check": "run_siwild.log Lingalingeswaran/whisper-small-sinhala siwild",
+   "got": 49.4,
+   "paper": 49.4,
+   "ok": true
+  },
+  {
+   "check": "run_seeds.log own-nonoise bank",
+   "got": 7.1,
+   "paper": 7.1,
+   "ok": true
+  },
+  {
+   "check": "run_seeds.log own-nonoise svab",
+   "got": 11.6,
+   "paper": 11.6,
+   "ok": true
+  },
+  {
+   "check": "run_seeds.log own-nonoise siwild",
+   "got": 12.3,
+   "paper": 12.3,
+   "ok": true
+  },
+  {
+   "check": "run_seeds.log own-seed1 bank",
+   "got": 7.1,
+   "paper": 7.1,
+   "ok": true
+  },
+  {
+   "check": "run_seeds.log own-seed1 svab",
+   "got": 11.5,
+   "paper": 11.5,
+   "ok": true
+  },
+  {
+   "check": "run_seeds.log own-seed1 siwild",
+   "got": 12.6,
+   "paper": 12.6,
+   "ok": true
+  },
+  {
+   "check": "run_seeds.log own-seed2 bank",
+   "got": 7.2,
+   "paper": 7.2,
+   "ok": true
+  },
+  {
+   "check": "run_seeds.log own-seed2 svab",
+   "got": 11.1,
+   "paper": 11.1,
+   "ok": true
+  },
+  {
+   "check": "run_seeds.log own-seed2 siwild",
+   "got": 12.5,
+   "paper": 12.5,
+   "ok": true
+  }
+ ],
+ "V2": [
+  {
+   "check": "own-t2 siwild CER",
+   "got": 12.61,
+   "paper": 12.61,
+   "ok": true
+  },
+  {
+   "check": "own-t2 bank CER",
+   "got": 7.61,
+   "paper": 7.61,
+   "ok": true
+  },
+  {
+   "check": "own-t2 svab CER",
+   "got": 11.3,
+   "paper": 11.3,
+   "ok": true
+  },
+  {
+   "check": "own-teacher24 siwild CER",
+   "got": 15.49,
+   "paper": 15.49,
+   "ok": true
+  },
+  {
+   "check": "own-teacher24 bank CER",
+   "got": 9.95,
+   "paper": 9.95,
+   "ok": true
+  },
+  {
+   "check": "own-teacher24 svab CER",
+   "got": 14.37,
+   "paper": 14.37,
+   "ok": true
+  },
+  {
+   "check": "hf-audio/omniasr-ctc-300m-v2 siwild CER",
+   "got": 23.55,
+   "paper": 23.55,
+   "ok": true
+  },
+  {
+   "check": "hf-audio/omniasr-ctc-300m-v2 bank CER",
+   "got": 11.1,
+   "paper": 11.1,
+   "ok": true
+  },
+  {
+   "check": "hf-audio/omniasr-ctc-300m-v2 svab CER",
+   "got": 37.76,
+   "paper": 37.76,
+   "ok": true
+  },
+  {
+   "check": "hf-audio/omniasr-ctc-1b-v2 siwild CER",
+   "got": 19.85,
+   "paper": 19.85,
+   "ok": true
+  },
+  {
+   "check": "hf-audio/omniasr-ctc-1b-v2 bank CER",
+   "got": 8.85,
+   "paper": 8.85,
+   "ok": true
+  },
+  {
+   "check": "hf-audio/omniasr-ctc-1b-v2 svab CER",
+   "got": 40.95,
+   "paper": 40.95,
+   "ok": true
+  },
+  {
+   "check": "hf-audio/omniasr-llm-300m-v2 siwild CER",
+   "got": 22.87,
+   "paper": 22.87,
+   "ok": true
+  },
+  {
+   "check": "hf-audio/omniasr-llm-300m-v2 bank CER",
+   "got": 6.52,
+   "paper": 6.52,
+   "ok": true
+  },
+  {
+   "check": "hf-audio/omniasr-llm-300m-v2 svab CER",
+   "got": 43.94,
+   "paper": 43.94,
+   "ok": true
+  },
+  {
+   "check": "SPEAK-ASR/whisper-si-exp-10-medium-all siwild CER",
+   "got": 8.84,
+   "paper": 8.84,
+   "ok": true
+  },
+  {
+   "check": "SPEAK-ASR/whisper-si-exp-10-medium-all bank CER",
+   "got": 6.04,
+   "paper": 6.04,
+   "ok": true
+  },
+  {
+   "check": "SPEAK-ASR/whisper-si-exp-10-medium-all svab CER",
+   "got": 21.95,
+   "paper": 21.95,
+   "ok": true
+  },
+  {
+   "check": "kasunw/whisper-large-v3-sinhala siwild CER",
+   "got": 23.3,
+   "paper": 23.3,
+   "ok": true
+  },
+  {
+   "check": "kasunw/whisper-large-v3-sinhala bank CER",
+   "got": 7.36,
+   "paper": 7.36,
+   "ok": true
+  },
+  {
+   "check": "kasunw/whisper-large-v3-sinhala svab CER",
+   "got": 28.5,
+   "paper": 28.5,
+   "ok": true
+  },
+  {
+   "check": "TriLinSL/w2v-bert-2.0-sinhala-30h siwild CER",
+   "got": 20.67,
+   "paper": 20.67,
+   "ok": true
+  },
+  {
+   "check": "TriLinSL/w2v-bert-2.0-sinhala-30h bank CER",
+   "got": 6.04,
+   "paper": 6.04,
+   "ok": true
+  },
+  {
+   "check": "TriLinSL/w2v-bert-2.0-sinhala-30h svab CER",
+   "got": 39.68,
+   "paper": 39.68,
+   "ok": true
+  },
+  {
+   "check": "SinhaSpeech/whisper-small-sinhala-run12-best siwild CER",
+   "got": 25.28,
+   "paper": 25.28,
+   "ok": true
+  },
+  {
+   "check": "SinhaSpeech/whisper-small-sinhala-run12-best bank CER",
+   "got": 6.55,
+   "paper": 6.55,
+   "ok": true
+  },
+  {
+   "check": "SinhaSpeech/whisper-small-sinhala-run12-best svab CER",
+   "got": 37.71,
+   "paper": 37.71,
+   "ok": true
+  },
+  {
+   "check": "janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k siwild CER",
+   "got": 20.78,
+   "paper": 20.78,
+   "ok": true
+  },
+  {
+   "check": "janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k bank CER",
+   "got": 6.02,
+   "paper": 6.02,
+   "ok": true
+  },
+  {
+   "check": "janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k svab CER",
+   "got": 42.59,
+   "paper": 42.59,
+   "ok": true
+  },
+  {
+   "check": "heymeowcat/whisper-small-sinhala siwild CER",
+   "got": 34.13,
+   "paper": 34.13,
+   "ok": true
+  },
+  {
+   "check": "heymeowcat/whisper-small-sinhala bank CER",
+   "got": 6.85,
+   "paper": 6.85,
+   "ok": true
+  },
+  {
+   "check": "heymeowcat/whisper-small-sinhala svab CER",
+   "got": 41.69,
+   "paper": 41.69,
+   "ok": true
+  },
+  {
+   "check": "Lingalingeswaran/whisper-small-sinhala siwild CER",
+   "got": 49.52,
+   "paper": 49.52,
+   "ok": true
+  },
+  {
+   "check": "Lingalingeswaran/whisper-small-sinhala bank CER",
+   "got": 11.2,
+   "paper": 11.2,
+   "ok": true
+  },
+  {
+   "check": "Lingalingeswaran/whisper-small-sinhala svab CER",
+   "got": 36.9,
+   "paper": 36.9,
+   "ok": true
+  },
+  {
+   "check": "own-t2+LM siwild CER",
+   "got": 11.7,
+   "paper": 11.7,
+   "ok": true
+  },
+  {
+   "check": "own-t2+LM bank CER",
+   "got": 4.27,
+   "paper": 4.27,
+   "ok": true
+  },
+  {
+   "check": "own-t2+LM svab CER",
+   "got": 8.8,
+   "paper": 8.8,
+   "ok": true
+  },
+  {
+   "check": "TriLinSL+LM siwild CER",
+   "got": 19.57,
+   "paper": 19.57,
+   "ok": true
+  },
+  {
+   "check": "TriLinSL+LM bank CER",
+   "got": 3.67,
+   "paper": 3.67,
+   "ok": true
+  },
+  {
+   "check": "TriLinSL+LM svab CER",
+   "got": 39.35,
+   "paper": 39.35,
+   "ok": true
+  },
+  {
+   "check": "janiduchamika+LM siwild CER",
+   "got": 18.45,
+   "paper": 18.45,
+   "ok": true
+  },
+  {
+   "check": "janiduchamika+LM bank CER",
+   "got": 3.24,
+   "paper": 3.24,
+   "ok": true
+  },
+  {
+   "check": "janiduchamika+LM svab CER",
+   "got": 41.32,
+   "paper": 41.32,
+   "ok": true
+  }
+ ],
+ "V3": [
+  {
+   "check": "sinhala-stt-24|2048|warm|True RTF (billed)",
+   "got": 0.344,
+   "paper": 0.344,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|2048|warm|True $/audio-h (billed)",
+   "got": 0.033,
+   "paper": 0.033,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|2048|warm|False RTF (billed)",
+   "got": 0.339,
+   "paper": 0.339,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|2048|warm|False $/audio-h (billed)",
+   "got": 0.033,
+   "paper": 0.033,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24-x86|2048|warm|True RTF (billed)",
+   "got": 0.458,
+   "paper": 0.458,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24-x86|2048|warm|True $/audio-h (billed)",
+   "got": 0.055,
+   "paper": 0.055,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24-x86|2048|warm|False RTF (billed)",
+   "got": 0.448,
+   "paper": 0.448,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24-x86|2048|warm|False $/audio-h (billed)",
+   "got": 0.054,
+   "paper": 0.054,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|2048|warm|True RTF (billed)",
+   "got": 0.345,
+   "paper": 0.345,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|2048|warm|True $/audio-h (billed)",
+   "got": 0.033,
+   "paper": 0.033,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|2048|warm|False RTF (billed)",
+   "got": 0.334,
+   "paper": 0.334,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|2048|warm|False $/audio-h (billed)",
+   "got": 0.032,
+   "paper": 0.032,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|4096|warm|True RTF (billed)",
+   "got": 0.283,
+   "paper": 0.283,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|4096|warm|True $/audio-h (billed)",
+   "got": 0.054,
+   "paper": 0.054,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|4096|warm|False RTF (billed)",
+   "got": 0.278,
+   "paper": 0.278,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|4096|warm|False $/audio-h (billed)",
+   "got": 0.054,
+   "paper": 0.054,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24-x86|4096|warm|True RTF (billed)",
+   "got": 0.279,
+   "paper": 0.278,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24-x86|4096|warm|True $/audio-h (billed)",
+   "got": 0.067,
+   "paper": 0.067,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24-x86|4096|warm|False RTF (billed)",
+   "got": 0.267,
+   "paper": 0.267,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24-x86|4096|warm|False $/audio-h (billed)",
+   "got": 0.064,
+   "paper": 0.064,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|4096|warm|True RTF (billed)",
+   "got": 0.327,
+   "paper": 0.327,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|4096|warm|True $/audio-h (billed)",
+   "got": 0.063,
+   "paper": 0.063,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|4096|warm|False RTF (billed)",
+   "got": 0.315,
+   "paper": 0.315,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|4096|warm|False $/audio-h (billed)",
+   "got": 0.061,
+   "paper": 0.061,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|10240|warm|True RTF (billed)",
+   "got": 0.103,
+   "paper": 0.103,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|10240|warm|True $/audio-h (billed)",
+   "got": 0.049,
+   "paper": 0.049,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|10240|warm|False RTF (billed)",
+   "got": 0.098,
+   "paper": 0.098,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|10240|warm|False $/audio-h (billed)",
+   "got": 0.047,
+   "paper": 0.047,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24-x86|10240|warm|True RTF (billed)",
+   "got": 0.119,
+   "paper": 0.119,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24-x86|10240|warm|True $/audio-h (billed)",
+   "got": 0.071,
+   "paper": 0.071,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24-x86|10240|warm|False RTF (billed)",
+   "got": 0.109,
+   "paper": 0.109,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24-x86|10240|warm|False $/audio-h (billed)",
+   "got": 0.066,
+   "paper": 0.065,
+   "ok": false
+  },
+  {
+   "check": "sinhala-stt-12|10240|warm|True RTF (billed)",
+   "got": 0.075,
+   "paper": 0.075,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|10240|warm|True $/audio-h (billed)",
+   "got": 0.036,
+   "paper": 0.036,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|10240|warm|False RTF (billed)",
+   "got": 0.068,
+   "paper": 0.068,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|10240|warm|False $/audio-h (billed)",
+   "got": 0.033,
+   "paper": 0.033,
+   "ok": true
+  },
+  {
+   "check": "speak-asr-baseline|2048|warm|False RTF (billed)",
+   "got": 4.606,
+   "paper": 4.606,
+   "ok": true
+  },
+  {
+   "check": "speak-asr-baseline|2048|warm|False $/audio-h (billed)",
+   "got": 0.442,
+   "paper": 0.442,
+   "ok": true
+  },
+  {
+   "check": "speak-asr-baseline|4096|warm|False RTF (billed)",
+   "got": 2.59,
+   "paper": 2.59,
+   "ok": true
+  },
+  {
+   "check": "speak-asr-baseline|4096|warm|False $/audio-h (billed)",
+   "got": 0.497,
+   "paper": 0.497,
+   "ok": true
+  },
+  {
+   "check": "speak-asr-baseline|10240|warm|False RTF (billed)",
+   "got": 1.41,
+   "paper": 1.41,
+   "ok": true
+  },
+  {
+   "check": "speak-asr-baseline|10240|warm|False $/audio-h (billed)",
+   "got": 0.677,
+   "paper": 0.677,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|2048|warm|True|t1s1 RTF (billed)",
+   "got": 0.335,
+   "paper": 0.335,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|2048|warm|True|t1s1 $/audio-h (billed)",
+   "got": 0.032,
+   "paper": 0.032,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|2048|warm|False|t1s1 RTF (billed)",
+   "got": 0.331,
+   "paper": 0.331,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|2048|warm|False|t1s1 $/audio-h (billed)",
+   "got": 0.032,
+   "paper": 0.032,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|2048|warm|True|t0s0 RTF (billed)",
+   "got": 0.37,
+   "paper": 0.37,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|2048|warm|True|t0s0 $/audio-h (billed)",
+   "got": 0.036,
+   "paper": 0.036,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|2048|warm|False|t0s0 RTF (billed)",
+   "got": 0.36,
+   "paper": 0.36,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|2048|warm|False|t0s0 $/audio-h (billed)",
+   "got": 0.035,
+   "paper": 0.035,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|2048|warm|True|t1s0 RTF (billed)",
+   "got": 0.335,
+   "paper": 0.335,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|2048|warm|True|t1s0 $/audio-h (billed)",
+   "got": 0.032,
+   "paper": 0.032,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|2048|warm|False|t1s0 RTF (billed)",
+   "got": 0.33,
+   "paper": 0.33,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|2048|warm|False|t1s0 $/audio-h (billed)",
+   "got": 0.032,
+   "paper": 0.032,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|4096|warm|True|t2s1 RTF (billed)",
+   "got": 0.18,
+   "paper": 0.18,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|4096|warm|True|t2s1 $/audio-h (billed)",
+   "got": 0.035,
+   "paper": 0.035,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|4096|warm|False|t2s1 RTF (billed)",
+   "got": 0.178,
+   "paper": 0.178,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|4096|warm|False|t2s1 $/audio-h (billed)",
+   "got": 0.034,
+   "paper": 0.034,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|4096|warm|True|t0s0 RTF (billed)",
+   "got": 0.285,
+   "paper": 0.285,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|4096|warm|True|t0s0 $/audio-h (billed)",
+   "got": 0.055,
+   "paper": 0.055,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|4096|warm|False|t0s0 RTF (billed)",
+   "got": 0.28,
+   "paper": 0.28,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|4096|warm|False|t0s0 $/audio-h (billed)",
+   "got": 0.054,
+   "paper": 0.054,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|4096|warm|True|t2s0 RTF (billed)",
+   "got": 0.155,
+   "paper": 0.155,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|4096|warm|True|t2s0 $/audio-h (billed)",
+   "got": 0.03,
+   "paper": 0.03,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|4096|warm|False|t2s0 RTF (billed)",
+   "got": 0.152,
+   "paper": 0.152,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|4096|warm|False|t2s0 $/audio-h (billed)",
+   "got": 0.029,
+   "paper": 0.029,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|10240|warm|True|t5s1 RTF (billed)",
+   "got": 0.087,
+   "paper": 0.087,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|10240|warm|True|t5s1 $/audio-h (billed)",
+   "got": 0.042,
+   "paper": 0.042,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|10240|warm|False|t5s1 RTF (billed)",
+   "got": 0.08,
+   "paper": 0.08,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|10240|warm|False|t5s1 $/audio-h (billed)",
+   "got": 0.038,
+   "paper": 0.038,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|10240|warm|True|t0s0 RTF (billed)",
+   "got": 0.102,
+   "paper": 0.102,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|10240|warm|True|t0s0 $/audio-h (billed)",
+   "got": 0.049,
+   "paper": 0.049,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|10240|warm|False|t0s0 RTF (billed)",
+   "got": 0.098,
+   "paper": 0.098,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|10240|warm|False|t0s0 $/audio-h (billed)",
+   "got": 0.047,
+   "paper": 0.047,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|10240|warm|True|t5s0 RTF (billed)",
+   "got": 0.084,
+   "paper": 0.084,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|10240|warm|True|t5s0 $/audio-h (billed)",
+   "got": 0.04,
+   "paper": 0.04,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|10240|warm|False|t5s0 RTF (billed)",
+   "got": 0.079,
+   "paper": 0.079,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-24|10240|warm|False|t5s0 $/audio-h (billed)",
+   "got": 0.038,
+   "paper": 0.038,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|2048|warm|True|t1s1 RTF (billed)",
+   "got": 0.241,
+   "paper": 0.24,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|2048|warm|True|t1s1 $/audio-h (billed)",
+   "got": 0.023,
+   "paper": 0.023,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|2048|warm|False|t1s1 RTF (billed)",
+   "got": 0.233,
+   "paper": 0.233,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|2048|warm|False|t1s1 $/audio-h (billed)",
+   "got": 0.022,
+   "paper": 0.022,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|2048|warm|True|t0s0 RTF (billed)",
+   "got": 0.449,
+   "paper": 0.449,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|2048|warm|True|t0s0 $/audio-h (billed)",
+   "got": 0.043,
+   "paper": 0.043,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|2048|warm|False|t0s0 RTF (billed)",
+   "got": 0.436,
+   "paper": 0.436,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|2048|warm|False|t0s0 $/audio-h (billed)",
+   "got": 0.042,
+   "paper": 0.042,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|2048|warm|True|t1s0 RTF (billed)",
+   "got": 0.257,
+   "paper": 0.257,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|2048|warm|True|t1s0 $/audio-h (billed)",
+   "got": 0.025,
+   "paper": 0.025,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|2048|warm|False|t1s0 RTF (billed)",
+   "got": 0.247,
+   "paper": 0.247,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|2048|warm|False|t1s0 $/audio-h (billed)",
+   "got": 0.024,
+   "paper": 0.024,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|4096|warm|True|t2s1 RTF (billed)",
+   "got": 0.13,
+   "paper": 0.13,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|4096|warm|True|t2s1 $/audio-h (billed)",
+   "got": 0.025,
+   "paper": 0.025,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|4096|warm|False|t2s1 RTF (billed)",
+   "got": 0.124,
+   "paper": 0.124,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|4096|warm|False|t2s1 $/audio-h (billed)",
+   "got": 0.024,
+   "paper": 0.024,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|4096|warm|True|t0s0 RTF (billed)",
+   "got": 0.206,
+   "paper": 0.206,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|4096|warm|True|t0s0 $/audio-h (billed)",
+   "got": 0.04,
+   "paper": 0.04,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|4096|warm|False|t0s0 RTF (billed)",
+   "got": 0.199,
+   "paper": 0.199,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|4096|warm|False|t0s0 $/audio-h (billed)",
+   "got": 0.038,
+   "paper": 0.038,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|4096|warm|True|t2s0 RTF (billed)",
+   "got": 0.127,
+   "paper": 0.127,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|4096|warm|True|t2s0 $/audio-h (billed)",
+   "got": 0.025,
+   "paper": 0.025,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|4096|warm|False|t2s0 RTF (billed)",
+   "got": 0.119,
+   "paper": 0.119,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|4096|warm|False|t2s0 $/audio-h (billed)",
+   "got": 0.023,
+   "paper": 0.023,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|10240|warm|True|t5s1 RTF (billed)",
+   "got": 0.068,
+   "paper": 0.068,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|10240|warm|True|t5s1 $/audio-h (billed)",
+   "got": 0.033,
+   "paper": 0.033,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|10240|warm|False|t5s1 RTF (billed)",
+   "got": 0.057,
+   "paper": 0.057,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|10240|warm|False|t5s1 $/audio-h (billed)",
+   "got": 0.027,
+   "paper": 0.027,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|10240|warm|True|t0s0 RTF (billed)",
+   "got": 0.075,
+   "paper": 0.075,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|10240|warm|True|t0s0 $/audio-h (billed)",
+   "got": 0.036,
+   "paper": 0.036,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|10240|warm|False|t0s0 RTF (billed)",
+   "got": 0.069,
+   "paper": 0.069,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|10240|warm|False|t0s0 $/audio-h (billed)",
+   "got": 0.033,
+   "paper": 0.033,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|10240|warm|True|t5s0 RTF (billed)",
+   "got": 0.068,
+   "paper": 0.068,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|10240|warm|True|t5s0 $/audio-h (billed)",
+   "got": 0.033,
+   "paper": 0.033,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|10240|warm|False|t5s0 RTF (billed)",
+   "got": 0.059,
+   "paper": 0.059,
+   "ok": true
+  },
+  {
+   "check": "sinhala-stt-12|10240|warm|False|t5s0 $/audio-h (billed)",
+   "got": 0.028,
+   "paper": 0.028,
+   "ok": true
+  },
+  {
+   "check": "speak-asr-baseline|2048|warm|False|t1s1 RTF (billed)",
+   "got": 4.587,
+   "paper": 4.587,
+   "ok": true
+  },
+  {
+   "check": "speak-asr-baseline|2048|warm|False|t1s1 $/audio-h (billed)",
+   "got": 0.44,
+   "paper": 0.44,
+   "ok": true
+  },
+  {
+   "check": "speak-asr-baseline|4096|warm|False|t2s1 RTF (billed)",
+   "got": 2.416,
+   "paper": 2.415,
+   "ok": true
+  },
+  {
+   "check": "speak-asr-baseline|4096|warm|False|t2s1 $/audio-h (billed)",
+   "got": 0.464,
+   "paper": 0.464,
+   "ok": true
+  },
+  {
+   "check": "speak-asr-baseline|10240|warm|False|t5s1 RTF (billed)",
+   "got": 3.461,
+   "paper": 3.461,
+   "ok": true
+  },
+  {
+   "check": "speak-asr-baseline|10240|warm|False|t5s1 $/audio-h (billed)",
+   "got": 1.662,
+   "paper": 1.662,
+   "ok": true
+  }
+ ],
+ "V4": [
+  {
+   "check": "own-t2 GPU RTF",
+   "got": 0.0027,
+   "sd": 0.0,
+   "gpu": "NVIDIA RTX A4000",
+   "ok": true
+  },
+  {
+   "check": "hf-audio/omniasr-ctc-300m-v2 GPU RTF",
+   "got": 0.0028,
+   "sd": 0.0,
+   "gpu": "NVIDIA RTX A4000",
+   "ok": true
+  },
+  {
+   "check": "janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k GPU RTF",
+   "got": 0.0028,
+   "sd": 0.0,
+   "gpu": "NVIDIA RTX A4000",
+   "ok": true
+  },
+  {
+   "check": "TriLinSL/w2v-bert-2.0-sinhala-30h GPU RTF",
+   "got": 0.0235,
+   "sd": 0.0013,
+   "gpu": "NVIDIA RTX A4000",
+   "ok": true
+  },
+  {
+   "check": "SPEAK-ASR/whisper-si-exp-10-medium-all GPU RTF",
+   "got": 0.2228,
+   "sd": 0.004,
+   "gpu": "NVIDIA RTX A4000",
+   "ok": true
+  },
+  {
+   "check": "kasunw/whisper-large-v3-sinhala GPU RTF",
+   "got": 0.3337,
+   "sd": 0.0163,
+   "gpu": "NVIDIA RTX A4000",
+   "ok": true
+  }
+ ],
+ "V5": [
+  {
+   "check": "stage-1 hours (sum of sources)",
+   "got": 204.4,
+   "paper": 204.0,
+   "ok": true
+  },
+  {
+   "check": "stage-2 hours (sum of sources)",
+   "got": 144.2,
+   "paper": 144.0,
+   "ok": true
+  },
+  {
+   "check": "stage-2 updates",
+   "got": 20000,
+   "paper": 20000,
+   "ok": true
+  },
+  {
+   "check": "stage-2 slr hours",
+   "got": 80.0,
+   "paper": 80.0,
+   "ok": true
+  },
+  {
+   "check": "stage-2 parl hours",
+   "got": 33.2,
+   "paper": 33.2,
+   "ok": true
+  },
+  {
+   "check": "stage-2 pod hours",
+   "got": 3.4,
+   "paper": 3.4,
+   "ok": true
+  },
+  {
+   "check": "stage-2 yodas hours",
+   "got": 0.1,
+   "paper": 0.1,
+   "ok": true
+  },
+  {
+   "check": "stage-1 slr hours",
+   "got": 176.9,
+   "paper": 176.9,
+   "ok": true
+  },
+  {
+   "check": "stage-1 yt hours",
+   "got": 7.2,
+   "paper": 7.2,
+   "ok": true
+  },
+  {
+   "check": "stage-1 omni hours",
+   "got": 7.4,
+   "paper": 7.4,
+   "ok": true
+  },
+  {
+   "check": "stage-1 cs hours",
+   "got": 1.2,
+   "paper": 1.2,
+   "ok": true
+  },
+  {
+   "check": "stage-1 biz hours",
+   "got": 1.6,
+   "paper": 1.6,
+   "ok": true
+  },
+  {
+   "check": "stage-1 en hours",
+   "got": 10.1,
+   "paper": 10.1,
+   "ok": true
+  }
+ ],
+ "V7": [
+  {
+   "check": "SiWild candidates",
+   "got": 130,
+   "paper": 130,
+   "ok": true
+  },
+  {
+   "check": "SiWild kept",
+   "got": 82,
+   "paper": 82,
+   "ok": true
+  },
+  {
+   "check": "pass-1 accepted",
+   "got": 3,
+   "paper": 3,
+   "ok": true
+  },
+  {
+   "check": "pass-1 corrected",
+   "got": 79,
+   "paper": 79,
+   "ok": true
+  },
+  {
+   "check": "pass-1 rejected",
+   "got": 48,
+   "paper": 48,
+   "ok": true
+  },
+  {
+   "check": "clip min s",
+   "got": 5.4,
+   "paper": 5.4,
+   "ok": true
+  },
+  {
+   "check": "clip max s",
+   "got": 15.4,
+   "paper": 15.4,
+   "ok": true
+  },
+  {
+   "check": "clip mean s",
+   "got": 10.4,
+   "paper": 10.4,
+   "ok": true
+  },
+  {
+   "check": "SiWild minutes",
+   "got": 14.2,
+   "paper": 14.2,
+   "ok": true
+  },
+  {
+   "check": "SiWild videos",
+   "got": 7,
+   "paper": 7,
+   "ok": true
+  },
+  {
+   "check": "SiWild words (pass 2)",
+   "got": 1690,
+   "paper": 1690,
+   "ok": true
+  },
+  {
+   "check": "clips with English",
+   "got": 34,
+   "paper": 34,
+   "ok": true
+  },
+  {
+   "check": "English tokens",
+   "got": 118,
+   "paper": 118,
+   "ok": true
+  },
+  {
+   "check": "CC BY clips (audio released)",
+   "got": 65,
+   "paper": 65,
+   "ok": true
+  },
+  {
+   "check": "standard-licence clips",
+   "got": 17,
+   "paper": 17,
+   "ok": true
+  },
+  {
+   "check": "YouTube test clips from shared videos",
+   "got": 400,
+   "paper": 400,
+   "ok": true
+  },
+  {
+   "check": "YouTube test clips",
+   "got": 405,
+   "paper": 405,
+   "ok": true
+  },
+  {
+   "check": "SA-B utterances",
+   "got": 9292,
+   "paper": 9292,
+   "ok": true
+  },
+  {
+   "check": "SA-B in SPEAK-ASR train split",
+   "got": 7473,
+   "paper": 7473,
+   "ok": true
+  },
+  {
+   "check": "SA-B exact lines in LM corpus",
+   "got": 283,
+   "paper": 283,
+   "ok": true
+  },
+  {
+   "check": "SA-B sharing a 5-gram",
+   "got": 1308,
+   "paper": 1308,
+   "ok": true
+  },
+  {
+   "check": "output symbols",
+   "got": 118,
+   "paper": 118,
+   "ok": true
+  },
+  {
+   "check": "Sinhala letters/signs in U+0D82-U+0DF3",
+   "got": 79,
+   "paper": 79,
+   "ok": true
+  },
+  {
+   "check": "12-layer params M (training log)",
+   "got": 164.4,
+   "paper": 164.4,
+   "ok": true
+  },
+  {
+   "check": "24-layer params M",
+   "got": 315.6,
+   "paper": 315.6,
+   "ok": true
+  },
+  {
+   "check": "stage-2 best checkpoint step",
+   "got": 19000,
+   "paper": 19000,
+   "ok": true
+  }
+ ],
+ "fails": [
+  "V3: sinhala-stt-24-x86|10240|warm|False $/audio-h (billed): got 0.066 vs 0.065"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+  "artifact_path": "review_panel_provenance.json",
+  "artifact_sha256": "9a159b6e2d5642788fad7c578b836ef4318c0f31f021e54080ec280ab732a5c5",
+  "axes": {
+    "blind_to_peer_outputs": true,
+    "fresh_context": true,
+    "human_distinct": false,
+    "model_family_distinct": false,
+    "provider_distinct": false,
+    "role_separated": true
+  },
+  "execution_topology_sha256": "faad655149495f7ff348307eebb465ceca024bf250dfd4acc4b6095841a004d7",
+  "fresh_context_scope": "within_panel_attempt_only",
+  "normalized_manifest_sha256": "b54ddb59647f789f80780b0d2cd5ce28e5d77499b61d0babf5f2cfdaa1b4e4e3",
+  "review_mode": "reviewer_full",
+  "schema_version": "review-panel-provenance-carrier/1.0",
+  "status": "valid"
+}

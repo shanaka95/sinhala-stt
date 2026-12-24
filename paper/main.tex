@@ -8,20 +8,24 @@
 \newfontfamily\sinhalafont{Sinhala Sangam MN}[Script=Sinhala,Scale=0.9]
 \newcommand{\si}[1]{{\sinhalafont #1}}
 \usepackage{graphicx}
-\usepackage{booktabs}
+\usepackage{array}\usepackage{booktabs}
 \usepackage{multirow}
 \usepackage{xcolor}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
+\usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdfauthor={Shanaka A. Samarakoon}}
 \newcommand{\tbd}[1]{\textcolor{red}{[#1]}}
 \newcommand{\siwild}{SiWild}
 % Appendix with every result table (arXiv copy). The SCSE copy sets \appendixfalse to keep the 6-page limit.
 \newif\ifappendix\appendixtrue
+\newcommand{\suppl}{\ifappendix the appendix\else the supplement\fi}
 \newcommand{\videos}{\ifappendix Table~\ref{tab:fullvideos} in the appendix\else the dataset card\fi}
 
+\DeclareRobustCommand{\tpyname}{\textnormal{\ttfamily transcribe.py}}
 \begin{document}
+\bstctlcite{bstctl}
 
 \title{Sinhala Speech Recognition Beyond Read Speech: A Verified Noisy, Code-Switched Test Set and a Compact CTC Recogniser}
 
@@ -44,11 +48,13 @@ Sinhala, speech recognition, code-switching, noise robustness, benchmark, low-re
 
 \ifappendix
 \clearpage\onecolumn
+\renewcommand{\floatpagefraction}{.8}\renewcommand{\topfraction}{.95}\renewcommand{\textfraction}{.05}\setcounter{totalnumber}{5}\setcounter{topnumber}{4}\makeatletter\setlength{\@fptop}{0pt}\makeatother
 \appendices
 \section{Full results}\label{app:full}
-Every table below is generated from the released per-clip outputs by \texttt{eval/analyze.py} and \texttt{eval/make\_tables.py}; nothing is typed by hand.\suppressfloats[t]   % keep the heading above the first table
+Every table below is generated from the released per-clip outputs by \texttt{eval/analyze.py} and \texttt{eval/make\_tables.py}; nothing is typed by hand.
 \input{tables/full_main}
 \input{tables/full_ablation}
+\input{tables/full_holm}
 \input{tables/full_curve}
 \input{tables/cs}
 \IfFileExists{tables/full_pub.tex}{\input{tables/full_pub}}{}

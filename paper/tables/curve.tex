@@ -1,5 +1,5 @@
 \begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{2.4pt}
-\caption{Held-out noise: CER \% with MUSAN noise, music or 3--6-speaker babble that no system trained on, at the SNR (dB) shown; mean of three noise draws (largest s.d. 4.2). Best per column in bold. All 12 conditions with s.d.\ are in the supplement.}\label{tab:curve}
+\caption{CER \% with held-out MUSAN files of noise types used in stage-2 training (N0, M0: noise, music at 0\,dB; B5, B0: babble at 5, 0\,dB), mean of three draws (s.d.\ $\le$4.2). Only these systems and the variants in Table~\ref{tab:fullcurve} were run under noise; bold: best; all conditions in \suppl.}\label{tab:curve}
 \resizebox{\columnwidth}{!}{\begin{tabular}{l ccccc cc}\toprule & \multicolumn{5}{c}{Bank (read)} & \multicolumn{2}{c}{SVAB (code-sw.)} \\ \cmidrule(lr){2-6}\cmidrule(lr){7-8}
 System & clean & N0 & M0 & B5 & B0 & clean & B0 \\ \midrule
 Ours + word model & 4.3 & 10.4 & 14.1 & \textbf{11.9} & \textbf{32.1} & \textbf{8.8} & 43.3 \\

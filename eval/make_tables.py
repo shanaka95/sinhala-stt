@@ -35,9 +35,9 @@ rows = [m for _, g in GROUPS for m in g if m in M]
 cols = {x: [M[m][x][0] for m in rows] for x in ("siwild", "bank", "svab")}
 kc = {x: [K[m][x] for m in rows if m in K] for x in ("siwild", "svab")}
 B = {x: best(c) for x, c in cols.items()}; BK = {x: best(c) for x, c in kc.items()}
-L = ["\\begin{table*}[t]\\centering\\footnotesize\\setlength{\\tabcolsep}{4pt}",
+L = ["\\begin{table*}[!ht]\\centering\\footnotesize\\setlength{\\tabcolsep}{4pt}",
      "\\caption{Main results: CER \\% (WER \\% in brackets), pooled over clips; lower is better. \\emph{Script-blind} CER maps both texts to a consonant skeleton, so an English word written in Sinhala letters counts as correct. \\emph{EN recall}: share of the reference's English words that the hypothesis spells identically in Latin script (" +
-     ", ".join(f"{LN[x]} words in {'\\siwild' if x == 'siwild' else 'SVAB'}" for x in ("siwild", "svab") if x in LN) + "). Best value per column in bold. \\siwild{} references: " + S.get("siwild_refs", "first pass") + ".}\\label{tab:fullmain}",
+     ", ".join(f"{LN[x]} words in {'\\siwild' if x == 'siwild' else 'SVAB'}" for x in ("siwild", "svab") if x in LN) + "; only words of two or more Latin letters count, against " + S["siwild_stats"]["en_tokens"] + " Latin tokens in \\siwild). Best CER per column in bold. \\siwild{} references: " + S.get("siwild_refs", "first pass") + ".}\\label{tab:fullmain}",
      "\\begin{tabular}{lr ccc cc cc}\\toprule",
      " & & \\multicolumn{3}{c}{CER (WER)} & \\multicolumn{2}{c}{Script-blind CER} & \\multicolumn{2}{c}{EN recall} \\\\ \\cmidrule(lr){3-5}\\cmidrule(lr){6-7}\\cmidrule(lr){8-9}",
      "System & Params (M) & \\siwild{} (noisy) & Bank (clean) & SVAB (code-sw.) & \\siwild & SVAB & \\siwild & SVAB \\\\ \\midrule"]
@@ -72,7 +72,7 @@ for k, lab in LAB.items():
     for x in ("siwild", "bank", "svab"):
         if x not in AB[k]: cells.append("--"); continue
         d, lo, hi, p = AB[k][x]; sig = "$^\\ast$" if lo > 0 or hi < 0 else ""
-        cells.append(f"${d:+.1f}${sig} \\scriptsize[{lo:+.1f}, {hi:+.1f}]")
+        cells.append(f"${d:+.1f}${sig} \\scriptsize[${lo:+.1f}$, ${hi:+.1f}$]")
     L.append(f"{lab} & " + " & ".join(cells) + " \\\\")
 if "seeds" in S:
     G, GL = S["seeds"]["greedy"], S["seeds"]["lm"]
@@ -87,7 +87,7 @@ open(f"{T}/full_ablation.tex", "w").write("\n".join(L) + "\n")
 C = S.get("curve", {})
 if C:
     conds = [(k, s) for k in ("noise", "music", "babble") for s in (20, 10, 5, 0)]
-    L = ["\\begin{table*}[t]\\centering\\scriptsize\\setlength{\\tabcolsep}{2.6pt}",
+    L = ["\\begin{table*}[t]\\centering\\scriptsize\\setlength{\\tabcolsep}{2pt}",
          "\\caption{Held-out noise: bank (clean read speech, 100 clips) and SVAB (code-switched, 56 clips) mixed with MUSAN noise, music or 3--6-speaker babble that no system was trained on, at each SNR. CER \\%, mean $\\pm$ s.d. over three independent noise draws (different noise files and offsets). Best mean per column in bold.}\\label{tab:fullcurve}",
          "\\begin{tabular}{l c" + "c" * 12 + "}\\toprule",
          " & & \\multicolumn{4}{c}{Noise (dB SNR)} & \\multicolumn{4}{c}{Music (dB SNR)} & \\multicolumn{4}{c}{Babble (dB SNR)} \\\\ \\cmidrule(lr){3-6}\\cmidrule(lr){7-10}\\cmidrule(lr){11-14}",
@@ -100,7 +100,7 @@ if C:
         bcl = min(M[m][part][0] for m in sysl if m in M)
         for m in sysl:
             import statistics as st
-            cells = [bold(mean(C[m][f"{part}:{k}{s}"]), bc[(k, s)], f"{mean(C[m][f'{part}:{k}{s}']):.1f}") + f"{{\\tiny$\\pm${st.stdev(C[m][f'{part}:{k}{s}']):.1f}}}" for k, s in conds]
+            cells = [bold(mean(C[m][f"{part}:{k}{s}"]), bc[(k, s)], f"{mean(C[m][f'{part}:{k}{s}']):.1f}") + f"{{\\scriptsize$\\pm${st.stdev(C[m][f'{part}:{k}{s}']):.1f}}}" for k, s in conds]
             cl = bold(M[m][part][0], bcl, f"{M[m][part][0]:.1f}") if m in M else "--"
             L.append(f"{FULLNAME.get(m, NAME.get(m, m))} & {cl} & " + " & ".join(cells) + " \\\\")
     L += ["\\bottomrule\\end{tabular}\\end{table*}"]
@@ -118,7 +118,7 @@ sysv = ["own-t2+LM", "SPEAK-ASR/whisper-si-exp-10-medium-all", "janiduchamika+LM
 L = ["\\begin{table*}[t]\\centering\\footnotesize\\setlength{\\tabcolsep}{3.5pt}",
      "\\caption{\\siwild{} sources. Candidates: clips cut automatically; kept: clips with intelligible speech after pass 1. Latin: kept clips whose transcript contains English words. Last four columns: CER \\% per video for ours with the word model, SPEAK-ASR Whisper-medium, janiduchamika XLS-R with our word model, and the base omniASR-CTC-300M. Licence CC-BY = Creative Commons Attribution; std = standard YouTube licence (audio not redistributed).}\\label{tab:fullvideos}",
      "\\begin{tabular}{llllrrrr cccc}\\toprule",
-     "Video ID & Channel (genre) & Licence & Uploaded & Cand. & Kept & Latin & Min. & Ours+LM & SPEAK & janidu+LM & Base \\\\ \\midrule"]
+     "Video ID & Channel (genre) & Licence & Uploaded & Cand. & Kept & Latin & Min. & Ours+WM & SPEAK & janidu+WM & Base \\\\ \\midrule"]
 GEN = {"-d9z76I6THI": "travel vlog", "1lDUfJzR1Fg": "tech vlog", "7-W6OEWwie0": "TV news", "CuM9s0HUQpI": "party vlog", "Jm2v8CZAuqQ": "career talk",
        "KQwXSUpf-JM": "travel vlog", "Y9wLKbgyP8A": "city walk", "kbQncWnWuQQ": "travel talk", "nLuGlJmsGS0": "personal vlog"}
 EMPTY = [v for v in info if not kept[v]]   # candidate videos that gave no usable clip: not listed, counted in the totals
@@ -146,15 +146,15 @@ SETROWS = [
     ("\\siwild{} (ours)", "siwild", "real noise, vlogs/news, code-switched", "none: no source video in any training list we could check"),
     ("Bank \\cite{hf_bank}", "bank", "clean read, one speaker, banking", "none known (training data of baselines undisclosed)"),
     ("SVAB \\cite{hf_svab}", "svab", "synthetic TTS, voice-agent commands, code-switched", "none known"),
-    ("SinhalaASR-Bench \\cite{hf_sabench}", "sabench", "read OpenSLR-52 utterances", f"all {sab['bench_speakers']} speakers excluded from ours; {ids['train']} of {ids['bench_ids']} utterances in SPEAK-ASR's OpenSLR \\emph{{train}} split; janiduchamika, kasunw and SinhaSpeech name OpenSLR-52 as training data, heymeowcat SinhalaASR-Bench itself"),
+    ("SinhalaASR-Bench \\cite{hf_sabench}", "sabench", "read OpenSLR-52 utterances", f"all {sab['bench_speakers']} speakers excluded from ours; {ids['train']:,} of {ids['bench_ids']:,} utterances in SPEAK-ASR's OpenSLR \\emph{{train}} split; janiduchamika, kasunw and SinhaSpeech name OpenSLR-52 as training data, heymeowcat SinhalaASR-Bench itself"),
     ("SPEAK-ASR YouTube test \\cite{hf_speakyt}", "yt", "YouTube talk", f"{yt['test_rows_from_shared_videos']} of {yt['test_rows']} clips come from {yt['videos_also_in_train']} videos that also appear in its train split, which ours and SPEAK-ASR trained on; Qwen3 trained on both splits, re-split by channel; SinhaSpeech's training set is private"),
     ("Code-switched test \\cite{hf_cs}", "cs", "read, code-switched", "test speakers 04--06 disjoint from train speakers 01--03"),
     ("Omnilingual test \\cite{omniasr2025}", "omni", "mixed, crowd-sourced", "its train split is in our training data and in Omnilingual ASR's"),
 ]
 n["yt"] = n["yt_clean"] + n["yt_noisy"]; h["yt"] = h["yt_clean"] + h["yt_noisy"]
 L = ["\\begin{table*}[t]\\centering\\footnotesize\\setlength{\\tabcolsep}{4pt}",
-     "\\caption{Test sets and known overlap with training data. LM: clips whose reference shares a five-word run with our word-model corpus (none occurs verbatim except " + (f"{ov['sabench']['exact']}" if 'sabench' in ov and 'exact' in ov['sabench'] else "--") + " SinhalaASR-Bench sentences). The noise curve adds " + f"{len(curve):,}" + " clips (bank and SVAB $\\times$ 3 noise types $\\times$ 4 SNRs $\\times$ 3 draws).}\\label{tab:fullsets}",
-     "\\begin{tabular}{l r r p{4.2cm} r p{6.2cm}}\\toprule Set & Clips & Hours & Speech & LM & Overlap with training data \\\\ \\midrule"]
+     "\\caption{Test sets and known overlap with training data. WM: clips whose reference shares a five-word run with our word-model corpus (none occurs verbatim except " + (f"{ov['sabench']['exact']}" if 'sabench' in ov and 'exact' in ov['sabench'] else "--") + " SinhalaASR-Bench sentences). The noise curve adds " + f"{len(curve):,}" + " clips (bank and SVAB $\\times$ 3 noise types $\\times$ 4 SNRs $\\times$ 3 draws).}\\label{tab:fullsets}",
+     "\\begin{tabular}{l r r >{\\raggedright\\arraybackslash}p{4.2cm} r >{\\raggedright\\arraybackslash}p{6.2cm}}\\toprule Set & Clips & Hours & Speech & WM & Overlap with training data \\\\ \\midrule"]
 for lab, x, kind, note in SETROWS:
     L.append(f"{lab} & {n[x]:,} & {h[x]:.2f} & {kind} & {lmo(x) if x != 'yt' else (str(ov['yt_clean']['gram'] + ov['yt_noisy']['gram']) if 'yt_clean' in ov else '--')} & {note} \\\\")
 L += ["\\bottomrule\\end{tabular}\\end{table*}"]
@@ -202,7 +202,7 @@ if os.path.isdir(SP):
     ORD = ["Ours", "SPEAK-ASR", "kasunw", "Qwen3", "janiduchamika", "TriLinSL", "omniASR-CTC-300M", "omniASR-CTC-1B"]
     rowsS.sort(key=lambda r: (next((k for k, o in enumerate(ORD) if r[0].startswith(o)), 99), r[1], r[2]))
     L = ["\\begin{table}[t]\\centering\\footnotesize\\setlength{\\tabcolsep}{3pt}",
-         "\\caption{Speed on the 82 \\siwild{} clips (14.2\\,min) on otherwise idle hardware: real-time factor (processing time / audio duration; lower is faster), mean $\\pm$ s.d. over $n$ full passes, and the \\siwild{} CER of the same run, which checks that each build transcribes as in the main results. One clip at a time after a warm-up clip; audio loading excluded. Ours: the released \\texttt{transcribe.py}, decoding included. Apple M3: 8 cores, 24\\,GB. Whisper models decode greedily with up to 440 new tokens; the CTranslate2 runs raise its decoding limit, which otherwise stops Sinhala outputs at 224 tokens.}\\label{tab:fullspeed}",
+         "\\caption{Speed on the 82 \\siwild{} clips (14.2\\,min) on otherwise idle hardware: real-time factor (processing time / audio duration; lower is faster), mean $\\pm$ s.d. over $n$ full passes, and the \\siwild{} CER of the same run, which checks that each build transcribes as in the main results. One clip at a time after a warm-up clip; audio loading excluded. Ours: the released \\protect\\tpyname, decoding included. Apple M3: 8 cores, 24\\,GB. Whisper models decode greedily with up to 440 new tokens; the CTranslate2 runs raise its decoding limit, which otherwise stops Sinhala outputs at 224 tokens.}\\label{tab:fullspeed}",
          "\\begin{tabular}{llccc}\\toprule System & Hardware, runtime & RTF & $n$ & CER \\\\ \\midrule"]
     for nmS, hw, mu, sd, k, c in rowsS:
         L.append(f"{nmS} & {hw} & {mu:.3f}" + (f" $\\pm$ {sd:.3f}" if sd is not None else "") + f" & {k} & " + (f"{c:.1f}" if c is not None else "--") + " \\\\")
@@ -224,7 +224,7 @@ for fn, label, lm in LFN:
             if w: lrows.append((fn, label, mem, w, c, pin))
 if lrows:
     sd = lambda w: f" $\\pm$ {w['rtf_sd']:.3f}" if w.get("rtf_sd") else ""
-    L = ["\\begin{table*}[t]\\centering\\footnotesize\\setlength{\\tabcolsep}{2.5pt}",
+    L = ["\\begin{table*}[t]\\centering\\footnotesize\\setlength{\\tabcolsep}{1.9pt}",
          "\\caption{AWS Lambda (ap-south-1), container image, one 16\\,kHz WAV clip per request, the 82 \\siwild{} clips. Warm: Lambda-billed duration per clip, RTF = summed duration / summed audio over all passes ($\\pm$ s.d. between passes; each pass is one Lambda environment), threads: runtime default (one per visible core) or pinned to the vCPU quota (1 per 1,769\\,MB; ours also without spin-waiting), cost = RTF $\\times$ memory $\\times$ the GB-second price (Arm \\$0.0000133334, x86 \\$0.0000166667) plus \\$0.20 per million requests at one request per 10\\,s of audio. Round trip: measured from a client in Germany, so it includes about 1.2\\,s of network. Cold: first request after a configuration change, round trip, median and maximum of 5 (the maximum is usually the first start after the image was deployed). CER on \\siwild{} of the texts Lambda returned. vCPU as reported by the runtime. Pinned at 10\\,GB, one pass in five for each of our models ran about twice as slow from its first to its last clip; each pass is one Lambda environment, so we attribute it to the host and keep it in the mean. Pinning SPEAK-ASR to 5 threads at 10\\,GB slowed every pass, so its default is used there." + (f" Burst: {LS['sinhala-stt-24|4096|burst-cold']['n']} simultaneous requests to the 4\\,GB 24-layer function all started cold (median round trip {LS['sinhala-stt-24|4096|burst-cold']['rtt_med']/1000:.1f}\\,s, maximum {LS['sinhala-stt-24|4096|burst-cold']['rtt_max']/1000:.1f}\\,s)." if 'sinhala-stt-24|4096|burst-cold' in LS else "") + "}\\label{tab:fulllambda}",
          "\\begin{tabular}{lrccccccccc}\\toprule Function & MB & vCPU & threads & passes & RTF & median / p90 s & round trip s & \\$/audio-h & cold s (med / max) & CER \\\\ \\midrule"]
     for fn, label, mem, w, c, pin in lrows:
@@ -249,7 +249,7 @@ if lrows and os.path.isdir(SP):
             cand = [(w["rtf"], pin, w) for pin, w in ((False, LS.get(f"{fn}|{mem}|warm|{lm}")), (True, LS.get(f"{fn}|{mem}|warm|{lm}|{PIN(fn, mem)}"))) if w]
             if cand: BEST[fn, mem] = min(cand, key=lambda t: t[0])[1:]
     L = ["\\begin{table}[t]\\centering\\footnotesize\\setlength{\\tabcolsep}{3pt}",
-         "\\caption{Deployment on \\siwild: real-time factor, AWS Lambda \\$ per audio hour, median cold start (s) and CER. Lambda: Arm, int8, one clip per request, threads at each system's faster setting; SPEAK-ASR is CTranslate2 int8 there, fp32 on the M3. Full results: Tables~\\ref{tab:fullspeed},~\\ref{tab:fulllambda}.}\\label{tab:deploy}",
+         "\\caption{Deployment on \\siwild: RTF, Lambda \\$ per audio hour, median cold start (s), CER. Lambda: Arm, int8, one clip per request; SPEAK-ASR is CTranslate2 int8 there, fp32 on the M3. Details: Tables~\\ref{tab:fullspeed},~\\ref{tab:fulllambda}.}\\label{tab:deploy}",
          "\\begin{tabular}{llcccc}\\toprule System & Where & RTF & \\$/h & Cold & CER \\\\ \\midrule"]
     for nm, where, r in D:
         if r: L.append(f"{nm} & {where} & {r[2]:.3f} & -- & -- & {r[5]:.1f} \\\\")
@@ -314,8 +314,8 @@ def cell(m, x, v):
     return t + ("$^\\dagger$" if m in OVER.get(x, ()) else "$^\\ddagger$" if m in UNVER.get(x, ()) else "")
 HD = {"siwild": "\\siwild", "bank": "Bank", "svab": "SVAB", "sabench": "SA-B", "sabench_clean": "SA-B clean", "yt": "YouTube", "cs": "CS", "omni": "Omni"}
 L = ["\\begin{table*}[t]\\centering\\footnotesize\\setlength{\\tabcolsep}{4.5pt}",
-     "\\caption{CER \\% on every test set (pooled over clips; lower is better; best per column in bold). Left: sets no system is known to have trained on. Right: full public test splits; $^\\dagger$ marks a system known, or stated by its model card, to have trained on that test set's speakers and sentences (SA-B) or on other clips of the same videos (YouTube); $^\\ddagger$: training data not public, overlap likely but unverified. SA-B clean: the " +
-     f"{S['n_sabench_clean']:,}" + " SinhalaASR-Bench clips whose sentence shares no five-word run with our word-model corpus. WM: our word model. --: not run." + (f" Qwen3 on Omni: audio split at 28\\,s like every other system (whole clips, as its card runs it: {PB['qwen3-si-8bit']['omni'][0]:.1f}\\%)." if "qwen3-si-8bit" in PB and "omni" in PB["qwen3-si-8bit"] else "") + " WER and the beam-search runs are in the supplement.}\\label{tab:main}",
+     "\\caption{CER \\% pooled over clips; best per column in bold. Left: sets no system is known to have trained on. Right: full public test splits; $^\\dagger$: trained, by its card or by us, on that set's speakers and sentences (SA-B) or other clips of its videos (YouTube); $^\\ddagger$: private training data, overlap likely. SA-B clean: the " +
+     f"{S['n_sabench_clean']:,}" + " clips sharing no five-word run with our word-model corpus. WM: our word model; --: not run." + (f" Qwen3 on Omni: 28\\,s pieces like all systems (whole clips: {PB['qwen3-si-8bit']['omni'][0]:.1f}\\%)." if "qwen3-si-8bit" in PB and "omni" in PB["qwen3-si-8bit"] else "") + " WER and the beam-search runs are in \\suppl.}\\label{tab:main}",
      "\\begin{tabular}{lr ccc ccccc}\\toprule",
      " & & \\multicolumn{3}{c}{Independent} & \\multicolumn{5}{c}{Public test splits} \\\\ \\cmidrule(lr){3-5}\\cmidrule(lr){6-10}",
      "System & Params (M) & " + " & ".join(HD[x] for x in ["siwild", "bank", "svab"] + PUBX) + " \\\\ \\midrule"]
@@ -325,16 +325,17 @@ L += ["\\bottomrule\\end{tabular}\\end{table*}"]
 open(f"{T}/main.tex", "w").write("\n".join(L) + "\n")
 
 # code-switching table
-CSR = [m for m in ["own-t2+LM", "own-t2", "hf-audio/omniasr-ctc-300m-v2", "SPEAK-ASR/whisper-si-exp-10-medium-all", "kasunw/whisper-large-v3-sinhala", "qwen3-si-8bit", "janiduchamika+LM", "TriLinSL+LM"] if m in K]
+CSR = [m for m in ["own-t2+LM", "own-t2", "hf-audio/omniasr-ctc-300m-v2", "hf-audio/omniasr-ctc-1b-v2", "SPEAK-ASR/whisper-si-exp-10-medium-all", "kasunw/whisper-large-v3-sinhala", "qwen3-si-8bit", "janiduchamika+LM", "TriLinSL+LM"] if m in K]
 L = ["\\begin{table}[t]\\centering\\footnotesize\\setlength{\\tabcolsep}{3pt}",
      "\\caption{Code-switching. Script-blind CER \\% counts an English word written in Sinhala letters as correct. EN recall \\%: share of the reference's English words spelled identically in Latin script (" +
-     ", ".join(f"{LN[x]} in {'\\siwild' if x == 'siwild' else 'SVAB'}" for x in ("siwild", "svab") if x in LN) + ").}\\label{tab:cs}",
-     "\\begin{tabular}{l cc cc cc}\\toprule & \\multicolumn{2}{c}{CER} & \\multicolumn{2}{c}{Script-blind} & \\multicolumn{2}{c}{EN recall} \\\\ \\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}",
-     "System & \\siwild & SVAB & \\siwild & SVAB & \\siwild & SVAB \\\\ \\midrule"]
+     ", ".join(f"{LN[x]} in {'\\siwild' if x == 'siwild' else 'SVAB'}" for x in ("siwild", "svab") if x in LN) + "; only words of two or more Latin letters count). \\siwild{} by clip: CER on the clips whose reference has no English word and on those that have one. Without the career-talk video, which holds " + f"{S['en_career_clips']}" + " of the English clips, \\siwild{} EN recall is " + f"{S['latin_nocareer']['own-t2+LM']:.0f}" + " for ours and " + f"{S['latin_nocareer']['SPEAK-ASR/whisper-si-exp-10-medium-all']:.0f}" + " for SPEAK-ASR (" + f"{S['latin_nocareer_n']}" + " words).}\\label{tab:cs}",
+     "\\begin{tabular}{l cc cc cc cc}\\toprule & \\multicolumn{2}{c}{CER} & \\multicolumn{2}{c}{\\siwild{} CER by clip} & \\multicolumn{2}{c}{Script-blind} & \\multicolumn{2}{c}{EN recall} \\\\ \\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}\\cmidrule(lr){8-9}",
+     "System & \\siwild & SVAB & " + f"no EN ({S['enssplit']['n_noen']}) & EN ({S['enssplit']['n_en']})" + " & \\siwild & SVAB & \\siwild & SVAB \\\\ \\midrule"]
 for m in CSR:
-    L.append(f"{SHORTN[m]} & " + " & ".join([f"{M[m][x][0]:.1f}" for x in ("siwild", "svab")] + [f"{K[m][x]:.1f}" for x in ("siwild", "svab")] + [f"{LA[m][x]:.0f}" if m in LA and x in LA[m] else "--" for x in ("siwild", "svab")]) + " \\\\")
+    ES = S["enssplit"]["cer"].get(m)
+    L.append(f"{SHORTN[m]} & " + " & ".join([f"{M[m][x][0]:.1f}" for x in ("siwild", "svab")] + ([f"{ES['noen']:.1f}", f"{ES['en']:.1f}"] if ES else ["--", "--"]) + [f"{K[m][x]:.1f}" for x in ("siwild", "svab")] + [f"{LA[m][x]:.0f}" if m in LA and x in LA[m] else "--" for x in ("siwild", "svab")]) + " \\\\")
 L += ["\\bottomrule\\end{tabular}\\end{table}"]
-open(f"{T}/cs.tex", "w").write(fit("\n".join(L)) + "\n")
+open(f"{T}/cs.tex", "w").write("\n".join(L) + "\n")
 
 # test sets (compact)
 SETS2 = [("\\siwild", "siwild", "none: no source video in any training list we checked"),
@@ -345,8 +346,8 @@ SETS2 = [("\\siwild", "siwild", "none: no source video in any training list we c
          ("CS \\cite{hf_cs}", "cs", "test speakers disjoint from train speakers"),
          ("Omni \\cite{omniasr2025}", "omni", "train split used by us and by Omnilingual ASR")]
 L = ["\\begin{table}[t]\\centering\\footnotesize\\setlength{\\tabcolsep}{3pt}",
-     "\\caption{Test sets and known overlap with training data. LM: clips sharing a five-word run with our word-model corpus. The noise curve adds " + f"{len(curve):,}" + " mixed clips.}\\label{tab:sets}",
-     "\\begin{tabular}{l r r r p{3.55cm}}\\toprule Set & Clips & h & LM & Overlap \\\\ \\midrule"]
+     "\\caption{Test sets and known overlap with training data. WM: clips sharing a five-word run with our word-model corpus. The noise curve adds " + f"{len(curve):,}" + " mixed clips.}\\label{tab:sets}",
+     "\\begin{tabular}{l r r r >{\\raggedright\\arraybackslash}p{3.55cm}}\\toprule Set & Clips & h & WM & Overlap \\\\ \\midrule"]
 for lab, x, note in SETS2:
     lmx = lmo(x) if x != 'yt' else (str(ov['yt_clean']['gram'] + ov['yt_noisy']['gram']) if 'yt_clean' in ov else '--')
     L.append(f"{lab} & {n[x]:,} & {h[x]:.1f} & {lmx} & {note} \\\\")
@@ -377,7 +378,7 @@ if C:
     cb = {pc: min(cv(m, *pc) for m in CRW) for pc in CC}
     sdmax = max(st.stdev(C[m][f"{p}:{c}"]) for m in CRW for p, c in CC if c != "clean")
     L = ["\\begin{table}[t]\\centering\\footnotesize\\setlength{\\tabcolsep}{2.4pt}",
-         "\\caption{Held-out noise: CER \\% with MUSAN noise, music or 3--6-speaker babble that no system trained on, at the SNR (dB) shown; mean of three noise draws (largest s.d. " + f"{sdmax:.1f}" + "). Best per column in bold. All 12 conditions with s.d.\\ are in the supplement.}\\label{tab:curve}",
+         "\\caption{CER \\% with held-out MUSAN files of noise types used in stage-2 training (N0, M0: noise, music at 0\\,dB; B5, B0: babble at 5, 0\\,dB), mean of three draws (s.d.\\ $\\le$" + f"{sdmax:.1f}" + "). Only these systems and the variants in Table~\\ref{tab:fullcurve} were run under noise; bold: best; all conditions in \\suppl.}\\label{tab:curve}",
          "\\begin{tabular}{l ccccc cc}\\toprule & \\multicolumn{5}{c}{Bank (read)} & \\multicolumn{2}{c}{SVAB (code-sw.)} \\\\ \\cmidrule(lr){2-6}\\cmidrule(lr){7-8}",
          "System & clean & N0 & M0 & B5 & B0 & clean & B0 \\\\ \\midrule"]
     for m in CRW:
@@ -387,7 +388,7 @@ if C:
 
 # ablation (compact): difference and significance; intervals in the supplement
 L = ["\\begin{table}[t]\\centering\\footnotesize\\setlength{\\tabcolsep}{3pt}",
-     "\\caption{Effect of each component: paired CER difference in points (negative: first system better); $^\\ast$: 95\\% bootstrap interval excludes zero. Intervals, beam-search and seed rows are in the supplement.}\\label{tab:ablation}",
+     "\\caption{Effect of each component: paired CER difference in points (negative: first system better); $^\\ast$: 95\\% bootstrap interval excludes zero. Intervals, beam-search and seed rows are in \\suppl.}\\label{tab:ablation}",
      "\\begin{tabular}{lccc}\\toprule Comparison & \\siwild & Bank & SVAB \\\\ \\midrule"]
 LAB2 = {"fine-tuned vs base (greedy)": "Fine-tuned $-$ base (greedy)", "noise training (t2) vs before (teacher24)": "Stage 2 $-$ stage 1 (greedy)",
         "real-noise module: t2 vs same stage 2 without it (greedy)": "\\quad real-noise module only", "stage-2 data without real noise vs stage 1 (greedy)": "\\quad stage-2 data only",
@@ -403,6 +404,23 @@ for k, lab in LAB2.items():
 L += ["\\bottomrule\\end{tabular}\\end{table}"]
 open(f"{T}/ablation.tex", "w").write("\n".join(L) + "\n")
 
+# Holm-adjusted p for the comparisons the text relies on (all 200 raw and adjusted p are in summary.json, "holm")
+HO = S.get("holm")
+if HO:
+    SPK = "SPEAK-ASR/whisper-si-exp-10-medium-all"
+    rows = [("Fine-tuned $-$ base, greedy (clips)", "ablation:fine-tuned vs base (greedy):siwild"), ("Fine-tuned $-$ base, greedy (videos)", "vboot:ft"),
+            ("Stage 2 $-$ stage 1, greedy (clips)", "ablation:noise training (t2) vs before (teacher24):siwild"), ("Stage 2 $-$ stage 1, greedy (videos)", "vboot:stage2"),
+            ("Real-noise module (clips)", "ablation:real-noise module: t2 vs same stage 2 without it (greedy):siwild"), ("Word model (videos)", "vboot:lm"),
+            ("SPEAK-ASR $-$ ours (clips)", f"boot:{SPK}:siwild"), ("SPEAK-ASR $-$ ours (videos)", "vboot:speak"),
+            ("janiduchamika + WM $-$ ours, no-EN clips", "enssplit:janidu_noen"), ("janiduchamika + WM $-$ ours, bank", "boot:janiduchamika+LM:bank"),
+            ("TriLinSL + WM $-$ ours, bank babble 0\\,dB", "babble:0:tri"), ("TriLinSL + WM $-$ ours, bank babble 5\\,dB", "babble:5:tri")]
+    fp = lambda p: "$<$0.001" if p < 5e-4 else f"{p:.3f}"
+    L = ["\\begin{table}[!ht]\\centering\\footnotesize", "\\caption{Paired comparisons the text relies on (\\siwild{} unless stated): bootstrap $p$ and $p$ after Holm correction over all " + str(HO["m"]) + " paired comparisons computed (all listed in the released \\texttt{summary.json}).}\\label{tab:holm}",
+         "\\begin{tabular}{lcc}\\toprule Comparison & $p$ & Holm $p$ \\\\ \\midrule"]
+    L += [f"{lab} & {fp(HO['raw'][k])} & {fp(HO['adj'][k])} \\\\" for lab, k in rows if k in HO["raw"]]
+    L += ["\\bottomrule\\end{tabular}\\end{table}"]
+    open(f"{T}/full_holm.tex", "w").write("\n".join(L) + "\n")
+
 # ---------- numbers.tex: every value in summary.json as \R{key} (no hand-typed numbers in the text) ----------
 SHORT = {"fine-tuned vs base (greedy)": "ft", "noise training (t2) vs before (teacher24)": "stage2", "real-noise module: t2 vs same stage 2 without it (greedy)": "realnoise",
          "stage-2 data without real noise vs stage 1 (greedy)": "s2data", "word model": "lm", "int8 CPU vs fp16 GPU": "int8", "int8 CPU vs fp16 GPU, with word model": "int8lm",
@@ -413,7 +431,10 @@ def put(k, v):
 def walk(o, k):
     if isinstance(o, dict):
         for kk, vv in o.items(): walk(vv, f"{k}:{SHORT.get(kk, kk)}" if k else SHORT.get(kk, kk))
-    elif isinstance(o, list) and len(o) == 4 and k.split(":")[0] in ("boot", "ablation", "pub_boot", "vboot"):
+    elif isinstance(o, list) and len(o) == 3 and k.startswith("vsign"):
+        put(k + ":k", str(int(o[0]))); put(k + ":n", str(int(o[1]))); put(k + ":p", f"{o[2]:.3f}")
+    elif isinstance(o, float) and k.startswith("holm:adj"): put(k, "<0.001" if o < 5e-4 else f"{o:.3f}")
+    elif isinstance(o, list) and len(o) == 4 and k.split(":")[0] in ("boot", "ablation", "pub_boot", "vboot", "babble_boot", "enssplit"):
         d, lo, hi, p = o; put(k + ":d", f"{d:+.1f}"); put(k + ":lo", f"{lo:+.1f}"); put(k + ":hi", f"{hi:+.1f}"); put(k + ":p", "<0.001" if p <= 1e-3 else f"{p:.3f}")
         put(k + ":ad", f"{abs(d):.1f}")
     elif isinstance(o, list) and len(o) == 2 and k.split(":")[0] in ("main", "pub"):
