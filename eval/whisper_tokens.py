@@ -6,6 +6,8 @@ from transformers import AutoTokenizer
 t = AutoTokenizer.from_pretrained(sys.argv[1] if len(sys.argv) > 1 else "cpu_models/speak_merged")
 n = lambda s: len(t(s, add_special_tokens=False)["input_ids"])
 M = [json.loads(l) for l in open("ytnoisy/manifest.jsonl", encoding="utf8")]
+A = json.load(open("ytnoisy/adjudicated.json", encoding="utf8"))   # second-pass references, as scored everywhere else
+M = [dict(m, text=A[k]["text"]) if (k := m["path"].rsplit("/", 1)[-1][:-4]) in A else m for m in M if A.get(m["path"].rsplit("/", 1)[-1][:-4], {}).get("status") != "unusable"]
 sec = sum(m["dur"] for m in M); tok = sum(n(m["text"]) for m in M)
 si = [w for m in M for w in m["text"].split() if re.search("[\u0d80-\u0dff]", w)]; en = [w for m in M for w in m["text"].split() if re.fullmatch("[A-Za-z']+", w)]
 per = lambda W: sum(n(" " + w) for w in W) / len(W)

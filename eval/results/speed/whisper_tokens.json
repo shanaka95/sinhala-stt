@@ -1,11 +1,11 @@
 {
- "tokens": 16439,
+ "tokens": 16415,
  "audio_s": 849.7,
  "tokens_per_s": 19.3,
  "seconds_to_448": 23,
  "max_clip_tokens": 376,
  "tokens_per_sinhala_word": 10.4,
- "sinhala_words": 1563,
+ "sinhala_words": 1561,
  "tokens_per_english_word": 1.0,
- "english_words": 113
+ "english_words": 114
 }
