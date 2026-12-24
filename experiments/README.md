@@ -58,7 +58,13 @@ cd paper && tectonic -X compile --keep-logs main.tex
   - mixed at 2 GB: default 4.48–4.75, pinned 4.18 and 4.78;
   - **hurts at 10 GB:** default 1.23/1.33/1.88, pinned 5 threads 4.31/3.04.
   - Decision: report each system at its own best measured setting and show both settings in the full table.
-- **Cost:** with each system at its best setting, our 24-layer model costs about a tenth or less of SPEAK-ASR per audio hour.
+- **Final, 2026-12-24 13:15, after `extra_reps.sh`:**
+  - SPEAK-ASR pinned: 2 GB 4.18/4.78/4.80; 4 GB 2.36/2.35/2.54; 10 GB 4.31/3.04/3.04.
+  - SPEAK-ASR default, 10 GB: 1.23/1.33/1.88/1.20.
+  - Ours, 10 GB, pinned: 24L 0.068/0.146/0.068/0.069/0.068; 12L 0.061/0.059/0.107/0.061/0.052.
+  - Ours, 10 GB, default: 24L 0.100/0.100/0.101/0.111/0.101.
+- **Paper choice:** each system at its faster setting by pooled RTF (`make_tables.py` BEST): ours pinned at every size; SPEAK-ASR pinned at 2 GB and default at 10 GB.
+- **Cost:** SPEAK-ASR costs 14–17x ours per audio hour ($0.440 vs $0.032 at 2 GB, $0.677 vs $0.040 at 10 GB).
 - **Incidents:**
   - AWS SSO expiry on 2026-12-23 ~20:10 lost one queue segment; nothing partial was written, and it was rerun in `rep_rest.sh`.
   - SSO expiry on 2026-12-24 ~10:00 paused `extra_reps.sh`; it resumed 10:10 after login.

@@ -223,8 +223,8 @@ for fn, label, lm in LFN:
             if w: lrows.append((fn, label, mem, w, c, pin))
 if lrows:
     sd = lambda w: f" $\\pm$ {w['rtf_sd']:.3f}" if w.get("rtf_sd") else ""
-    L = ["\\begin{table*}[t]\\centering\\footnotesize\\setlength{\\tabcolsep}{4pt}",
-         "\\caption{AWS Lambda (ap-south-1), container image, one 16\\,kHz WAV clip per request, the 82 \\siwild{} clips. Warm: Lambda-billed duration per clip, RTF = summed duration / summed audio over all passes ($\\pm$ s.d. between passes; each pass is one Lambda environment), threads: runtime default (one per visible core) or pinned to the vCPU quota (1 per 1,769\\,MB; ours also without spin-waiting), cost = RTF $\\times$ memory $\\times$ the GB-second price (Arm \\$0.0000133334, x86 \\$0.0000166667) plus \\$0.20 per million requests at one request per 10\\,s of audio. Round trip: measured from a client in Germany, so it includes about 1.2\\,s of network. Cold: first request after a configuration change, round trip, median and maximum of 5 (the maximum is usually the first start after the image was deployed). CER on \\siwild{} of the texts Lambda returned. vCPU as reported by the runtime." + (f" Burst: {LS['sinhala-stt-24|4096|burst-cold']['n']} simultaneous requests to the 4\\,GB 24-layer function all started cold (median round trip {LS['sinhala-stt-24|4096|burst-cold']['rtt_med']/1000:.1f}\\,s, maximum {LS['sinhala-stt-24|4096|burst-cold']['rtt_max']/1000:.1f}\\,s)." if 'sinhala-stt-24|4096|burst-cold' in LS else "") + "}\\label{tab:fulllambda}",
+    L = ["\\begin{table*}[t]\\centering\\footnotesize\\setlength{\\tabcolsep}{2.5pt}",
+         "\\caption{AWS Lambda (ap-south-1), container image, one 16\\,kHz WAV clip per request, the 82 \\siwild{} clips. Warm: Lambda-billed duration per clip, RTF = summed duration / summed audio over all passes ($\\pm$ s.d. between passes; each pass is one Lambda environment), threads: runtime default (one per visible core) or pinned to the vCPU quota (1 per 1,769\\,MB; ours also without spin-waiting), cost = RTF $\\times$ memory $\\times$ the GB-second price (Arm \\$0.0000133334, x86 \\$0.0000166667) plus \\$0.20 per million requests at one request per 10\\,s of audio. Round trip: measured from a client in Germany, so it includes about 1.2\\,s of network. Cold: first request after a configuration change, round trip, median and maximum of 5 (the maximum is usually the first start after the image was deployed). CER on \\siwild{} of the texts Lambda returned. vCPU as reported by the runtime. Pinned at 10\\,GB, one pass in five for each of our models ran about twice as slow from its first to its last clip; each pass is one Lambda environment, so we attribute it to the host and keep it in the mean. Pinning SPEAK-ASR to 5 threads at 10\\,GB slowed every pass, so its default is used there." + (f" Burst: {LS['sinhala-stt-24|4096|burst-cold']['n']} simultaneous requests to the 4\\,GB 24-layer function all started cold (median round trip {LS['sinhala-stt-24|4096|burst-cold']['rtt_med']/1000:.1f}\\,s, maximum {LS['sinhala-stt-24|4096|burst-cold']['rtt_max']/1000:.1f}\\,s)." if 'sinhala-stt-24|4096|burst-cold' in LS else "") + "}\\label{tab:fulllambda}",
          "\\begin{tabular}{lrccccccccc}\\toprule Function & MB & vCPU & threads & passes & RTF & median / p90 s & round trip s & \\$/audio-h & cold s (med / max) & CER \\\\ \\midrule"]
     for fn, label, mem, w, c, pin in lrows:
         L.append(f"{label} & {mem} & {w['cpus']} & {mem // 1769 if pin else 'def.'} & {len(w['rtf_passes'])} & {w['rtf']:.3f}{sd(w)} & {w['dur_med']/1000:.2f} / {w['dur_p90']/1000:.2f} & {w['rtt_med']/1000:.2f} & {w['cost_per_audio_h']:.3f} & "
@@ -242,8 +242,13 @@ if lrows and os.path.isdir(SP):
          ("SPEAK-ASR", "M3 CPU", sp.get((NAME["SPEAK-ASR/whisper-si-exp-10-medium-all"], "M3 CPU, PyTorch fp32"))),
          ("Ours 24-layer, greedy", "A4000 GPU", sp.get(("Ours 24-layer, greedy", "RTX A4000, fp16"))),
          ("SPEAK-ASR", "A4000 GPU", sp.get((NAME["SPEAK-ASR/whisper-si-exp-10-medium-all"], "RTX A4000, fp16")))]
+    BEST = {}   # each system at its faster measured thread setting (pooled RTF over all passes, slow passes included), so neither side gets a setting that hurts it
+    for fn, label, lm in LFN:
+        for mem in (2048, 10240):
+            cand = [(w["rtf"], pin, w) for pin, w in ((False, LS.get(f"{fn}|{mem}|warm|{lm}")), (True, LS.get(f"{fn}|{mem}|warm|{lm}|{PIN(fn, mem)}"))) if w]
+            if cand: BEST[fn, mem] = min(cand, key=lambda t: t[0])[1:]
     L = ["\\begin{table}[t]\\centering\\footnotesize\\setlength{\\tabcolsep}{3pt}",
-         "\\caption{Deployment on \\siwild: real-time factor, AWS Lambda \\$ per audio hour, median cold start (s) and CER. Lambda: Arm, int8, one clip per request, threads pinned to the vCPU quota for both systems; SPEAK-ASR is CTranslate2 int8 there, fp32 on the M3. Full results: Tables~\\ref{tab:fullspeed},~\\ref{tab:fulllambda}.}\\label{tab:deploy}",
+         "\\caption{Deployment on \\siwild: real-time factor, AWS Lambda \\$ per audio hour, median cold start (s) and CER. Lambda: Arm, int8, one clip per request, threads at each system's faster setting; SPEAK-ASR is CTranslate2 int8 there, fp32 on the M3. Full results: Tables~\\ref{tab:fullspeed},~\\ref{tab:fulllambda}.}\\label{tab:deploy}",
          "\\begin{tabular}{llcccc}\\toprule System & Where & RTF & \\$/h & Cold & CER \\\\ \\midrule"]
     for nm, where, r in D:
         if r: L.append(f"{nm} & {where} & {r[2]:.3f} & -- & -- & {r[5]:.1f} \\\\")
@@ -251,11 +256,15 @@ if lrows and os.path.isdir(SP):
     for fn, label, lm in LFN:
         if fn.endswith("x86"): continue
         for mem in (2048, 10240):
-            w, c = LS.get(f"{fn}|{mem}|warm|{lm}|{PIN(fn, mem)}") or LS.get(f"{fn}|{mem}|warm|{lm}"), LS.get(f"{fn}|{mem}|cold")
-            if w: L.append(f"{label.split(' int8')[0].replace('Ours 24-layer', 'Ours 24-layer + WM').replace('Ours 12-layer', 'Ours 12-layer + WM')} & Lambda {mem // 1024}\\,GB & {w['rtf']:.3f} & {w['cost_per_audio_h']:.3f} & "
+            if (fn, mem) not in BEST: continue
+            (pin, w), c = BEST[fn, mem], LS.get(f"{fn}|{mem}|cold")
+            S["lambda"][f"{fn}:{mem}:best"] = S["lambda"][f"{fn}:{mem}" + (":pin" if pin else "")]
+            L.append(f"{label.split(' int8')[0].replace('Ours 24-layer', 'Ours 24-layer + WM').replace('Ours 12-layer', 'Ours 12-layer + WM')} & Lambda {mem // 1024}\\,GB & {w['rtf']:.3f} & {w['cost_per_audio_h']:.3f} & "
                            + (f"{c['rtt_med'] / 1000:.0f}" if c else "--") + f" & {w['cer']:.1f} \\\\")
     L += ["\\bottomrule\\end{tabular}\\end{table}"]
     open(f"{T}/deploy.tex", "w").write("\n".join(L) + "\n")
+    rat = [BEST["speak-asr-baseline", m][1]["cost_per_audio_h"] / BEST["sinhala-stt-24", m][1]["cost_per_audio_h"] for m in (2048, 10240) if ("speak-asr-baseline", m) in BEST and ("sinhala-stt-24", m) in BEST]
+    if rat: S["lambda"]["costratio"] = f"{min(rat):.0f}--{max(rat):.0f}"   # SPEAK-ASR $/audio-h over ours (24-layer), each at its faster setting, same memory
 
 # ================= compact tables for the 6-page paper (full versions above go to the supplement) =================
 SHORTN = {"own-t2+LM": "Ours + word model", "own-t2": "Ours, greedy", "local:ours-int8+LM": "Ours int8 CPU + WM", "local:ours12-int8+LM": "Ours 12-layer int8 + WM",
