@@ -8,11 +8,21 @@ T0 = time.perf_counter()
 import numpy as np
 sys.modules["librosa"] = types.SimpleNamespace(load=lambda a, sr=16000: (a, sr))   # transcribe() gets decoded audio, so librosa is not shipped
 STATE, READY = {}, threading.Event()
+import onnxruntime as ort
+_Session = ort.InferenceSession
+def _session(path, sess_options=None, providers=None, **kw):
+    # ORT_THREADS / ORT_SPIN=0 (environment): Lambda shows more cores than its CPU quota below 10 GB (1 vCPU per 1,769 MB), and ONNX Runtime's default
+    # of one busy-waiting thread per core can then stall on the quota; unset keeps ONNX Runtime's defaults, as in the released transcribe.py.
+    o = sess_options or ort.SessionOptions()
+    if int(os.environ.get("ORT_THREADS", "0")): o.intra_op_num_threads = int(os.environ["ORT_THREADS"])
+    if os.environ.get("ORT_SPIN") == "0": o.add_session_config_entry("session.intra_op.allow_spinning", "0")
+    return _Session(path, sess_options=o, providers=providers, **kw)
+ort.InferenceSession = _session
 
 def load():
     t = time.perf_counter(); import transcribe as T; STATE["load_ms"] = (time.perf_counter() - t) * 1000          # ONNX session + word model, at import
     t = time.perf_counter(); T.transcribe(1e-3 * np.random.default_rng(0).standard_normal(16000).astype("f4")); STATE["warmup_ms"] = (time.perf_counter() - t) * 1000
-    STATE.update(T=T, words=T.WORDS, layers=24 if os.path.isdir(T.LATEST) else 12, threads=T.OURS[0].get_session_options().intra_op_num_threads, init_ms=(time.perf_counter() - T0) * 1000)
+    STATE.update(T=T, words=T.WORDS, layers=24 if os.path.isdir(T.LATEST) else 12, threads=T.OURS[0].get_session_options().intra_op_num_threads, spin=os.environ.get("ORT_SPIN", "1"), init_ms=(time.perf_counter() - T0) * 1000)
     READY.set()
 threading.Thread(target=load, daemon=True).start()
 COLD = True

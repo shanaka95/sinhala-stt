@@ -1,0 +1,52 @@
+## own-t2 315.6 M 746 MB
+   bank {'n': 100, 'wer': 34.0, 'cer': 7.6, 'cer_nospace': 7.3, 'skel_cer': 3.9, 'latin_recall': None, 'rtf': 0.0046, 'p95_s': 0.04}
+   svab {'n': 56, 'wer': 34.4, 'cer': 11.3, 'cer_nospace': 11.8, 'skel_cer': 7.4, 'latin_recall': 56.8, 'rtf': 0.0085, 'p95_s': 0.03}
+## hf-audio/omniasr-ctc-300m-v2 326.0 M 767 MB
+   bank {'n': 100, 'wer': 52.6, 'cer': 11.1, 'cer_nospace': 10.2, 'skel_cer': 5.5, 'latin_recall': None, 'rtf': 0.0048, 'p95_s': 0.04}
+   svab {'n': 56, 'wer': 60.4, 'cer': 37.8, 'cer_nospace': 41.8, 'skel_cer': 6.5, 'latin_recall': 6.8, 'rtf': 0.0087, 'p95_s': 0.03}
+Traceback (most recent call last):
+    from train import CHARS,decode,znorm; assert json.load(open(mid+"/chars.json"))==CHARS
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'runs/teacher24/chars.json'
+## own-t2 315.6 M 961 MB
+   read {'n': 80, 'wer': 33.8, 'cer': 8.8, 'cer_nospace': 8.8, 'skel_cer': 4.1, 'latin_recall': 62.1, 'rtf': 0.0054, 'p95_s': 0.04}
+   youtube {'n': 77, 'wer': 34.6, 'cer': 10.8, 'cer_nospace': 11.0, 'skel_cer': 7.3, 'latin_recall': 60.8, 'rtf': 0.0036, 'p95_s': 0.04}
+   codesw {'n': 62, 'wer': 16.7, 'cer': 4.2, 'cer_nospace': 4.3, 'skel_cer': 3.7, 'latin_recall': 79.8, 'rtf': 0.0037, 'p95_s': 0.04}
+   omni {'n': 20, 'wer': 28.7, 'cer': 8.6, 'cer_nospace': 8.8, 'skel_cer': 4.9, 'latin_recall': None, 'rtf': 0.0046, 'p95_s': 0.45}
+   youtube_mixed {'n': 31, 'wer': 32.8, 'cer': 11.9, 'cer_nospace': 12.4, 'skel_cer': 9.4, 'latin_recall': 60.8, 'rtf': 0.0034, 'p95_s': 0.04}
+   youtube_plain {'n': 46, 'wer': 36.9, 'cer': 9.3, 'cer_nospace': 9.3, 'skel_cer': 4.8, 'latin_recall': None, 'rtf': 0.0038, 'p95_s': 0.03}
+## own-t2 315.6 M 961 MB
+   noise10 {'n': 239, 'wer': 32.6, 'cer': 10.3, 'cer_nospace': 10.7, 'skel_cer': 7.4, 'latin_recall': 68.9, 'rtf': 0.0043, 'p95_s': 0.27}
+   music10 {'n': 239, 'wer': 32.3, 'cer': 10.1, 'cer_nospace': 10.5, 'skel_cer': 7.2, 'latin_recall': 70.3, 'rtf': 0.0039, 'p95_s': 0.27}
+   babble10 {'n': 239, 'wer': 34.7, 'cer': 11.0, 'cer_nospace': 11.5, 'skel_cer': 8.1, 'latin_recall': 65.1, 'rtf': 0.004, 'p95_s': 0.27}
+   room {'n': 239, 'wer': 37.2, 'cer': 12.5, 'cer_nospace': 13.2, 'skel_cer': 10.0, 'latin_recall': 63.6, 'rtf': 0.0039, 'p95_s': 0.27}
+   webcam {'n': 239, 'wer': 33.2, 'cer': 10.6, 'cer_nospace': 11.2, 'skel_cer': 8.0, 'latin_recall': 68.2, 'rtf': 0.0041, 'p95_s': 0.27}
+   phone {'n': 239, 'wer': 34.0, 'cer': 10.6, 'cer_nospace': 11.0, 'skel_cer': 8.0, 'latin_recall': 63.6, 'rtf': 0.004, 'p95_s': 0.27}
+## SPEAK-ASR/whisper-si-exp-10-medium-all 763.9 M 1629 MB
+   bank {'n': 100, 'wer': 26.0, 'cer': 6.0, 'cer_nospace': 5.8, 'skel_cer': 3.9, 'latin_recall': None, 'rtf': 0.178, 'p95_s': 1.66}
+   svab {'n': 56, 'wer': 33.5, 'cer': 21.9, 'cer_nospace': 24.5, 'skel_cer': 4.6, 'latin_recall': 46.2, 'rtf': 0.2558, 'p95_s': 1.13}
+## hf-audio/omniasr-ctc-1b-v2 975.7 M 2008 MB
+   bank {'n': 100, 'wer': 42.5, 'cer': 8.9, 'cer_nospace': 8.2, 'skel_cer': 3.8, 'latin_recall': None, 'rtf': 0.0075, 'p95_s': 0.06}
+   svab {'n': 56, 'wer': 64.6, 'cer': 41.0, 'cer_nospace': 45.2, 'skel_cer': 12.0, 'latin_recall': 0.8, 'rtf': 0.0131, 'p95_s': 0.05}
+## hf-audio/omniasr-llm-300m-v2 1638.5 M 3277 MB
+   bank {'n': 100, 'wer': 33.9, 'cer': 6.5, 'cer_nospace': 5.7, 'skel_cer': 2.8, 'latin_recall': None, 'rtf': 0.0946, 'p95_s': 0.89}
+   svab {'n': 56, 'wer': 60.7, 'cer': 43.9, 'cer_nospace': 48.1, 'skel_cer': 9.3, 'latin_recall': 1.5, 'rtf': 0.1692, 'p95_s': 0.77}
+## kasunw/whisper-large-v3-sinhala 1543.5 M 3224 MB
+   bank {'n': 100, 'wer': 35.1, 'cer': 7.4, 'cer_nospace': 7.1, 'skel_cer': 3.6, 'latin_recall': None, 'rtf': 0.2551, 'p95_s': 2.34}
+   svab {'n': 56, 'wer': 45.4, 'cer': 28.5, 'cer_nospace': 31.6, 'skel_cer': 4.5, 'latin_recall': 35.6, 'rtf': 0.3871, 'p95_s': 1.69}
+## TriLinSL/w2v-bert-2.0-sinhala-30h 605.8 M 1226 MB
+   bank {'n': 100, 'wer': 31.1, 'cer': 6.0, 'cer_nospace': 5.6, 'skel_cer': 2.9, 'latin_recall': None, 'rtf': 0.0311, 'p95_s': 0.29}
+   svab {'n': 56, 'wer': 58.5, 'cer': 39.7, 'cer_nospace': 44.8, 'skel_cer': 10.9, 'latin_recall': 0.0, 'rtf': 0.0679, 'p95_s': 0.26}
+## SinhaSpeech/whisper-small-sinhala-run12-best 241.7 M 550 MB
+   bank {'n': 100, 'wer': 23.0, 'cer': 6.6, 'cer_nospace': 6.7, 'skel_cer': 4.3, 'latin_recall': None, 'rtf': 0.0933, 'p95_s': 0.86}
+   svab {'n': 56, 'wer': 48.9, 'cer': 37.7, 'cer_nospace': 42.1, 'skel_cer': 11.8, 'latin_recall': 5.3, 'rtf': 0.1602, 'p95_s': 0.67}
+## janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k 315.5 M 747 MB
+   bank {'n': 100, 'wer': 29.1, 'cer': 6.0, 'cer_nospace': 5.6, 'skel_cer': 3.3, 'latin_recall': None, 'rtf': 0.0048, 'p95_s': 0.04}
+   svab {'n': 56, 'wer': 54.1, 'cer': 42.6, 'cer_nospace': 47.9, 'skel_cer': 8.4, 'latin_recall': 0.0, 'rtf': 0.0091, 'p95_s': 0.03}
+## heymeowcat/whisper-small-sinhala 241.7 M 550 MB
+   bank {'n': 100, 'wer': 25.2, 'cer': 6.9, 'cer_nospace': 6.6, 'skel_cer': 4.7, 'latin_recall': None, 'rtf': 0.0922, 'p95_s': 0.85}
+   svab {'n': 56, 'wer': 52.9, 'cer': 41.7, 'cer_nospace': 46.9, 'skel_cer': 9.3, 'latin_recall': 3.8, 'rtf': 0.1653, 'p95_s': 0.73}
+## Lingalingeswaran/whisper-small-sinhala 241.7 M 560 MB
+   bank {'n': 100, 'wer': 48.4, 'cer': 11.2, 'cer_nospace': 10.8, 'skel_cer': 6.2, 'latin_recall': None, 'rtf': 0.1041, 'p95_s': 0.96}
+   svab {'n': 56, 'wer': 63.2, 'cer': 36.9, 'cer_nospace': 39.1, 'skel_cer': 10.4, 'latin_recall': 26.5, 'rtf': 0.1706, 'p95_s': 0.7}
+INDEP_DONE

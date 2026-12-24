@@ -1,0 +1,10 @@
+2 True {'bank': 15.51, 'svab': 14.54, 'siwild': 17.66}
+2 False {'bank': 18.5, 'svab': 19.25, 'siwild': 18.95}
+3 True {'bank': 10.51, 'svab': 10.65, 'siwild': 14.06}
+3 False {'bank': 14.05, 'svab': 15.85, 'siwild': 15.99}
+5 True {'bank': 5.61, 'svab': 8.56, 'siwild': 12.35}
+5 False {'bank': 9.02, 'svab': 12.37, 'siwild': 14.56}
+8 True {'bank': 4.37, 'svab': 8.56, 'siwild': 11.45}
+8 False {'bank': 7.69, 'svab': 12.37, 'siwild': 13.49}
+20 True {'bank': 4.29, 'svab': 8.56, 'siwild': 11.43}
+20 False {'bank': 7.55, 'svab': 12.37, 'siwild': 12.71}

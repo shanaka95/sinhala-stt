@@ -1,6 +1,7 @@
 """make_tables.py: LaTeX tables for the paper, read only from results/summary.json, the manifests and checks/*.json -> ../paper/tables/*.tex.
 No number in these tables is typed by hand; run after analyze.py.   python3 make_tables.py"""
-import json, os, collections
+import json, os, collections, re
+def fit(t): return t.replace("\\begin{tabular}", "\\resizebox{\\columnwidth}{!}{\\begin{tabular}", 1).replace("\\end{tabular}", "\\end{tabular}}", 1)   # single-column tables a few points too wide
 S = json.load(open("results/summary.json")); T = "../paper/tables"; os.makedirs(T, exist_ok=True)
 jl = lambda p: [json.loads(l) for l in open(p, encoding="utf8")]
 PARAMS = dict(S.get("params", {}), **{"own-s12-int8-cpu": 164.4, "local:ours12-int8+LM": 164.4, "local:ours-int8": 315.6, "local:ours-int8+LM": 315.6,
@@ -13,7 +14,7 @@ NAME = {"own-t2+LM": "Ours + word model", "own-t2": "Ours, greedy", "local:ours-
         "SinhaSpeech/whisper-small-sinhala-run12-best": "SinhaSpeech Whisper-small", "heymeowcat/whisper-small-sinhala": "heymeowcat Whisper-small",
         "Lingalingeswaran/whisper-small-sinhala": "Lingalingeswaran Whisper-small",
         "janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k": "janiduchamika XLS-R", "janiduchamika+LM": "\\quad + our word model",
-        "TriLinSL/w2v-bert-2.0-sinhala-30h": "TriLinSL w2v-BERT 2.0", "TriLinSL+LM": "\\quad + our word model", "qwen3-si-8bit": "Qwen3-ASR-0.6B Sinhala (8-bit)",
+        "TriLinSL/w2v-bert-2.0-sinhala-30h": "TriLinSL w2v-BERT 2.0", "TriLinSL+LM": "\\quad + our word model", "qwen3-si-8bit": "Qwen3-ASR-0.6B Sinhala (8-bit)", "qwen3-si-8bit-chunked": "\\quad audio split at 28\\,s",
         "own-nonoise": "Ours, stage 2 without real noise", "own-seed1": "Ours, seed 1", "own-seed2": "Ours, seed 2"}
 GROUPS = [("Ours", ["own-t2+LM", "own-t2", "local:ours-int8+LM", "local:ours-int8", "local:ours12-int8+LM", "own-s12-int8-cpu", "own-teacher24"]),
           ("Omnilingual ASR (not fine-tuned)", ["hf-audio/omniasr-ctc-300m-v2", "hf-audio/omniasr-ctc-1b-v2", "hf-audio/omniasr-llm-300m-v2"]),
@@ -119,7 +120,9 @@ L = ["\\begin{table*}[t]\\centering\\footnotesize\\setlength{\\tabcolsep}{3.5pt}
      "Video ID & Channel (genre) & Licence & Uploaded & Cand. & Kept & Latin & Min. & Ours+LM & SPEAK & janidu+LM & Base \\\\ \\midrule"]
 GEN = {"-d9z76I6THI": "travel vlog", "1lDUfJzR1Fg": "tech vlog", "7-W6OEWwie0": "TV news", "CuM9s0HUQpI": "party vlog", "Jm2v8CZAuqQ": "career talk",
        "KQwXSUpf-JM": "travel vlog", "Y9wLKbgyP8A": "city walk", "kbQncWnWuQQ": "travel talk", "nLuGlJmsGS0": "personal vlog"}
-for v in sorted(info, key=lambda v: (-kept[v], v)):
+EMPTY = [v for v in info if not kept[v]]   # candidate videos that gave no usable clip: not listed, counted in the totals
+L[1] = L[1].replace("}\\label", f" {['No', 'One', 'Two', 'Three'][len(EMPTY)]} further videos ({sum(ncand[v] for v in EMPTY)} candidate clips) gave no usable clip; they are not listed but are counted in the totals.}}\\label", 1)
+for v in sorted((v for v in info if kept[v]), key=lambda v: (-kept[v], v)):
     i = info[v]; lic = "CC-BY" if i.get("license") else "std"; d = i.get("upload_date", "")
     ch = i["channel"].strip().replace("&", "\\&")
     cer = [f"{V[v][s]:.1f}" if v in V else "--" for s in sysv]
@@ -142,8 +145,8 @@ SETROWS = [
     ("\\siwild{} (ours)", "siwild", "real noise, vlogs/news, code-switched", "none: no source video in any training list we could check"),
     ("Bank \\cite{hf_bank}", "bank", "clean read, one speaker, banking", "none known (training data of baselines undisclosed)"),
     ("SVAB \\cite{hf_svab}", "svab", "synthetic TTS, voice-agent commands, code-switched", "none known"),
-    ("SinhalaASR-Bench \\cite{hf_sabench}", "sabench", "read OpenSLR-52 utterances", f"all {sab['bench_speakers']} speakers excluded from ours; {ids['train']} of {ids['bench_ids']} utterances in SPEAK-ASR's OpenSLR \\emph{{train}} split"),
-    ("SPEAK-ASR YouTube test \\cite{hf_speakyt}", "yt", "YouTube talk", f"{yt['test_rows_from_shared_videos']} of {yt['test_rows']} clips come from {yt['videos_also_in_train']} videos that also appear in its train split, which ours and SPEAK-ASR trained on; Qwen3 trained on both splits, re-split by channel"),
+    ("SinhalaASR-Bench \\cite{hf_sabench}", "sabench", "read OpenSLR-52 utterances", f"all {sab['bench_speakers']} speakers excluded from ours; {ids['train']} of {ids['bench_ids']} utterances in SPEAK-ASR's OpenSLR \\emph{{train}} split; janiduchamika, kasunw and SinhaSpeech name OpenSLR-52 as training data, heymeowcat SinhalaASR-Bench itself"),
+    ("SPEAK-ASR YouTube test \\cite{hf_speakyt}", "yt", "YouTube talk", f"{yt['test_rows_from_shared_videos']} of {yt['test_rows']} clips come from {yt['videos_also_in_train']} videos that also appear in its train split, which ours and SPEAK-ASR trained on; Qwen3 trained on both splits, re-split by channel; SinhaSpeech's training set is private"),
     ("Code-switched test \\cite{hf_cs}", "cs", "read, code-switched", "test speakers 04--06 disjoint from train speakers 01--03"),
     ("Omnilingual test \\cite{omniasr2025}", "omni", "mixed, crowd-sourced", "its train split is in our training data and in Omnilingual ASR's"),
 ]
@@ -160,39 +163,99 @@ open(f"{T}/full_sets.tex", "w").write("\n".join(L) + "\n")
 PB = S.get("pub", {}); PBB = S.get("pub_boot", {})
 if PB:
     X = [x for x in ["sabench", "sabench_clean", "yt", "yt_noisy", "cs", "omni"] if any(x in PB[m] for m in PB)]
-    rows = [m for _, g in GROUPS for m in g if m in PB] + [m for m in PB if not any(m in g for _, g in GROUPS)]
+    rows = [m for _, g in GROUPS for m in g if m in PB] + [m for m in PB if not any(m in g for _, g in GROUPS) and m != "qwen3-si-8bit-chunked"]
+    if "qwen3-si-8bit-chunked" in PB and "qwen3-si-8bit" in rows: rows.insert(rows.index("qwen3-si-8bit") + 1, "qwen3-si-8bit-chunked")
     bb = {x: min(PB[m][x][0] for m in rows if x in PB[m]) for x in X}
     HEAD = {"sabench": "SA-Bench", "sabench_clean": "SA-Bench clean", "yt": "YouTube", "yt_noisy": "YT noisy", "cs": "Code-sw.", "omni": "Omnilingual"}
     L = ["\\begin{table*}[t]\\centering\\footnotesize\\setlength{\\tabcolsep}{4pt}",
          "\\caption{Full public test splits: CER \\% (WER \\%). SA-Bench clean: the " + f"{S['n_sabench_clean']:,}" + " SinhalaASR-Bench clips whose sentence shares no five-word run with our word-model corpus. See Table~\\ref{tab:fullsets} for which systems trained on which test material. Best per column in bold.}\\label{tab:fullpub}",
-         "\\begin{tabular}{l" + "c" * len(X) + "}\\toprule System & " + " & ".join(f"{HEAD[x]} ({n[x] if x in n else ''})" for x in X) + " \\\\ \\midrule"]
+         "\\begin{tabular}{l" + "c" * len(X) + "}\\toprule System & " + " & ".join(f"{HEAD[x]} ({n[x] if x in n else f"{S['n_sabench_clean']:,}" if x == 'sabench_clean' else ''}" + ")" for x in X) + " \\\\ \\midrule"]
     for m in rows:
         L.append(f"{NAME.get(m, m)} & " + " & ".join((bold(PB[m][x][0], bb[x], f"{PB[m][x][0]:.1f}") + f" ({PB[m][x][1]:.1f})") if x in PB[m] else "--" for x in X) + " \\\\")
     L += ["\\bottomrule\\end{tabular}\\end{table*}"]
     open(f"{T}/full_pub.tex", "w").write("\n".join(L).replace("(9292)", "(9,292)") + "\n")
-# ---------- Table: speed (results/speed/: GPU speed_rep*.json from c, speed_cpu.json and speed_qwen_rep*.json from the Mac) ----------
+# ---------- Table: speed (results/speed/: GPU speed_rep*.json from c, speed_cpu.json, cpu_others.json and speed_qwen_rep*.json from the Mac) ----------
 import glob, statistics as st
 SP = "results/speed"
 if os.path.isdir(SP):
-    rowsS = []
+    rowsS = []   # (system, hardware and runtime, RTF mean, s.d. or None, passes, SiWild CER or None)
+    cer = lambda k: M[k]["siwild"][0] if k in M else None
     gpu = collections.defaultdict(list)
     for f in sorted(glob.glob(f"{SP}/speed_rep*.json")):
         for m, v in json.load(open(f)).items():
             if v.get("t") and v.get("audio_s"): gpu[m].append(sum(v["t"]) / v["audio_s"])
-    for m, r in gpu.items(): rowsS.append((NAME.get(m, m), "RTX A4000, fp16", st.mean(r), st.stdev(r) if len(r) > 1 else 0, len(r)))
+    for m, r in gpu.items(): rowsS.append(({"own-t2": "Ours 24-layer, greedy"}.get(m, NAME.get(m, m)), "RTX A4000, fp16", st.mean(r), st.stdev(r) if len(r) > 1 else None, len(r), cer(m)))
     if os.path.exists(f"{SP}/speed_cpu.json"):
-        c = json.load(open(f"{SP}/speed_cpu.json"))
-        for m, v in c["runs"].items(): rowsS.append(("Ours " + m, "Apple M3 CPU, int8", v["rtf_mean"], v["rtf_sd"], len(v["total_s"])))
+        OC = {"24-layer int8": "local:ours-int8", "24-layer int8 + word model": "local:ours-int8+LM", "12-layer int8": "own-s12-int8-cpu", "12-layer int8 + word model": "local:ours12-int8+LM"}
+        for m, v in json.load(open(f"{SP}/speed_cpu.json"))["runs"].items():
+            rowsS.append(("Ours " + m, "M3 CPU, ONNX Runtime int8", v["rtf_mean"], v["rtf_sd"], len(v["total_s"]), cer(OC.get(m, ""))))
+    CO = json.load(open(f"{SP}/cpu_others.json")) if os.path.exists(f"{SP}/cpu_others.json") else {}
+    for nmS, v in CO.items():   # same Mac CPU; only runs whose CER was checked against the GPU run (score_cpu_others.py), Whisper only after the CTranslate2 length fix
+        if "cer" in v and v.get("fixed_decoding", v["kind"] != "ct2"):
+            sysn, rt = nmS.split(", ", 1)
+            sysn = {"SPEAK-ASR": NAME["SPEAK-ASR/whisper-si-exp-10-medium-all"], "kasunw": NAME["kasunw/whisper-large-v3-sinhala"], "TriLinSL": NAME["TriLinSL/w2v-bert-2.0-sinhala-30h"],
+                    "janiduchamika": NAME["janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k"], "omniASR-CTC-300M (base)": NAME["hf-audio/omniasr-ctc-300m-v2"]}.get(sysn, sysn)
+            rowsS.append((sysn, "M3 CPU, " + rt.replace("faster-whisper int8", "CTranslate2 int8"), v["rtf"], None, 1, v["cer"]))
     q = [list(json.load(open(f)).values())[0]["rtf"] for f in sorted(glob.glob(f"{SP}/speed_qwen_rep*.json"))]
-    if q: rowsS.append(("Qwen3-ASR-0.6B Sinhala (8-bit)", "Apple M3 GPU, MLX", st.mean(q), st.stdev(q) if len(q) > 1 else 0, len(q)))
-    D_SPEED = {}
+    if q: rowsS.append(("Qwen3-ASR-0.6B Sinhala (8-bit)", "M3 GPU, MLX", st.mean(q), st.stdev(q) if len(q) > 1 else None, len(q), cer("qwen3-si-8bit")))
+    ORD = ["Ours", "SPEAK-ASR", "kasunw", "Qwen3", "janiduchamika", "TriLinSL", "omniASR-CTC-300M", "omniASR-CTC-1B"]
+    rowsS.sort(key=lambda r: (next((k for k, o in enumerate(ORD) if r[0].startswith(o)), 99), r[1], r[2]))
     L = ["\\begin{table}[t]\\centering\\footnotesize\\setlength{\\tabcolsep}{3pt}",
-         "\\caption{Speed on the 82 \\siwild{} clips (14.2\\,min): real-time factor (processing time / audio duration; lower is faster), mean $\\pm$ s.d. over $n$ full passes on otherwise idle hardware. GPU: one clip at a time, after a warm-up clip, CUDA synchronised around each clip; CPU: the released \\texttt{transcribe.py} pipeline, decoding included. Audio loading is excluded.}\\label{tab:fullspeed}",
-         "\\begin{tabular}{llcc}\\toprule System & Hardware & RTF & $n$ \\\\ \\midrule"]
-    for nmS, hw, mu, sd, k in rowsS: L.append(f"{nmS} & {hw} & {mu:.3f} $\\pm$ {sd:.3f} & {k} \\\\")
+         "\\caption{Speed on the 82 \\siwild{} clips (14.2\\,min) on otherwise idle hardware: real-time factor (processing time / audio duration; lower is faster), mean $\\pm$ s.d. over $n$ full passes, and the \\siwild{} CER of the same run, which checks that each build transcribes as in the main results. One clip at a time after a warm-up clip; audio loading excluded. Ours: the released \\texttt{transcribe.py}, decoding included. Apple M3: 8 cores, 24\\,GB. Whisper models decode greedily with up to 440 new tokens; the CTranslate2 runs raise its decoding limit, which otherwise stops Sinhala outputs at 224 tokens.}\\label{tab:fullspeed}",
+         "\\begin{tabular}{llccc}\\toprule System & Hardware, runtime & RTF & $n$ & CER \\\\ \\midrule"]
+    for nmS, hw, mu, sd, k, c in rowsS:
+        L.append(f"{nmS} & {hw} & {mu:.3f}" + (f" $\\pm$ {sd:.3f}" if sd is not None else "") + f" & {k} & " + (f"{c:.1f}" if c is not None else "--") + " \\\\")
     L += ["\\bottomrule\\end{tabular}\\end{table}"]
     open(f"{T}/full_speed.tex", "w").write("\n".join(L) + "\n")
-    S["speed"] = {nmS.replace(" ", "_"): dict(rtf=mu) for nmS, hw, mu, sd, k in rowsS}
+    S["speed"] = {re.sub(r"[^A-Za-z0-9.+-]+", "_", f"{nmS} {hw}").strip("_"): dict(rtf=f"{mu:.3f}") for nmS, hw, mu, sd, k, c in rowsS}
+
+if os.path.exists(f"{SP}/whisper_tokens.json"): S["wtok"] = json.load(open(f"{SP}/whisper_tokens.json"))   # whisper_tokens.py
+# ---------- Tables: AWS Lambda (results/speed/lambda_summary.json from deploy/lambda/lsumm.py) ----------
+LS = json.load(open(f"{SP}/lambda_summary.json")) if os.path.exists(f"{SP}/lambda_summary.json") else {}
+LFN = [("sinhala-stt-24", "Ours 24-layer int8 + WM, Arm", "True"), ("sinhala-stt-24-x86", "Ours 24-layer int8 + WM, x86", "True"),
+       ("sinhala-stt-12", "Ours 12-layer int8 + WM, Arm", "True"), ("speak-asr-baseline", "SPEAK-ASR int8 (faster-whisper), Arm", "False")]
+PIN = lambda fn, mem: f"t{mem // 1769}s{1 if fn.startswith('speak') else 0}"   # threads = vCPU quota (1 per 1,769 MB); ours also stops spinning, CTranslate2 has no switch
+lrows = []
+for fn, label, lm in LFN:
+    for mem in (2048, 4096, 10240):
+        for pin in (False, True):
+            w, c = LS.get(f"{fn}|{mem}|warm|{lm}" + (f"|{PIN(fn, mem)}" if pin else "")), None if pin else LS.get(f"{fn}|{mem}|cold")
+            if w: lrows.append((fn, label, mem, w, c, pin))
+if lrows:
+    sd = lambda w: f" $\\pm$ {w['rtf_sd']:.3f}" if w.get("rtf_sd") else ""
+    L = ["\\begin{table*}[t]\\centering\\footnotesize\\setlength{\\tabcolsep}{4pt}",
+         "\\caption{AWS Lambda (ap-south-1), container image, one 16\\,kHz WAV clip per request, the 82 \\siwild{} clips. Warm: Lambda-billed duration per clip, RTF = summed duration / summed audio over all passes ($\\pm$ s.d. between passes; each pass is one Lambda environment), threads: runtime default (one per visible core) or pinned to the vCPU quota (1 per 1,769\\,MB; ours also without spin-waiting), cost = RTF $\\times$ memory $\\times$ the GB-second price (Arm \\$0.0000133334, x86 \\$0.0000166667) plus \\$0.20 per million requests at one request per 10\\,s of audio. Round trip: measured from a client in Germany, so it includes about 1.2\\,s of network. Cold: first request after a configuration change, round trip, median and maximum of 5 (the maximum is usually the first start after the image was deployed). CER on \\siwild{} of the texts Lambda returned. vCPU as reported by the runtime." + (f" Burst: {LS['sinhala-stt-24|4096|burst-cold']['n']} simultaneous requests to the 4\\,GB 24-layer function all started cold (median round trip {LS['sinhala-stt-24|4096|burst-cold']['rtt_med']/1000:.1f}\\,s, maximum {LS['sinhala-stt-24|4096|burst-cold']['rtt_max']/1000:.1f}\\,s)." if 'sinhala-stt-24|4096|burst-cold' in LS else "") + "}\\label{tab:fulllambda}",
+         "\\begin{tabular}{lrccccccccc}\\toprule Function & MB & vCPU & threads & passes & RTF & median / p90 s & round trip s & \\$/audio-h & cold s (med / max) & CER \\\\ \\midrule"]
+    for fn, label, mem, w, c, pin in lrows:
+        L.append(f"{label} & {mem} & {w['cpus']} & {mem // 1769 if pin else 'def.'} & {len(w['rtf_passes'])} & {w['rtf']:.3f}{sd(w)} & {w['dur_med']/1000:.2f} / {w['dur_p90']/1000:.2f} & {w['rtt_med']/1000:.2f} & {w['cost_per_audio_h']:.3f} & "
+                 + (f"{c['rtt_med']/1000:.1f} / {c['rtt_max']/1000:.0f}" if c else "--") + f" & {w['cer']:.1f} \\\\")
+    L += ["\\bottomrule\\end{tabular}\\end{table*}"]
+    open(f"{T}/full_lambda.tex", "w").write("\n".join(L) + "\n")
+    for fn, label, mem, w, c, pin in lrows:
+        S.setdefault("lambda", {})[f"{fn}:{mem}" + (":pin" if pin else "")] = dict(rtf=f"{w['rtf']:.2f}", med=f"{w['dur_med'] / 1000:.1f}", p90=f"{w['dur_p90'] / 1000:.1f}",
+                                                                                  cost=f"{w['cost_per_audio_h']:.3f}", cold=f"{c['rtt_med'] / 1000:.0f}" if c else "--", coldmax=f"{c['rtt_max'] / 1000:.0f}" if c else "--", cer=f"{w['cer']:.1f}")   # strings: numbers.tex prints floats with one decimal
+
+# deployment (compact, body): the same runs as tab:fullspeed and tab:fulllambda, one line per setting
+if lrows and os.path.isdir(SP):
+    sp = {(r[0], r[1]): r for r in rowsS}
+    D = [("Ours 24-layer int8 + WM", "M3 CPU", sp.get(("Ours 24-layer int8 + word model", "M3 CPU, ONNX Runtime int8"))),
+         ("SPEAK-ASR", "M3 CPU", sp.get((NAME["SPEAK-ASR/whisper-si-exp-10-medium-all"], "M3 CPU, PyTorch fp32"))),
+         ("Ours 24-layer, greedy", "A4000 GPU", sp.get(("Ours 24-layer, greedy", "RTX A4000, fp16"))),
+         ("SPEAK-ASR", "A4000 GPU", sp.get((NAME["SPEAK-ASR/whisper-si-exp-10-medium-all"], "RTX A4000, fp16")))]
+    L = ["\\begin{table}[t]\\centering\\footnotesize\\setlength{\\tabcolsep}{3pt}",
+         "\\caption{Deployment on \\siwild: real-time factor, AWS Lambda \\$ per audio hour, median cold start (s) and CER. Lambda: Arm, int8, one clip per request, threads pinned to the vCPU quota for both systems; SPEAK-ASR is CTranslate2 int8 there, fp32 on the M3. Full results: Tables~\\ref{tab:fullspeed},~\\ref{tab:fulllambda}.}\\label{tab:deploy}",
+         "\\begin{tabular}{llcccc}\\toprule System & Where & RTF & \\$/h & Cold & CER \\\\ \\midrule"]
+    for nm, where, r in D:
+        if r: L.append(f"{nm} & {where} & {r[2]:.3f} & -- & -- & {r[5]:.1f} \\\\")
+    L.append("\\midrule")
+    for fn, label, lm in LFN:
+        if fn.endswith("x86"): continue
+        for mem in (2048, 10240):
+            w, c = LS.get(f"{fn}|{mem}|warm|{lm}|{PIN(fn, mem)}") or LS.get(f"{fn}|{mem}|warm|{lm}"), LS.get(f"{fn}|{mem}|cold")
+            if w: L.append(f"{label.split(' int8')[0].replace('Ours 24-layer', 'Ours 24-layer + WM').replace('Ours 12-layer', 'Ours 12-layer + WM')} & Lambda {mem // 1024}\\,GB & {w['rtf']:.3f} & {w['cost_per_audio_h']:.3f} & "
+                           + (f"{c['rtt_med'] / 1000:.0f}" if c else "--") + f" & {w['cer']:.1f} \\\\")
+    L += ["\\bottomrule\\end{tabular}\\end{table}"]
+    open(f"{T}/deploy.tex", "w").write("\n".join(L) + "\n")
 
 # ================= compact tables for the 6-page paper (full versions above go to the supplement) =================
 SHORTN = {"own-t2+LM": "Ours + word model", "own-t2": "Ours, greedy", "local:ours-int8+LM": "Ours int8 CPU + WM", "local:ours12-int8+LM": "Ours 12-layer int8 + WM",
@@ -211,7 +274,9 @@ PB = S.get("pub", {})
 PUBX = ["sabench", "sabench_clean", "yt", "cs", "omni"]
 # test material a system is known (or its card states) to have trained on: speakers/sentences (SA-Bench) or the same videos (YouTube)
 OWN = {m for m in CROWS if m.startswith(("own", "local:"))}
-SAB_T = {"SPEAK-ASR/whisper-si-exp-10-medium-all", "janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k", "janiduchamika+LM", "kasunw/whisper-large-v3-sinhala"}
+SAB_T = {"SPEAK-ASR/whisper-si-exp-10-medium-all", "janiduchamika/wav2vec2-xls-r-300m-sinhala-general-185k", "janiduchamika+LM", "kasunw/whisper-large-v3-sinhala",
+         "SinhaSpeech/whisper-small-sinhala-run12-best", "heymeowcat/whisper-small-sinhala"}   # cards name OpenSLR-52 / SinhalaASR-Bench as training data
+UNVER = {"yt": {"SinhaSpeech/whisper-small-sinhala-run12-best"}}   # training set private; YouTube 5.8 vs SiWild 25.3
 OVER = {"sabench": SAB_T, "sabench_clean": SAB_T, "yt": OWN | {"SPEAK-ASR/whisper-si-exp-10-medium-all", "qwen3-si-8bit"}}
 def pubv(m, x):
     if m == "qwen3-si-8bit" and x == "omni" and "qwen3-si-8bit-chunked" in PB: m = "qwen3-si-8bit-chunked"   # split at 28 s like every GPU system; whole-clip score in the caption
@@ -223,10 +288,10 @@ CB = {x: min([v for v in c if v is not None], default=None) for x, c in colv.ite
 def cell(m, x, v):
     if v is None: return "--"
     t = bold(v, CB[x], f"{v:.1f}") if CB[x] is not None else f"{v:.1f}"
-    return t + ("$^\\dagger$" if m in OVER.get(x, ()) else "")
+    return t + ("$^\\dagger$" if m in OVER.get(x, ()) else "$^\\ddagger$" if m in UNVER.get(x, ()) else "")
 HD = {"siwild": "\\siwild", "bank": "Bank", "svab": "SVAB", "sabench": "SA-B", "sabench_clean": "SA-B clean", "yt": "YouTube", "cs": "CS", "omni": "Omni"}
 L = ["\\begin{table*}[t]\\centering\\footnotesize\\setlength{\\tabcolsep}{4.5pt}",
-     "\\caption{CER \\% on every test set (pooled over clips; lower is better; best per column in bold). Left: sets no system is known to have trained on. Right: full public test splits; $^\\dagger$ marks a system known, or stated by its model card, to have trained on that test set's speakers and sentences (SA-B) or on other clips of the same videos (YouTube). SA-B clean: the " +
+     "\\caption{CER \\% on every test set (pooled over clips; lower is better; best per column in bold). Left: sets no system is known to have trained on. Right: full public test splits; $^\\dagger$ marks a system known, or stated by its model card, to have trained on that test set's speakers and sentences (SA-B) or on other clips of the same videos (YouTube); $^\\ddagger$: training data not public, overlap likely but unverified. SA-B clean: the " +
      f"{S['n_sabench_clean']:,}" + " SinhalaASR-Bench clips whose sentence shares no five-word run with our word-model corpus. WM: our word model. --: not run." + (f" Qwen3 on Omni: audio split at 28\\,s like every other system (whole clips, as its card runs it: {PB['qwen3-si-8bit']['omni'][0]:.1f}\\%)." if "qwen3-si-8bit" in PB and "omni" in PB["qwen3-si-8bit"] else "") + " WER and the beam-search runs are in the supplement.}\\label{tab:main}",
      "\\begin{tabular}{lr ccc ccccc}\\toprule",
      " & & \\multicolumn{3}{c}{Independent} & \\multicolumn{5}{c}{Public test splits} \\\\ \\cmidrule(lr){3-5}\\cmidrule(lr){6-10}",
@@ -246,7 +311,7 @@ L = ["\\begin{table}[t]\\centering\\footnotesize\\setlength{\\tabcolsep}{3pt}",
 for m in CSR:
     L.append(f"{SHORTN[m]} & " + " & ".join([f"{M[m][x][0]:.1f}" for x in ("siwild", "svab")] + [f"{K[m][x]:.1f}" for x in ("siwild", "svab")] + [f"{LA[m][x]:.0f}" if m in LA and x in LA[m] else "--" for x in ("siwild", "svab")]) + " \\\\")
 L += ["\\bottomrule\\end{tabular}\\end{table}"]
-open(f"{T}/cs.tex", "w").write("\n".join(L) + "\n")
+open(f"{T}/cs.tex", "w").write(fit("\n".join(L)) + "\n")
 
 # test sets (compact)
 SETS2 = [("\\siwild", "siwild", "none: no source video in any training list we checked"),
@@ -270,13 +335,15 @@ L = ["\\begin{table}[t]\\centering\\footnotesize\\setlength{\\tabcolsep}{2.6pt}"
      "\\caption{\\siwild{} sources: clips kept / cut, clips with English words (EN), minutes, and CER \\% per video. Std: standard YouTube licence (audio not redistributed); others CC BY. Channels are credited in the dataset card.}\\label{tab:videos}",
      "\\begin{tabular}{l l l r r r ccc}\\toprule Video & Genre & Lic. & Kept & EN & Min. & Ours+WM & SPEAK & Base \\\\ \\midrule"]
 sv3 = ["own-t2+LM", "SPEAK-ASR/whisper-si-exp-10-medium-all", "hf-audio/omniasr-ctc-300m-v2"]
-for v in sorted(info, key=lambda v: (-kept[v], v)):
+EMPTY = [v for v in info if not kept[v]]   # candidate videos that gave no usable clip: not listed, counted in the totals
+L[1] = L[1].replace("}\\label", f" {['No', 'One', 'Two', 'Three'][len(EMPTY)]} further videos ({sum(ncand[v] for v in EMPTY)} candidate clips) gave no usable clip; they are not listed but are counted in the totals.}}\\label", 1)
+for v in sorted((v for v in info if kept[v]), key=lambda v: (-kept[v], v)):
     lic = "CC" if info[v].get("license") else "std"
     cer = [f"{V[v][s]:.1f}" if v in V else "--" for s in sv3]
     L.append(f"\\texttt{{{v.replace('_', '\\_')}}} & {GEN.get(v, '')} & {lic} & {kept[v]}/{ncand[v]} & {latin[v]} & {dur[v] / 60:.1f} & " + " & ".join(cer) + " \\\\")
 L.append(f"\\midrule All & & & {sum(kept.values())}/{sum(ncand.values())} & {sum(latin.values())} & {sum(dur.values()) / 60:.1f} & " + " & ".join(f"{M[s]['siwild'][0]:.1f}" for s in sv3) + " \\\\")
 L += ["\\bottomrule\\end{tabular}\\end{table}"]
-open(f"{T}/videos.tex", "w").write("\n".join(L) + "\n")
+open(f"{T}/videos.tex", "w").write(fit("\n".join(L)) + "\n")
 
 # noise curve (compact)
 if C:
@@ -293,16 +360,16 @@ if C:
     for m in CRW:
         L.append(f"{SHORTN[m]} & " + " & ".join(bold(cv(m, *pc), cb[pc], f"{cv(m, *pc):.1f}") for pc in CC) + " \\\\")
     L += ["\\bottomrule\\end{tabular}\\end{table}"]
-    open(f"{T}/curve.tex", "w").write("\n".join(L) + "\n")
+    open(f"{T}/curve.tex", "w").write(fit("\n".join(L)) + "\n")
 
 # ablation (compact): difference and significance; intervals in the supplement
 L = ["\\begin{table}[t]\\centering\\footnotesize\\setlength{\\tabcolsep}{3pt}",
-     "\\caption{Effect of each component: paired CER difference in points (negative: first system better); $^\\ast$: 95\\% bootstrap interval excludes zero. Intervals are in the supplement.}\\label{tab:ablation}",
+     "\\caption{Effect of each component: paired CER difference in points (negative: first system better); $^\\ast$: 95\\% bootstrap interval excludes zero. Intervals, beam-search and seed rows are in the supplement.}\\label{tab:ablation}",
      "\\begin{tabular}{lccc}\\toprule Comparison & \\siwild & Bank & SVAB \\\\ \\midrule"]
 LAB2 = {"fine-tuned vs base (greedy)": "Fine-tuned $-$ base (greedy)", "noise training (t2) vs before (teacher24)": "Stage 2 $-$ stage 1 (greedy)",
         "real-noise module: t2 vs same stage 2 without it (greedy)": "\\quad real-noise module only", "stage-2 data without real noise vs stage 1 (greedy)": "\\quad stage-2 data only",
         "word model": "With $-$ without word model", "int8 CPU vs fp16 GPU": "int8 CPU $-$ fp16 GPU, greedy", "int8 CPU vs fp16 GPU, with word model": "int8 CPU $-$ fp16 GPU, WM",
-        "12 layers vs 24 layers (int8, greedy)": "12 $-$ 24 layers (int8, greedy)", "SPEAK-ASR beam 5 vs greedy": "SPEAK-ASR beam 5 $-$ greedy", "kasunw beam 5 vs greedy": "kasunw beam 5 $-$ greedy"}
+        "12 layers vs 24 layers (int8, greedy)": "12 $-$ 24 layers (int8, greedy)"}  # beam and seed rows: full_ablation only (page budget)
 for k, lab in LAB2.items():
     if k not in AB: continue
     cells = []
@@ -310,11 +377,6 @@ for k, lab in LAB2.items():
         if x not in AB[k]: cells.append("--"); continue
         d, lo, hi, p = AB[k][x]; cells.append(f"${d:+.1f}$" + ("$^\\ast$" if lo > 0 or hi < 0 else ""))
     L.append(f"{lab} & " + " & ".join(cells) + " \\\\")
-if "seeds" in S:
-    G, GL = S["seeds"]["greedy"], S["seeds"]["lm"]
-    L.append("\\midrule \\multicolumn{4}{l}{\\textit{Stage 2, three seeds: CER mean $\\pm$ s.d.}} \\\\")
-    L.append("Greedy & " + " & ".join(f"{st.mean(G[x]):.1f}$\\pm${st.stdev(G[x]):.1f}" for x in ("siwild", "bank", "svab")) + " \\\\")
-    if all(len(GL[x]) == 3 for x in GL): L.append("With word model & " + " & ".join(f"{st.mean(GL[x]):.1f}$\\pm${st.stdev(GL[x]):.1f}" for x in ("siwild", "bank", "svab")) + " \\\\")
 L += ["\\bottomrule\\end{tabular}\\end{table}"]
 open(f"{T}/ablation.tex", "w").write("\n".join(L) + "\n")
 
@@ -333,7 +395,7 @@ def walk(o, k):
         put(k + ":ad", f"{abs(d):.1f}")
     elif isinstance(o, list) and len(o) == 2 and k.split(":")[0] in ("main", "pub"):
         put(k + ":cer", f"{o[0]:.1f}"); put(k + ":wer", f"{o[1]:.1f}")
-    elif isinstance(o, list) and len(o) == 3 and k.startswith("curve"):
+    elif isinstance(o, list) and len(o) == 3 and k.startswith(("curve", "seeds")):
         import statistics as st; put(k + ":m", f"{st.mean(o):.1f}"); put(k + ":sd", f"{st.stdev(o):.1f}")
     elif isinstance(o, (int, float)): put(k, (f"{o:.0f}" if k.startswith("latin") else f"{o:.1f}") if isinstance(o, float) else f"{o:,}")
     elif isinstance(o, str): put(k, o)

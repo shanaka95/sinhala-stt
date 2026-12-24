@@ -1,6 +1,6 @@
 \begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{2.4pt}
 \caption{Held-out noise: CER \% with MUSAN noise, music or 3--6-speaker babble that no system trained on, at the SNR (dB) shown; mean of three noise draws (largest s.d. 4.2). Best per column in bold. All 12 conditions with s.d.\ are in the supplement.}\label{tab:curve}
-\begin{tabular}{l ccccc cc}\toprule & \multicolumn{5}{c}{Bank (read)} & \multicolumn{2}{c}{SVAB (code-sw.)} \\ \cmidrule(lr){2-6}\cmidrule(lr){7-8}
+\resizebox{\columnwidth}{!}{\begin{tabular}{l ccccc cc}\toprule & \multicolumn{5}{c}{Bank (read)} & \multicolumn{2}{c}{SVAB (code-sw.)} \\ \cmidrule(lr){2-6}\cmidrule(lr){7-8}
 System & clean & N0 & M0 & B5 & B0 & clean & B0 \\ \midrule
 Ours + word model & 4.3 & 10.4 & 14.1 & \textbf{11.9} & \textbf{32.1} & \textbf{8.8} & 43.3 \\
 Ours, greedy & 7.6 & 14.6 & 18.5 & 16.8 & 36.1 & 11.3 & \textbf{43.1} \\
@@ -9,4 +9,4 @@ SPEAK-ASR Whisper-medium & 6.0 & 15.4 & 18.5 & 23.2 & 53.2 & 21.9 & 56.6 \\
 janiduchamika XLS-R + WM & \textbf{3.2} & 12.4 & 19.4 & 17.2 & 47.7 & 41.3 & 64.1 \\
 TriLinSL w2v-BERT 2.0 + WM & 3.7 & \textbf{8.7} & \textbf{12.4} & 12.5 & 38.0 & 39.4 & 64.7 \\
 omniASR-CTC-300M (base) & 11.1 & 29.2 & 39.6 & 40.3 & 79.2 & 37.8 & 73.0 \\
-\bottomrule\end{tabular}\end{table}
+\bottomrule\end{tabular}}\end{table}

@@ -13,3 +13,7 @@ __pycache__/
 *.log
 !eval/results/*.log
 *.blg
+!eval/*.log
+!eval/qwen/*.log
+!deploy/**/*.log
+!experiments/**/*.log

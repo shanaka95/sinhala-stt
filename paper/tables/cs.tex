@@ -1,6 +1,6 @@
 \begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{3pt}
 \caption{Code-switching. Script-blind CER \% counts an English word written in Sinhala letters as correct. EN recall \%: share of the reference's English words spelled identically in Latin script (116 in \siwild, 132 in SVAB).}\label{tab:cs}
-\begin{tabular}{l cc cc cc}\toprule & \multicolumn{2}{c}{CER} & \multicolumn{2}{c}{Script-blind} & \multicolumn{2}{c}{EN recall} \\ \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+\resizebox{\columnwidth}{!}{\begin{tabular}{l cc cc cc}\toprule & \multicolumn{2}{c}{CER} & \multicolumn{2}{c}{Script-blind} & \multicolumn{2}{c}{EN recall} \\ \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
 System & \siwild & SVAB & \siwild & SVAB & \siwild & SVAB \\ \midrule
 Ours + word model & 11.7 & 8.8 & 7.9 & 6.5 & 50 & 75 \\
 Ours, greedy & 12.6 & 11.3 & 8.0 & 7.4 & 40 & 57 \\
@@ -10,4 +10,4 @@ kasunw Whisper-large-v3 & 23.3 & 28.5 & 11.4 & 4.5 & 3 & 36 \\
 Qwen3-ASR-0.6B Sinhala & 18.8 & 11.2 & 11.0 & 6.4 & 49 & 77 \\
 janiduchamika XLS-R + WM & 18.5 & 41.3 & 8.6 & 8.6 & 0 & 0 \\
 TriLinSL w2v-BERT 2.0 + WM & 19.6 & 39.4 & 9.1 & 12.4 & 1 & 0 \\
-\bottomrule\end{tabular}\end{table}
+\bottomrule\end{tabular}}\end{table}

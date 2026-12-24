@@ -1,0 +1,5 @@
+## draft 763.9 M 1647 MB
+## own-teacher24 315.6 M 746 MB
+   bank {'n': 100, 'wer': 47.1, 'cer': 9.9, 'cer_nospace': 9.5, 'skel_cer': 5.4, 'latin_recall': None, 'rtf': 0.0047, 'p95_s': 0.04}
+   svab {'n': 56, 'wer': 44.5, 'cer': 14.4, 'cer_nospace': 15.1, 'skel_cer': 8.6, 'latin_recall': 47.7, 'rtf': 0.0085, 'p95_s': 0.03}
+DRAFT_DONE

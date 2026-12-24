@@ -1,0 +1,30 @@
+>> whisper SinhaSpeech/whisper-small-sinhala-run12-best SinhaSpeech/whisper-small-sinhala-run12-best openai/whisper-small
+## SinhaSpeech/whisper-small-sinhala-run12-best 241.7 M 560 MB
+   sabench {'n': 9292, 'wer': 20.8, 'cer': 5.6, 'cer_nospace': 5.0, 'skel_cer': 1.2, 'latin_recall': 0.1, 'rtf': 0.0902, 'p95_s': 0.66}
+   yt_clean {'n': 390, 'wer': 16.0, 'cer': 5.9, 'cer_nospace': 6.1, 'skel_cer': 3.7, 'latin_recall': 93.0, 'rtf': 0.1325, 'p95_s': 2.09}
+   yt_noisy {'n': 15, 'wer': 11.7, 'cer': 2.8, 'cer_nospace': 2.7, 'skel_cer': 0.4, 'latin_recall': 100.0, 'rtf': 0.1336, 'p95_s': 2.0}
+   cs {'n': 62, 'wer': 56.5, 'cer': 52.8, 'cer_nospace': 58.5, 'skel_cer': 16.7, 'latin_recall': 15.0, 'rtf': 0.1223, 'p95_s': 1.53}
+   omni {'n': 111, 'wer': 33.9, 'cer': 15.9, 'cer_nospace': 16.1, 'skel_cer': 12.3, 'latin_recall': None, 'rtf': 0.1318, 'p95_s': 12.51}
+>> whisper heymeowcat/whisper-small-sinhala heymeowcat/whisper-small-sinhala openai/whisper-small
+## heymeowcat/whisper-small-sinhala 241.7 M 560 MB
+   sabench {'n': 9292, 'wer': 16.7, 'cer': 3.6, 'cer_nospace': 3.3, 'skel_cer': 1.5, 'latin_recall': 86.7, 'rtf': 0.0868, 'p95_s': 0.64}
+   yt_clean {'n': 390, 'wer': 59.4, 'cer': 37.1, 'cer_nospace': 38.9, 'skel_cer': 24.1, 'latin_recall': 0.0, 'rtf': 0.1343, 'p95_s': 1.78}
+   yt_noisy {'n': 15, 'wer': 65.3, 'cer': 35.8, 'cer_nospace': 37.9, 'skel_cer': 23.7, 'latin_recall': 0.0, 'rtf': 0.1376, 'p95_s': 1.95}
+   cs {'n': 62, 'wer': 71.9, 'cer': 68.2, 'cer_nospace': 75.3, 'skel_cer': 19.3, 'latin_recall': 0.2, 'rtf': 0.1399, 'p95_s': 1.59}
+   omni {'n': 111, 'wer': 77.3, 'cer': 45.9, 'cer_nospace': 47.4, 'skel_cer': 40.1, 'latin_recall': None, 'rtf': 0.1111, 'p95_s': 11.09}
+>> whisper Lingalingeswaran/whisper-small-sinhala Lingalingeswaran/whisper-small-sinhala openai/whisper-small
+## Lingalingeswaran/whisper-small-sinhala 241.7 M 560 MB
+   sabench {'n': 9292, 'wer': 37.4, 'cer': 9.2, 'cer_nospace': 8.6, 'skel_cer': 3.9, 'latin_recall': 73.2, 'rtf': 0.0852, 'p95_s': 0.62}
+   yt_clean {'n': 390, 'wer': 81.5, 'cer': 48.3, 'cer_nospace': 49.8, 'skel_cer': 28.4, 'latin_recall': 0.0, 'rtf': 0.1456, 'p95_s': 3.02}
+   yt_noisy {'n': 15, 'wer': 106.5, 'cer': 61.4, 'cer_nospace': 60.1, 'skel_cer': 34.3, 'latin_recall': 0.0, 'rtf': 0.1503, 'p95_s': 3.07}
+   cs {'n': 62, 'wer': 72.4, 'cer': 67.4, 'cer_nospace': 75.0, 'skel_cer': 19.6, 'latin_recall': 5.9, 'rtf': 0.1392, 'p95_s': 1.62}
+   omni {'n': 111, 'wer': 78.6, 'cer': 46.9, 'cer_nospace': 47.3, 'skel_cer': 37.2, 'latin_recall': None, 'rtf': 0.1325, 'p95_s': 13.65}
+>> omni_ctc hf-audio/omniasr-ctc-1b-v2
+## hf-audio/omniasr-ctc-1b-v2 975.7 M 2224 MB
+   sabench {'n': 9292, 'wer': 71.9, 'cer': 48.9, 'cer_nospace': 52.7, 'skel_cer': 39.0, 'latin_recall': 5.1, 'rtf': 0.0183, 'p95_s': 0.11}
+   yt_clean {'n': 390, 'wer': 57.4, 'cer': 29.2, 'cer_nospace': 31.6, 'skel_cer': 13.4, 'latin_recall': 3.2, 'rtf': 0.0118, 'p95_s': 0.13}
+   yt_noisy {'n': 15, 'wer': 65.7, 'cer': 35.1, 'cer_nospace': 37.8, 'skel_cer': 26.2, 'latin_recall': 26.3, 'rtf': 0.0117, 'p95_s': 0.12}
+   cs {'n': 62, 'wer': 61.4, 'cer': 54.1, 'cer_nospace': 61.6, 'skel_cer': 11.8, 'latin_recall': 18.5, 'rtf': 0.0126, 'p95_s': 0.13}
+   omni {'n': 111, 'wer': 36.2, 'cer': 9.2, 'cer_nospace': 9.0, 'skel_cer': 5.4, 'latin_recall': None, 'rtf': 0.01, 'p95_s': 0.98}
+>> SKIP hf-audio/omniasr-llm-300m-v2 (only 3G free)
+PUB2_DONE

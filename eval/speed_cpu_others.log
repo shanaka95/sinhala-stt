@@ -1,0 +1,15 @@
+SPEAK-ASR, faster-whisper int8 RTF 1.527 median 13.98s p90 24.33s
+Traceback (most recent call last):
+RuntimeError: No position encodings are defined for positions >= 448, but got position 448
+SPEAK-ASR, PyTorch fp32 RTF 0.907 median 9.06s p90 14.22s
+janiduchamika, PyTorch fp32 RTF 0.047 median 0.48s p90 0.64s
+TriLinSL, PyTorch fp32 RTF 0.081 median 0.84s p90 1.13s
+omniASR-CTC-300M (base), PyTorch fp32 RTF 0.049 median 0.51s p90 0.69s
+omniASR-CTC-1B, PyTorch fp32 RTF 0.112 median 1.17s p90 1.51s
+Traceback (most recent call last):
+    raise LocalEntryNotFoundError(
+huggingface_hub.errors.LocalEntryNotFoundError: Cannot find the requested files in the disk cache and outgoing traffic has been disabled. To enable hf.co look-ups and downloads online, set 'local_files_only' to False.
+Traceback (most recent call last):
+    raise OSError(
+OSError: We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.
+CPU_OTHERS_DONE

@@ -1,0 +1,8 @@
+>> omni_llm hf-audio/omniasr-llm-300m-v2
+## hf-audio/omniasr-llm-300m-v2 1638.5 M 3502 MB
+   sabench {'n': 9292, 'wer': 50.2, 'cer': 15.4, 'cer_nospace': 14.3, 'skel_cer': 4.8, 'latin_recall': 0.2, 'rtf': 0.0688, 'p95_s': 0.5}
+   yt_clean {'n': 390, 'wer': 55.5, 'cer': 31.2, 'cer_nospace': 33.2, 'skel_cer': 14.8, 'latin_recall': 0.1, 'rtf': 0.1343, 'p95_s': 2.32}
+   yt_noisy {'n': 15, 'wer': 62.9, 'cer': 33.1, 'cer_nospace': 33.7, 'skel_cer': 17.4, 'latin_recall': 0.0, 'rtf': 0.1295, 'p95_s': 2.19}
+   cs {'n': 62, 'wer': 66.9, 'cer': 67.3, 'cer_nospace': 76.0, 'skel_cer': 7.7, 'latin_recall': 0.2, 'rtf': 0.1282, 'p95_s': 1.43}
+   omni {'n': 111, 'wer': 28.1, 'cer': 8.9, 'cer_nospace': 8.8, 'skel_cer': 5.7, 'latin_recall': None, 'rtf': 0.1356, 'p95_s': 12.9}
+PUB3_DONE

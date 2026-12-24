@@ -1,9 +1,25 @@
 \begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Speed on the 82 \siwild{} clips (14.2\,min): real-time factor (processing time / audio duration; lower is faster), mean $\pm$ s.d. over $n$ full passes on otherwise idle hardware. GPU: one clip at a time, after a warm-up clip, CUDA synchronised around each clip; CPU: the released \texttt{transcribe.py} pipeline, decoding included. Audio loading is excluded.}\label{tab:fullspeed}
-\begin{tabular}{llcc}\toprule System & Hardware & RTF & $n$ \\ \midrule
-Ours 24-layer int8 & Apple M3 CPU, int8 & 0.062 $\pm$ 0.000 & 5 \\
-Ours 24-layer int8 + word model & Apple M3 CPU, int8 & 0.063 $\pm$ 0.000 & 5 \\
-Ours 12-layer int8 & Apple M3 CPU, int8 & 0.043 $\pm$ 0.001 & 5 \\
-Ours 12-layer int8 + word model & Apple M3 CPU, int8 & 0.045 $\pm$ 0.000 & 5 \\
-Qwen3-ASR-0.6B Sinhala (8-bit) & Apple M3 GPU, MLX & 0.162 $\pm$ 0.000 & 3 \\
+\caption{Speed on the 82 \siwild{} clips (14.2\,min) on otherwise idle hardware: real-time factor (processing time / audio duration; lower is faster), mean $\pm$ s.d. over $n$ full passes, and the \siwild{} CER of the same run, which checks that each build transcribes as in the main results. One clip at a time after a warm-up clip; audio loading excluded. Ours: the released \texttt{transcribe.py}, decoding included. Apple M3: 8 cores, 24\,GB. Whisper models decode greedily with up to 440 new tokens; the CTranslate2 runs raise its decoding limit, which otherwise stops Sinhala outputs at 224 tokens.}\label{tab:fullspeed}
+\begin{tabular}{llccc}\toprule System & Hardware, runtime & RTF & $n$ & CER \\ \midrule
+Ours 12-layer int8 & M3 CPU, ONNX Runtime int8 & 0.043 $\pm$ 0.001 & 5 & 16.4 \\
+Ours 12-layer int8 + word model & M3 CPU, ONNX Runtime int8 & 0.045 $\pm$ 0.000 & 5 & 16.8 \\
+Ours 24-layer int8 & M3 CPU, ONNX Runtime int8 & 0.062 $\pm$ 0.000 & 5 & 12.7 \\
+Ours 24-layer int8 + word model & M3 CPU, ONNX Runtime int8 & 0.063 $\pm$ 0.000 & 5 & 11.6 \\
+Ours 24-layer & M3 CPU, PyTorch fp32 & 0.048 & 1 & 12.8 \\
+Ours 24-layer, greedy & RTX A4000, fp16 & 0.003 $\pm$ 0.000 & 3 & 12.6 \\
+SPEAK-ASR Whisper-medium & M3 CPU, CTranslate2 int8 & 1.527 & 1 & 9.9 \\
+SPEAK-ASR Whisper-medium & M3 CPU, PyTorch fp32 & 0.907 & 1 & 8.7 \\
+SPEAK-ASR Whisper-medium & RTX A4000, fp16 & 0.223 $\pm$ 0.004 & 3 & 8.8 \\
+kasunw Whisper-large-v3 & M3 CPU, CTranslate2 int8 & 4.523 & 1 & 23.1 \\
+kasunw Whisper-large-v3 & M3 CPU, PyTorch fp32 & 2.865 & 1 & 23.2 \\
+kasunw Whisper-large-v3 & RTX A4000, fp16 & 0.334 $\pm$ 0.016 & 3 & 23.3 \\
+Qwen3-ASR-0.6B Sinhala (8-bit) & M3 GPU, MLX & 0.162 $\pm$ 0.000 & 3 & 18.8 \\
+janiduchamika XLS-R & M3 CPU, ONNX int8 & 0.048 & 1 & 21.4 \\
+janiduchamika XLS-R & M3 CPU, PyTorch fp32 & 0.047 & 1 & 20.7 \\
+janiduchamika XLS-R & RTX A4000, fp16 & 0.003 $\pm$ 0.000 & 3 & 20.8 \\
+TriLinSL w2v-BERT 2.0 & M3 CPU, PyTorch fp32 & 0.081 & 1 & 20.5 \\
+TriLinSL w2v-BERT 2.0 & RTX A4000, fp16 & 0.024 $\pm$ 0.001 & 3 & 20.7 \\
+omniASR-CTC-300M (our base) & M3 CPU, PyTorch fp32 & 0.049 & 1 & 23.6 \\
+omniASR-CTC-300M (our base) & RTX A4000, fp16 & 0.003 $\pm$ 0.000 & 3 & 23.6 \\
+omniASR-CTC-1B & M3 CPU, PyTorch fp32 & 0.112 & 1 & 19.8 \\
 \bottomrule\end{tabular}\end{table}

@@ -4,8 +4,8 @@
 \siwild{} (ours) & 82 & 0.24 & real noise, vlogs/news, code-switched & 8 & none: no source video in any training list we could check \\
 Bank \cite{hf_bank} & 100 & 0.19 & clean read, one speaker, banking & 16 & none known (training data of baselines undisclosed) \\
 SVAB \cite{hf_svab} & 56 & 0.05 & synthetic TTS, voice-agent commands, code-switched & 0 & none known \\
-SinhalaASR-Bench \cite{hf_sabench} & 9,292 & 11.31 & read OpenSLR-52 utterances & 1308 & all 22 speakers excluded from ours; 7473 of 9292 utterances in SPEAK-ASR's OpenSLR \emph{train} split \\
-SPEAK-ASR YouTube test \cite{hf_speakyt} & 405 & 0.93 & YouTube talk & 23 & 400 of 405 clips come from 48 videos that also appear in its train split, which ours and SPEAK-ASR trained on; Qwen3 trained on both splits, re-split by channel \\
+SinhalaASR-Bench \cite{hf_sabench} & 9,292 & 11.31 & read OpenSLR-52 utterances & 1308 & all 22 speakers excluded from ours; 7473 of 9292 utterances in SPEAK-ASR's OpenSLR \emph{train} split; janiduchamika, kasunw and SinhaSpeech name OpenSLR-52 as training data, heymeowcat SinhalaASR-Bench itself \\
+SPEAK-ASR YouTube test \cite{hf_speakyt} & 405 & 0.93 & YouTube talk & 23 & 400 of 405 clips come from 48 videos that also appear in its train split, which ours and SPEAK-ASR trained on; Qwen3 trained on both splits, re-split by channel; SinhaSpeech's training set is private \\
 Code-switched test \cite{hf_cs} & 62 & 0.14 & read, code-switched & 0 & test speakers 04--06 disjoint from train speakers 01--03 \\
 Omnilingual test \cite{omniasr2025} & 111 & 1.92 & mixed, crowd-sourced & 38 & its train split is in our training data and in Omnilingual ASR's \\
 \bottomrule\end{tabular}\end{table*}

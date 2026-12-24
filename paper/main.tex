@@ -17,6 +17,9 @@
 \hypersetup{pdfauthor={Shanaka A. Samarakoon}}
 \newcommand{\tbd}[1]{\textcolor{red}{[#1]}}
 \newcommand{\siwild}{SiWild}
+% Appendix with every result table (arXiv copy). The SCSE copy sets \appendixfalse to keep the 6-page limit.
+\newif\ifappendix\appendixtrue
+\newcommand{\videos}{\ifappendix Table~\ref{tab:fullvideos} in the appendix\else the dataset card\fi}
 
 \begin{document}
 
@@ -38,5 +41,21 @@ Sinhala, speech recognition, code-switching, noise robustness, benchmark, low-re
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
+
+\ifappendix
+\clearpage\onecolumn
+\appendices
+\section{Full results}\label{app:full}
+Every table below is generated from the released per-clip outputs by \texttt{eval/analyze.py} and \texttt{eval/make\_tables.py}; nothing is typed by hand.\suppressfloats[t]   % keep the heading above the first table
+\input{tables/full_main}
+\input{tables/full_ablation}
+\input{tables/full_curve}
+\input{tables/cs}
+\IfFileExists{tables/full_pub.tex}{\input{tables/full_pub}}{}
+\IfFileExists{tables/full_speed.tex}{\input{tables/full_speed}}{}
+\IfFileExists{tables/full_lambda.tex}{\input{tables/full_lambda}}{}
+\input{tables/full_sets}
+\input{tables/full_videos}
+\fi
 
 \end{document}

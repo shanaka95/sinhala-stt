@@ -1,0 +1,30 @@
+Loading weights:   0%|          | 0/422 [00:00<?, ?it/s]Loading weights: 100%|██████████| 422/422 [00:00<00:00, 12903.29it/s]
+logits ready 240 {'read': 80, 'youtube': 77, 'codesw': 62, 'omni': 20, 'noise10': 239, 'music10': 239, 'babble10': 239, 'room': 239, 'webcam': 239, 'phone': 239}
+tune (0.4, 0.0) cer 16.8 wer 43.5
+tune (0.4, 0.5) cer 16.8 wer 43.7
+tune (0.4, 1.0) cer 16.8 wer 43.7
+tune (0.4, 1.5) cer 16.8 wer 44.3
+tune (0.5, 0.0) cer 16.7 wer 42.6
+tune (0.5, 0.5) cer 16.7 wer 42.5
+tune (0.5, 1.0) cer 16.7 wer 42.5
+tune (0.5, 1.5) cer 16.7 wer 43.3
+tune (0.6, 0.0) cer 17.0 wer 42.9
+tune (0.6, 0.5) cer 16.8 wer 42.5
+tune (0.6, 1.0) cer 16.8 wer 42.4
+tune (0.6, 1.5) cer 16.7 wer 42.6
+tune (0.7, 0.0) cer 17.3 wer 43.7
+tune (0.7, 0.5) cer 17.2 wer 43.1
+tune (0.7, 1.0) cer 17.0 wer 43.0
+tune (0.7, 1.5) cer 16.9 wer 42.8
+BEST (0.5, 0.5) greedy on tune (20.1, 56.4)
+SET read (letters%, words%) plain (11.9, 44.8) with LM (8.9, 29.5)
+SET youtube (letters%, words%) plain (15.0, 47.1) with LM (11.7, 33.3)
+SET codesw (letters%, words%) plain (7.2, 24.4) with LM (5.6, 15.3)
+SET omni (letters%, words%) plain (9.4, 35.1) with LM (6.6, 22.4)
+SET noise10 (letters%, words%) plain (13.7, 43.6) with LM (10.6, 29.1)
+SET music10 (letters%, words%) plain (14.4, 44.6) with LM (10.9, 29.5)
+SET babble10 (letters%, words%) plain (21.1, 53.9) with LM (16.5, 37.4)
+SET room (letters%, words%) plain (18.1, 51.4) with LM (14.9, 35.9)
+SET webcam (letters%, words%) plain (14.3, 44.6) with LM (11.7, 31.0)
+SET phone (letters%, words%) plain (14.6, 44.9) with LM (11.7, 30.9)
+LMEVALDONE

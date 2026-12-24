@@ -1,0 +1,4 @@
+held-out texts 2207 banned 5-word runs 11317
+000_00000.parquet {'web': 25429409, 'wiki': 0, 'ours': 0, 'banned': 2480}
+train-00000-of-00001.parquet {'web': 25429409, 'wiki': 322893, 'ours': 0, 'banned': 2528}
+CORPUSDONE {'web': 25429409, 'wiki': 322893, 'ours': 48880, 'banned': 2914}

@@ -1,0 +1,380 @@
+Loading weights:   0%|          | 0/422 [00:00<?, ?it/s]Loading weights:  27%|██▋       | 114/422 [00:00<00:00, 1135.38it/s]Loading weights:  54%|█████▍    | 228/422 [00:00<00:00, 1129.76it/s]Loading weights:  81%|████████  | 341/422 [00:00<00:00, 1104.48it/s]Loading weights: 100%|██████████| 422/422 [00:00<00:00, 1191.52it/s]
+params M 315.6 train h {'cs': 1.2, 'yt': 7.2, 'biz': 1.6, 'en': 10.1, 'yodas': 0.1, 'parl': 33.2, 'pod': 3.4, 'omni': 7.4, 'slr': 80.0} val 997 vocab 118
+step 100 loss 1.151 gn 21.15 lr 1.0e-05 1.825s/step 83x realtime vram 8.5G
+step 200 loss 1.129 gn 4.99 lr 2.0e-05 1.379s/step 111x realtime vram 8.5G
+step 300 loss 1.118 gn 6.72 lr 3.0e-05 1.347s/step 113x realtime vram 8.6G
+step 400 loss 1.175 gn 12.32 lr 4.0e-05 1.367s/step 112x realtime vram 8.6G
+step 500 loss 1.128 gn 7.98 lr 5.0e-05 1.341s/step 113x realtime vram 8.6G
+step 600 loss 1.177 gn 8.91 lr 5.0e-05 1.364s/step 113x realtime vram 8.6G
+step 700 loss 1.157 gn 5.04 lr 5.0e-05 1.350s/step 112x realtime vram 8.6G
+step 800 loss 1.207 gn 3.21 lr 5.0e-05 1.364s/step 111x realtime vram 8.6G
+step 900 loss 1.173 gn 41.09 lr 5.0e-05 1.364s/step 112x realtime vram 8.6G
+step 1000 loss 1.210 gn 4.44 lr 5.0e-05 1.325s/step 114x realtime vram 8.6G
+EVAL 1000 26.34 {"cs": {"cer": 7.62, "wer": 25.91, "skel": 5.9, "latin": 66.2}, "parl": {"cer": 22.64, "wer": 63.58, "skel": 17.5, "latin": 0.0}, "pod": {"cer": 12.73, "wer": 39.31, "skel": 7.19, "latin": 50.4}, "slr": {"cer": 16.29, "wer": 54.7, "skel": 8.55, "latin": 17.9}, "yt": {"cer": 19.72, "wer": 53.23, "skel": 13.54, "latin": 46.5}}
+   R පුද්ගලයකු 
+   H උද්ගලයතු
+   R තම ගමට පැමිණෙන විට පිළිගැනීමේ 
+   H තම ගමට පැමිණෙන විට පිළි ගැනීමේ
+   R සහ empathize කරන එක ඒ වගේම තව පනුසෙක් එක්වා තේරුම් ගැනීමේ හැකියාව ඒකත් එක්ක පුලුවන් තරම් ප්රශ්න අහන්ද 
+   H සහ em්pratize කරන එක ඒ වගේම තව මනුසෙක්ව තේරුම් ගැනීමේ හැකියාව ඒකත් එක පුළුවන් තරන් ප්රශ්න අහන්ද
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.35it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.35it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.09it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.09it/s]
+step 1100 loss 1.150 gn 14.24 lr 5.0e-05 1.361s/step 112x realtime vram 8.6G
+step 1200 loss 1.181 gn 4.40 lr 5.0e-05 1.358s/step 111x realtime vram 8.6G
+step 1300 loss 1.149 gn 4.99 lr 4.9e-05 1.328s/step 116x realtime vram 8.6G
+step 1400 loss 1.118 gn 5.08 lr 4.9e-05 1.322s/step 114x realtime vram 8.6G
+step 1500 loss 1.132 gn 9.11 lr 4.9e-05 1.308s/step 115x realtime vram 8.6G
+step 1600 loss 1.116 gn 5.18 lr 4.9e-05 1.300s/step 117x realtime vram 8.6G
+step 1700 loss 1.148 gn 7.83 lr 4.9e-05 1.308s/step 117x realtime vram 8.6G
+step 1800 loss 1.111 gn 9.59 lr 4.9e-05 1.269s/step 119x realtime vram 8.6G
+step 1900 loss 1.117 gn 3.40 lr 4.9e-05 1.262s/step 120x realtime vram 8.6G
+step 2000 loss 1.102 gn 41.80 lr 4.9e-05 1.307s/step 116x realtime vram 8.6G
+EVAL 2000 25.43 {"cs": {"cer": 6.81, "wer": 24.66, "skel": 6.69, "latin": 66.2}, "parl": {"cer": 21.77, "wer": 61.07, "skel": 16.84, "latin": 0.0}, "pod": {"cer": 12.89, "wer": 39.17, "skel": 7.41, "latin": 49.9}, "slr": {"cer": 15.12, "wer": 55.07, "skel": 7.47, "latin": 39.3}, "yt": {"cer": 19.16, "wer": 50.54, "skel": 13.0, "latin": 49.5}}
+   R පුද්ගලයකු 
+   H පඋද්ගලයකු
+   R තම ගමට පැමිණෙන විට පිළිගැනීමේ 
+   H තම ගමට පැමිණින විට පිළි ගැනීමෙය
+   R සහ empathize කරන එක ඒ වගේම තව පනුසෙක් එක්වා තේරුම් ගැනීමේ හැකියාව ඒකත් එක්ක පුලුවන් තරම් ප්රශ්න අහන්ද 
+   H සහ empatize කරන එක ඒ වගේම තව මනුස්සයෙක් ුම තේරුම් ගැනී මේ හැකියාව ඒකත් එක්ක පුළුවන් තනම් ප්රශ්න අහන්න
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.64it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.64it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.00it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.00it/s]
+step 2100 loss 1.107 gn 9.09 lr 4.9e-05 1.312s/step 117x realtime vram 8.6G
+step 2200 loss 1.077 gn 5.99 lr 4.9e-05 1.311s/step 115x realtime vram 8.6G
+step 2300 loss 1.102 gn 10.26 lr 4.8e-05 1.335s/step 114x realtime vram 8.6G
+step 2400 loss 1.099 gn 3.25 lr 4.8e-05 1.330s/step 114x realtime vram 8.6G
+step 2500 loss 1.059 gn 3.88 lr 4.8e-05 1.338s/step 115x realtime vram 8.6G
+step 2600 loss 1.117 gn 6.33 lr 4.8e-05 1.306s/step 116x realtime vram 8.6G
+step 2700 loss 1.109 gn 5.65 lr 4.8e-05 1.253s/step 123x realtime vram 8.6G
+step 2800 loss 1.046 gn 3.75 lr 4.8e-05 1.251s/step 121x realtime vram 8.6G
+step 2900 loss 1.073 gn 3.52 lr 4.8e-05 1.247s/step 122x realtime vram 8.6G
+step 3000 loss 1.073 gn 5.15 lr 4.7e-05 1.223s/step 122x realtime vram 8.6G
+EVAL 3000 25.21 {"cs": {"cer": 6.21, "wer": 24.32, "skel": 5.9, "latin": 69.7}, "parl": {"cer": 22.2, "wer": 62.13, "skel": 17.8, "latin": 0.0}, "pod": {"cer": 12.25, "wer": 38.84, "skel": 7.46, "latin": 54.3}, "slr": {"cer": 15.28, "wer": 55.26, "skel": 7.7, "latin": 42.9}, "yt": {"cer": 18.46, "wer": 49.72, "skel": 12.79, "latin": 52.9}}
+   R පුද්ගලයකු 
+   H උද්ධරයකු
+   R තම ගමට පැමිණෙන විට පිළිගැනීමේ 
+   H තම ගමට පැමිණින විට පිළිගැනීමේ
+   R සහ empathize කරන එක ඒ වගේම තව පනුසෙක් එක්වා තේරුම් ගැනීමේ හැකියාව ඒකත් එක්ක පුලුවන් තරම් ප්රශ්න අහන්ද 
+   H සහ em්patize කරන එක ඒ වගේම තව මනුස්සයෙක්ම තේරුම් ගැනීමේ හැකියාව ඒකත් දඑක්ක පුළුවන් තරම් ප්රශ්න අහන්ඩ
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.76it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.76it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.15s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.15s/it]
+step 3100 loss 1.069 gn 10.48 lr 4.7e-05 1.258s/step 121x realtime vram 8.6G
+step 3200 loss 1.020 gn 5.48 lr 4.7e-05 1.276s/step 117x realtime vram 8.6G
+step 3300 loss 1.019 gn 7.07 lr 4.7e-05 1.270s/step 119x realtime vram 8.6G
+step 3400 loss 1.056 gn 4.60 lr 4.7e-05 1.270s/step 119x realtime vram 8.6G
+step 3500 loss 1.084 gn 4.47 lr 4.6e-05 1.243s/step 122x realtime vram 8.6G
+step 3600 loss 1.066 gn 30.58 lr 4.6e-05 1.296s/step 118x realtime vram 8.6G
+step 3700 loss 1.069 gn 20.96 lr 4.6e-05 1.289s/step 118x realtime vram 8.6G
+step 3800 loss 1.028 gn 7.65 lr 4.6e-05 1.296s/step 118x realtime vram 8.6G
+step 3900 loss 1.050 gn 7.13 lr 4.6e-05 1.273s/step 120x realtime vram 8.6G
+step 4000 loss 1.024 gn 6.41 lr 4.5e-05 1.277s/step 120x realtime vram 8.6G
+EVAL 4000 24.72 {"cs": {"cer": 6.98, "wer": 21.25, "skel": 5.95, "latin": 70.5}, "parl": {"cer": 21.0, "wer": 58.28, "skel": 16.85, "latin": 0.0}, "pod": {"cer": 12.15, "wer": 37.19, "skel": 7.43, "latin": 54.0}, "slr": {"cer": 15.2, "wer": 53.69, "skel": 7.63, "latin": 28.6}, "yt": {"cer": 18.02, "wer": 48.27, "skel": 12.37, "latin": 52.7}}
+   R පුද්ගලයකු 
+   H උද්ගනයකු
+   R තම ගමට පැමිණෙන විට පිළිගැනීමේ 
+   H තම ගමට පැමිණින විට පිළි ගැනීමේ
+   R සහ empathize කරන එක ඒ වගේම තව පනුසෙක් එක්වා තේරුම් ගැනීමේ හැකියාව ඒකත් එක්ක පුලුවන් තරම් ප්රශ්න අහන්ද 
+   H සහ emptize කරන එක ඒ වගේම තව මනුස්සයෙක්ම තේරුම් ගැනීමේ හැකියාව ඒකත් එක්ක පුළුවන් අරම් ප්රශ්න අහන්ද
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.93it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.93it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.14s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.14s/it]
+step 4100 loss 1.053 gn 5.20 lr 4.5e-05 1.250s/step 121x realtime vram 8.6G
+step 4200 loss 1.037 gn 5.31 lr 4.5e-05 1.280s/step 119x realtime vram 8.6G
+step 4300 loss 1.011 gn 3.41 lr 4.5e-05 1.286s/step 118x realtime vram 8.6G
+step 4400 loss 1.046 gn 3.76 lr 4.4e-05 1.313s/step 116x realtime vram 8.6G
+step 4500 loss 1.020 gn 2.90 lr 4.4e-05 1.274s/step 119x realtime vram 8.6G
+step 4600 loss 1.034 gn 3.73 lr 4.4e-05 1.292s/step 119x realtime vram 8.6G
+step 4700 loss 1.039 gn 3.14 lr 4.4e-05 1.235s/step 122x realtime vram 8.6G
+step 4800 loss 0.986 gn 2.44 lr 4.3e-05 1.230s/step 124x realtime vram 8.6G
+step 4900 loss 1.012 gn 3.00 lr 4.3e-05 1.249s/step 121x realtime vram 8.6G
+step 5000 loss 0.977 gn 4.29 lr 4.3e-05 1.276s/step 118x realtime vram 8.6G
+EVAL 5000 24.13 {"cs": {"cer": 5.71, "wer": 21.82, "skel": 6.27, "latin": 69.9}, "parl": {"cer": 20.81, "wer": 58.22, "skel": 17.13, "latin": 0.0}, "pod": {"cer": 11.85, "wer": 35.68, "skel": 7.18, "latin": 52.5}, "slr": {"cer": 14.47, "wer": 52.86, "skel": 7.63, "latin": 39.3}, "yt": {"cer": 17.4, "wer": 47.1, "skel": 12.19, "latin": 55.1}}
+   R පුද්ගලයකු 
+   H පුද්ගනයතූ
+   R තම ගමට පැමිණෙන විට පිළිගැනීමේ 
+   H තම ගමට පැමිණෙන විට පිළිගැනීමේ
+   R සහ empathize කරන එක ඒ වගේම තව පනුසෙක් එක්වා තේරුම් ගැනීමේ හැකියාව ඒකත් එක්ක පුලුවන් තරම් ප්රශ්න අහන්ද 
+   H සහ empthize කරන එක ඒ වගේම තව මනුස්සයෙක්ම තේරුම් ගැනීමේ හැකියාව ඒකත් එක්ක පුළුවන් අරම් ප්රශ්න අහන්ඩ
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.78it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.78it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.27s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.27s/it]
+step 5100 loss 1.000 gn 3.82 lr 4.3e-05 1.236s/step 122x realtime vram 8.6G
+step 5200 loss 0.989 gn 7.05 lr 4.2e-05 1.299s/step 118x realtime vram 8.6G
+step 5300 loss 1.000 gn 25.63 lr 4.2e-05 1.284s/step 116x realtime vram 8.6G
+step 5400 loss 0.994 gn 6.07 lr 4.2e-05 1.302s/step 119x realtime vram 8.6G
+step 5500 loss 1.016 gn 5.00 lr 4.1e-05 1.299s/step 116x realtime vram 8.6G
+step 5600 loss 1.012 gn 7.06 lr 4.1e-05 1.754s/step 87x realtime vram 8.6G
+step 5700 loss 0.961 gn 7.04 lr 4.1e-05 1.746s/step 87x realtime vram 8.6G
+step 5800 loss 0.989 gn 8.50 lr 4.1e-05 1.286s/step 119x realtime vram 8.6G
+step 5900 loss 0.977 gn 5.47 lr 4.0e-05 0.737s/step 203x realtime vram 8.6G
+step 6000 loss 0.989 gn 3.49 lr 4.0e-05 0.887s/step 171x realtime vram 8.6G
+EVAL 6000 23.08 {"cs": {"cer": 5.51, "wer": 20.0, "skel": 5.39, "latin": 72.4}, "parl": {"cer": 20.14, "wer": 55.71, "skel": 16.59, "latin": 0.0}, "pod": {"cer": 11.44, "wer": 34.65, "skel": 7.16, "latin": 56.6}, "slr": {"cer": 13.72, "wer": 49.63, "skel": 6.93, "latin": 53.6}, "yt": {"cer": 16.85, "wer": 45.98, "skel": 11.65, "latin": 57.9}}
+   R පුද්ගලයකු 
+   H පුද්ගලයකු
+   R තම ගමට පැමිණෙන විට පිළිගැනීමේ 
+   H තම ගමට පැමිණෙන විට පිළිගැනීමේ
+   R සහ empathize කරන එක ඒ වගේම තව පනුසෙක් එක්වා තේරුම් ගැනීමේ හැකියාව ඒකත් එක්ක පුලුවන් තරම් ප්රශ්න අහන්ද 
+   H සහ empathize කරන එක ඒ වගේම තව මනුස්සයෙක්ම තේරුම් ගැනීමේ හැකියාව ඒකත් එක්ක පුළුවන් තරම් ප්රශ්න අහන්ඩ
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.07it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.07it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.10s/it]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.10s/it]
+step 6100 loss 0.960 gn 3.16 lr 4.0e-05 1.009s/step 151x realtime vram 8.6G
+step 6200 loss 0.990 gn 3.06 lr 3.9e-05 0.974s/step 154x realtime vram 8.6G
+step 6300 loss 0.956 gn 4.41 lr 3.9e-05 0.993s/step 155x realtime vram 8.6G
+step 6400 loss 0.963 gn 2.90 lr 3.9e-05 0.995s/step 152x realtime vram 8.6G
+step 6500 loss 0.961 gn 8.79 lr 3.8e-05 0.979s/step 155x realtime vram 8.6G
+step 6600 loss 0.979 gn 5.62 lr 3.8e-05 0.975s/step 158x realtime vram 8.6G
+step 6700 loss 0.940 gn 2.96 lr 3.8e-05 0.970s/step 154x realtime vram 8.6G
+step 6800 loss 0.940 gn 6.33 lr 3.7e-05 0.979s/step 156x realtime vram 8.6G
+step 6900 loss 0.903 gn 4.53 lr 3.7e-05 0.990s/step 154x realtime vram 8.6G
+step 7000 loss 0.961 gn 4.17 lr 3.7e-05 0.982s/step 157x realtime vram 8.6G
+EVAL 7000 22.68 {"cs": {"cer": 4.87, "wer": 19.66, "skel": 5.25, "latin": 74.3}, "parl": {"cer": 20.04, "wer": 55.93, "skel": 16.54, "latin": 0.0}, "pod": {"cer": 11.5, "wer": 34.42, "skel": 7.22, "latin": 62.5}, "slr": {"cer": 13.29, "wer": 50.37, "skel": 7.05, "latin": 50.0}, "yt": {"cer": 16.52, "wer": 44.36, "skel": 11.12, "latin": 60.7}}
+   R පුද්ගලයකු 
+   H උද්ගලයකු
+   R තම ගමට පැමිණෙන විට පිළිගැනීමේ 
+   H තම ගමට පැමිණෙන විට පිළිගැනීමේ
+   R සහ empathize කරන එක ඒ වගේම තව පනුසෙක් එක්වා තේරුම් ගැනීමේ හැකියාව ඒකත් එක්ක පුලුවන් තරම් ප්රශ්න අහන්ද 
+   H සහ empරthize කරන එක ඒ වගේම තව මනුස්සයෙක්ම තේරුම් ගැනීමේ හැකියාව ඒකත් එක්ක පුළුවන් තරම් ප්රශ්න අහන්ඩ
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.82s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.82s/it]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.11s/it]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.11s/it]
+step 7100 loss 0.966 gn 30.32 lr 3.6e-05 0.975s/step 155x realtime vram 8.6G
+step 7200 loss 0.946 gn 3.79 lr 3.6e-05 0.930s/step 163x realtime vram 8.6G
+step 7300 loss 0.909 gn 4.11 lr 3.6e-05 1.119s/step 135x realtime vram 8.6G
+step 7400 loss 0.946 gn 6.70 lr 3.5e-05 1.453s/step 105x realtime vram 8.6G
+step 7500 loss 0.955 gn 4.18 lr 3.5e-05 0.809s/step 187x realtime vram 8.6G
+step 7600 loss 0.933 gn 4.34 lr 3.5e-05 1.607s/step 94x realtime vram 8.6G
+step 7700 loss 0.884 gn 3.72 lr 3.4e-05 1.604s/step 95x realtime vram 8.6G
+step 7800 loss 0.919 gn 2.62 lr 3.4e-05 1.634s/step 92x realtime vram 8.6G
+step 7900 loss 0.916 gn 4.12 lr 3.3e-05 1.120s/step 134x realtime vram 8.6G
+step 8000 loss 0.926 gn 36.74 lr 3.3e-05 0.750s/step 203x realtime vram 8.6G
+EVAL 8000 21.92 {"cs": {"cer": 4.63, "wer": 18.07, "skel": 4.69, "latin": 75.3}, "parl": {"cer": 19.44, "wer": 53.55, "skel": 16.05, "latin": 0.0}, "pod": {"cer": 11.26, "wer": 35.12, "skel": 6.94, "latin": 56.0}, "slr": {"cer": 13.25, "wer": 49.45, "skel": 6.32, "latin": 39.3}, "yt": {"cer": 16.07, "wer": 44.36, "skel": 10.94, "latin": 56.3}}
+   R පුද්ගලයකු 
+   H පුද්ගලයකහු
+   R තම ගමට පැමිණෙන විට පිළිගැනීමේ 
+   H තම ගමට පැමිණෙන විට පිළිගැනීමේ
+   R සහ empathize කරන එක ඒ වගේම තව පනුසෙක් එක්වා තේරුම් ගැනීමේ හැකියාව ඒකත් එක්ක පුලුවන් තරම් ප්රශ්න අහන්ද 
+   H සහ emprathize කරන එක ඒ වගේම තව මනුස්සයෙක්ම තේරුම් ගැනීමේ හැකියාව ඒකත් එක්ක පුළුවන් තරම් ප්රශ්න අහන්ඩ
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.57it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.57it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.16s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.16s/it]
+step 8100 loss 0.909 gn 4.16 lr 3.3e-05 0.795s/step 192x realtime vram 8.6G
+step 8200 loss 0.918 gn 2.88 lr 3.2e-05 0.832s/step 181x realtime vram 8.6G
+step 8300 loss 0.947 gn 5.49 lr 3.2e-05 0.781s/step 192x realtime vram 8.6G
+step 8400 loss 0.889 gn 4.51 lr 3.2e-05 0.795s/step 193x realtime vram 8.6G
+step 8500 loss 0.896 gn 3.22 lr 3.1e-05 0.797s/step 191x realtime vram 8.6G
+step 8600 loss 0.904 gn 2.92 lr 3.1e-05 0.803s/step 188x realtime vram 8.6G
+step 8700 loss 0.891 gn 3.20 lr 3.0e-05 0.788s/step 190x realtime vram 8.6G
+step 8800 loss 0.893 gn 4.99 lr 3.0e-05 0.812s/step 188x realtime vram 8.6G
+step 8900 loss 0.894 gn 10.31 lr 3.0e-05 0.777s/step 195x realtime vram 8.6G
+step 9000 loss 0.905 gn 7.43 lr 2.9e-05 0.802s/step 193x realtime vram 8.6G
+EVAL 9000 21.45 {"cs": {"cer": 5.03, "wer": 19.32, "skel": 4.55, "latin": 74.3}, "parl": {"cer": 19.18, "wer": 52.69, "skel": 15.9, "latin": 0.0}, "pod": {"cer": 10.96, "wer": 33.7, "skel": 6.48, "latin": 59.6}, "slr": {"cer": 12.52, "wer": 46.49, "skel": 6.39, "latin": 46.4}, "yt": {"cer": 15.64, "wer": 43.43, "skel": 10.61, "latin": 59.9}}
+   R පුද්ගලයකු 
+   H පුද්ගනයකූ
+   R තම ගමට පැමිණෙන විට පිළිගැනීමේ 
+   H තම ගමට පැමිණෙන විට පිළිගැනීමේ
+   R සහ empathize කරන එක ඒ වගේම තව පනුසෙක් එක්වා තේරුම් ගැනීමේ හැකියාව ඒකත් එක්ක පුලුවන් තරම් ප්රශ්න අහන්ද 
+   H සහ eම්පරthize කරන එක ඒ වගේම තව මනුස්සයෙක්ම තේරුම් ගැනීමේ හැකියාව ඒකත් එක්ක පුළුවන් තරම් ප්රශ්නඅහන්න
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.71it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.71it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.70s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.70s/it]
+step 9100 loss 0.900 gn 4.79 lr 2.9e-05 0.784s/step 194x realtime vram 8.6G
+step 9200 loss 0.848 gn 7.13 lr 2.9e-05 0.785s/step 194x realtime vram 8.6G
+step 9300 loss 0.877 gn 4.69 lr 2.8e-05 0.819s/step 185x realtime vram 8.6G
+step 9400 loss 0.852 gn 6.17 lr 2.8e-05 0.796s/step 190x realtime vram 8.6G
+step 9500 loss 0.892 gn 4.18 lr 2.7e-05 0.851s/step 179x realtime vram 8.6G
+step 9600 loss 0.858 gn 5.24 lr 2.7e-05 0.840s/step 180x realtime vram 8.6G
+step 9700 loss 0.850 gn 4.50 lr 2.7e-05 0.791s/step 193x realtime vram 8.6G
+step 9800 loss 0.877 gn 5.63 lr 2.6e-05 0.802s/step 189x realtime vram 8.6G
+step 9900 loss 0.874 gn 38.49 lr 2.6e-05 0.779s/step 196x realtime vram 8.6G
+step 10000 loss 0.858 gn 3.96 lr 2.6e-05 0.773s/step 195x realtime vram 8.6G
+EVAL 10000 21.07 {"cs": {"cer": 4.24, "wer": 16.82, "skel": 4.79, "latin": 76.8}, "parl": {"cer": 19.04, "wer": 52.06, "skel": 15.84, "latin": 0.0}, "pod": {"cer": 10.68, "wer": 32.74, "skel": 6.04, "latin": 63.7}, "slr": {"cer": 12.49, "wer": 45.57, "skel": 6.36, "latin": 53.6}, "yt": {"cer": 15.36, "wer": 42.09, "skel": 10.49, "latin": 61.5}}
+   R පුද්ගලයකු 
+   H පුද්ගනයකහු
+   R තම ගමට පැමිණෙන විට පිළිගැනීමේ 
+   H තම ගමට පැමිණෙන විට පිළිගැනීමේ
+   R සහ empathize කරන එක ඒ වගේම තව පනුසෙක් එක්වා තේරුම් ගැනීමේ හැකියාව ඒකත් එක්ක පුලුවන් තරම් ප්රශ්න අහන්ද 
+   H සහ eම්pethize කරන එක ඒ වගේම තව මනුස්සයෙක්ම තේරුම් ගැනීමේ හැකියාව ඒකත් එක්ක පුළුවන් අරම් ප්රශ්න අහන්ද
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.46it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.46it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.47s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.47s/it]
+step 10100 loss 0.857 gn 11.93 lr 2.5e-05 0.785s/step 192x realtime vram 8.6G
+step 10200 loss 0.880 gn 6.52 lr 2.5e-05 0.784s/step 195x realtime vram 8.6G
+step 10300 loss 0.814 gn 3.92 lr 2.4e-05 0.774s/step 197x realtime vram 8.6G
+step 10400 loss 0.842 gn 4.35 lr 2.4e-05 0.779s/step 195x realtime vram 8.6G
+step 10500 loss 0.867 gn 5.09 lr 2.4e-05 0.784s/step 193x realtime vram 8.6G
+step 10600 loss 0.871 gn 4.28 lr 2.3e-05 0.821s/step 186x realtime vram 8.6G
+step 10700 loss 0.845 gn 4.66 lr 2.3e-05 0.801s/step 188x realtime vram 8.6G
+step 10800 loss 0.800 gn 5.00 lr 2.2e-05 0.784s/step 194x realtime vram 8.6G
+step 10900 loss 0.884 gn 19.69 lr 2.2e-05 0.802s/step 191x realtime vram 8.6G
+step 11000 loss 0.853 gn 4.01 lr 2.2e-05 0.793s/step 190x realtime vram 8.6G
+EVAL 11000 20.73 {"cs": {"cer": 4.87, "wer": 18.52, "skel": 4.28, "latin": 75.1}, "parl": {"cer": 18.62, "wer": 50.21, "skel": 15.6, "latin": 0.0}, "pod": {"cer": 10.68, "wer": 32.41, "skel": 6.35, "latin": 61.1}, "slr": {"cer": 11.92, "wer": 44.28, "skel": 5.93, "latin": 46.4}, "yt": {"cer": 14.94, "wer": 41.09, "skel": 10.48, "latin": 60.5}}
+   R පුද්ගලයකු 
+   H උද්ගනයකු
+   R තම ගමට පැමිණෙන විට පිළිගැනීමේ 
+   H තම ගමට පැමිණෙන විට පිළිගැනීමේ
+   R සහ empathize කරන එක ඒ වගේම තව පනුසෙක් එක්වා තේරුම් ගැනීමේ හැකියාව ඒකත් එක්ක පුලුවන් තරම් ප්රශ්න අහන්ද 
+   H සහ em්pathize කරන එක ඒ වගේම තව මනුස්සයෙක්ම තේරුම් ගැනීමේ හැකියාව ඒකත් එක්ක පුළුවන් තරම් ප්රශ්න අහන්ද
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.43it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.43it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.44s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.44s/it]
+step 11100 loss 0.858 gn 2.90 lr 2.1e-05 0.772s/step 198x realtime vram 8.6G
+step 11200 loss 0.828 gn 11.23 lr 2.1e-05 0.808s/step 188x realtime vram 8.6G
+step 11300 loss 0.846 gn 9.44 lr 2.1e-05 0.814s/step 184x realtime vram 8.6G
+step 11400 loss 0.852 gn 9.40 lr 2.0e-05 0.775s/step 196x realtime vram 8.6G
+step 11500 loss 0.817 gn 3.33 lr 2.0e-05 0.785s/step 195x realtime vram 8.6G
+step 11600 loss 0.849 gn 6.81 lr 1.9e-05 0.783s/step 195x realtime vram 8.6G
+step 11700 loss 0.810 gn 9.84 lr 1.9e-05 0.779s/step 194x realtime vram 8.6G
+step 11800 loss 0.798 gn 3.23 lr 1.9e-05 0.766s/step 198x realtime vram 8.6G
+step 11900 loss 0.806 gn 2.61 lr 1.8e-05 0.775s/step 196x realtime vram 8.6G
+step 12000 loss 0.832 gn 5.01 lr 1.8e-05 0.781s/step 194x realtime vram 8.6G
+EVAL 12000 20.59 {"cs": {"cer": 4.92, "wer": 17.95, "skel": 5.48, "latin": 75.3}, "parl": {"cer": 18.37, "wer": 50.09, "skel": 15.36, "latin": 0.0}, "pod": {"cer": 10.28, "wer": 30.59, "skel": 5.99, "latin": 64.6}, "slr": {"cer": 11.7, "wer": 44.1, "skel": 5.82, "latin": 50.0}, "yt": {"cer": 14.8, "wer": 40.99, "skel": 10.24, "latin": 61.1}}
+   R පුද්ගලයකු 
+   H උද්ගලයෙකු
+   R තම ගමට පැමිණෙන විට පිළිගැනීමේ 
+   H තම ගමට පැමිණෙන විට පිළිගැනීමේ
+   R සහ empathize කරන එක ඒ වගේම තව පනුසෙක් එක්වා තේරුම් ගැනීමේ හැකියාව ඒකත් එක්ක පුලුවන් තරම් ප්රශ්න අහන්ද 
+   H සහ එම්පතize කරන එක ඒ වගේම තව මනුස්සයෙක්ම තේරුම් ගැනීමේ හැකියාව ඒකත් එක්ක පුළුවන් තරම් ප්රශ්න අහන්න
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.71it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.71it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.13s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.13s/it]
+step 12100 loss 0.817 gn 3.31 lr 1.8e-05 0.783s/step 195x realtime vram 8.6G
+step 12200 loss 0.844 gn 13.93 lr 1.7e-05 0.776s/step 193x realtime vram 8.6G
+step 12300 loss 0.809 gn 3.67 lr 1.7e-05 0.778s/step 193x realtime vram 8.6G
+step 12400 loss 0.813 gn 4.05 lr 1.6e-05 0.785s/step 193x realtime vram 8.6G
+step 12500 loss 0.806 gn 5.85 lr 1.6e-05 0.783s/step 194x realtime vram 8.6G
+step 12600 loss 0.815 gn 2.43 lr 1.6e-05 0.802s/step 187x realtime vram 8.6G
+step 12700 loss 0.772 gn 7.22 lr 1.5e-05 0.824s/step 186x realtime vram 8.6G
+step 12800 loss 0.807 gn 9.03 lr 1.5e-05 0.845s/step 178x realtime vram 8.6G
+step 12900 loss 0.810 gn 6.02 lr 1.5e-05 0.890s/step 170x realtime vram 8.6G
+step 13000 loss 0.817 gn 2.45 lr 1.4e-05 0.852s/step 180x realtime vram 8.6G
+EVAL 13000 20.1 {"cs": {"cer": 4.3, "wer": 16.93, "skel": 4.32, "latin": 75.9}, "parl": {"cer": 18.27, "wer": 49.57, "skel": 15.45, "latin": 0.0}, "pod": {"cer": 10.45, "wer": 31.16, "skel": 6.1, "latin": 63.7}, "slr": {"cer": 11.37, "wer": 43.82, "skel": 6.01, "latin": 42.9}, "yt": {"cer": 14.48, "wer": 40.27, "skel": 9.76, "latin": 58.9}}
+   R පුද්ගලයකු 
+   H පුද්ගනයකු
+   R තම ගමට පැමිණෙන විට පිළිගැනීමේ 
+   H තම ගමට පැමිණෙන විට පිළිගැනීමෙන්
+   R සහ empathize කරන එක ඒ වගේම තව පනුසෙක් එක්වා තේරුම් ගැනීමේ හැකියාව ඒකත් එක්ක පුලුවන් තරම් ප්රශ්න අහන්ද 
+   H සහ eමpරතize කරන එක ඒ වගේම තව මනුස්සයෙක්ම තේරුම් ගැනීමේ හැකියාව ඒකත් එක්ක පුළුවන් තරම් ප්රශ්නඅහන්ද
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.32it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.32it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.44s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.44s/it]
+step 13100 loss 0.793 gn 3.90 lr 1.4e-05 0.880s/step 174x realtime vram 8.6G
+step 13200 loss 0.805 gn 7.93 lr 1.4e-05 0.867s/step 175x realtime vram 8.6G
+step 13300 loss 0.769 gn 6.06 lr 1.3e-05 0.795s/step 189x realtime vram 8.6G
+step 13400 loss 0.793 gn 2.98 lr 1.3e-05 0.891s/step 170x realtime vram 8.6G
+step 13500 loss 0.801 gn 14.06 lr 1.3e-05 0.853s/step 177x realtime vram 8.6G
+step 13600 loss 0.781 gn 7.87 lr 1.2e-05 0.809s/step 189x realtime vram 8.6G
+step 13700 loss 0.781 gn 3.72 lr 1.2e-05 1.040s/step 146x realtime vram 8.6G
+step 13800 loss 0.816 gn 8.72 lr 1.2e-05 1.174s/step 130x realtime vram 8.6G
+step 13900 loss 0.796 gn 4.23 lr 1.1e-05 1.166s/step 129x realtime vram 8.6G
+step 14000 loss 0.758 gn 8.67 lr 1.1e-05 1.195s/step 128x realtime vram 8.6G
+EVAL 14000 19.86 {"cs": {"cer": 3.88, "wer": 15.34, "skel": 4.0, "latin": 79.0}, "parl": {"cer": 18.23, "wer": 48.98, "skel": 15.47, "latin": 0.0}, "pod": {"cer": 10.26, "wer": 30.83, "skel": 6.3, "latin": 67.0}, "slr": {"cer": 11.15, "wer": 43.54, "skel": 5.74, "latin": 50.0}, "yt": {"cer": 14.29, "wer": 39.42, "skel": 9.99, "latin": 63.3}}
+   R පුද්ගලයකු 
+   H පුද්ගලයකු
+   R තම ගමට පැමිණෙන විට පිළිගැනීමේ 
+   H තම ගමට පැමිණෙන විට පිළිගැනීමෙන්
+   R සහ empathize කරන එක ඒ වගේම තව පනුසෙක් එක්වා තේරුම් ගැනීමේ හැකියාව ඒකත් එක්ක පුලුවන් තරම් ප්රශ්න අහන්ද 
+   H සහ empරtize කරන එක ඒ වගේම තව මනුස්සයෙක්ම තේරුම් ගැනීමේ හැකියාව ඒකත් එක්ක පුළුවන් තරම් ප්රශ්න අහන්ද
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.95it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.95it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.12s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.12s/it]
+step 14100 loss 0.768 gn 4.10 lr 1.1e-05 1.179s/step 128x realtime vram 8.6G
+step 14200 loss 0.737 gn 6.54 lr 1.0e-05 1.187s/step 127x realtime vram 8.6G
+step 14300 loss 0.770 gn 4.09 lr 1.0e-05 1.198s/step 128x realtime vram 8.6G
+step 14400 loss 0.783 gn 7.64 lr 9.9e-06 1.181s/step 127x realtime vram 8.6G
+step 14500 loss 0.743 gn 5.52 lr 9.6e-06 1.170s/step 129x realtime vram 8.6G
+step 14600 loss 0.739 gn 21.79 lr 9.3e-06 1.182s/step 130x realtime vram 8.6G
+step 14700 loss 0.776 gn 6.65 lr 9.0e-06 1.167s/step 130x realtime vram 8.6G
+step 14800 loss 0.744 gn 4.21 lr 8.7e-06 1.177s/step 129x realtime vram 8.6G
+step 14900 loss 0.764 gn 20.38 lr 8.5e-06 1.173s/step 130x realtime vram 8.6G
+step 15000 loss 0.774 gn 2.74 lr 8.2e-06 1.167s/step 130x realtime vram 8.6G
+EVAL 15000 19.9 {"cs": {"cer": 4.11, "wer": 15.8, "skel": 4.28, "latin": 78.2}, "parl": {"cer": 18.08, "wer": 48.04, "skel": 15.47, "latin": 0.0}, "pod": {"cer": 10.24, "wer": 30.03, "skel": 6.18, "latin": 66.1}, "slr": {"cer": 11.08, "wer": 42.44, "skel": 5.89, "latin": 57.1}, "yt": {"cer": 14.28, "wer": 39.35, "skel": 9.91, "latin": 63.3}}
+   R පුද්ගලයකු 
+   H පුද්ගලයෙකවු
+   R තම ගමට පැමිණෙන විට පිළිගැනීමේ 
+   H තම ගමට පැමිණෙන විට පිළිගැනීමෙන්
+   R සහ empathize කරන එක ඒ වගේම තව පනුසෙක් එක්වා තේරුම් ගැනීමේ හැකියාව ඒකත් එක්ක පුලුවන් තරම් ප්රශ්න අහන්ද 
+   H සහ em්pරtize කරන එක ඒ වගේම තව මනුස්සයෙක්ම තේරුම් ගැනීමේ හැකියාව ඒකත් එක්ක පුළුවන් තරම් ප්රශ්න අහන්ද
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.14it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.14it/s]
+step 15100 loss 0.766 gn 2.32 lr 7.9e-06 1.170s/step 129x realtime vram 8.6G
+step 15200 loss 0.769 gn 4.00 lr 7.6e-06 1.180s/step 130x realtime vram 8.6G
+step 15300 loss 0.734 gn 3.70 lr 7.4e-06 1.206s/step 128x realtime vram 8.6G
+step 15400 loss 0.759 gn 4.12 lr 7.1e-06 1.183s/step 128x realtime vram 8.6G
+step 15500 loss 0.768 gn 3.06 lr 6.9e-06 1.196s/step 128x realtime vram 8.6G
+step 15600 loss 0.776 gn 4.97 lr 6.6e-06 1.190s/step 128x realtime vram 8.6G
+step 15700 loss 0.751 gn 6.06 lr 6.4e-06 1.190s/step 128x realtime vram 8.6G
+step 15800 loss 0.748 gn 7.14 lr 6.1e-06 1.192s/step 128x realtime vram 8.6G
+step 15900 loss 0.742 gn 3.58 lr 5.9e-06 1.190s/step 127x realtime vram 8.6G
+step 16000 loss 0.774 gn 3.84 lr 5.7e-06 1.186s/step 127x realtime vram 8.6G
+EVAL 16000 19.82 {"cs": {"cer": 4.15, "wer": 15.45, "skel": 4.0, "latin": 78.8}, "parl": {"cer": 18.06, "wer": 48.16, "skel": 15.37, "latin": 0.0}, "pod": {"cer": 10.28, "wer": 30.4, "skel": 6.19, "latin": 65.5}, "slr": {"cer": 11.26, "wer": 42.71, "skel": 5.97, "latin": 57.1}, "yt": {"cer": 13.98, "wer": 38.96, "skel": 9.85, "latin": 63.7}}
+   R පුද්ගලයකු 
+   H පුද්ගලයෙකු
+   R තම ගමට පැමිණෙන විට පිළිගැනීමේ 
+   H තම ගමට පැමිණෙන විට පිළිගැනීමේ
+   R සහ empathize කරන එක ඒ වගේම තව පනුසෙක් එක්වා තේරුම් ගැනීමේ හැකියාව ඒකත් එක්ක පුලුවන් තරම් ප්රශ්න අහන්ද 
+   H සහ empathize කරන එක ඒ වගේම තව මනුස්සයෙක්ම තේරුම් ගැනීමේ හැකියාව ඒකත් එක්ක පුළුවන් තරම් ප්රශ්න අහන්ද
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.29it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.29it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.19it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.19it/s]
+step 16100 loss 0.738 gn 3.46 lr 5.5e-06 1.172s/step 129x realtime vram 8.6G
+step 16200 loss 0.744 gn 3.13 lr 5.2e-06 1.166s/step 128x realtime vram 8.6G
+step 16300 loss 0.792 gn 5.38 lr 5.0e-06 1.127s/step 136x realtime vram 8.6G
+step 16400 loss 0.768 gn 6.69 lr 4.8e-06 1.141s/step 133x realtime vram 8.6G
+step 16500 loss 0.757 gn 2.82 lr 4.6e-06 1.132s/step 135x realtime vram 8.6G
+step 16600 loss 0.759 gn 4.09 lr 4.4e-06 1.164s/step 129x realtime vram 8.6G
+step 16700 loss 0.713 gn 7.55 lr 4.2e-06 1.199s/step 128x realtime vram 8.6G
+step 16800 loss 0.752 gn 5.00 lr 4.0e-06 1.202s/step 127x realtime vram 8.6G
+step 16900 loss 0.735 gn 2.78 lr 3.8e-06 1.191s/step 127x realtime vram 8.6G
+step 17000 loss 0.752 gn 9.47 lr 3.7e-06 1.200s/step 126x realtime vram 8.6G
+EVAL 17000 19.63 {"cs": {"cer": 4.04, "wer": 15.68, "skel": 4.28, "latin": 78.4}, "parl": {"cer": 17.89, "wer": 47.4, "skel": 15.23, "latin": 0.0}, "pod": {"cer": 10.16, "wer": 29.93, "skel": 6.04, "latin": 68.1}, "slr": {"cer": 11.26, "wer": 43.54, "skel": 5.62, "latin": 50.0}, "yt": {"cer": 13.96, "wer": 38.89, "skel": 9.68, "latin": 63.1}}
+   R පුද්ගලයකු 
+   H පුද්ගලයෙකු
+   R තම ගමට පැමිණෙන විට පිළිගැනීමේ 
+   H තම ගමට පැමිණෙන විට පිළිගැනීමෙන්
+   R සහ empathize කරන එක ඒ වගේම තව පනුසෙක් එක්වා තේරුම් ගැනීමේ හැකියාව ඒකත් එක්ක පුලුවන් තරම් ප්රශ්න අහන්ද 
+   H සහ empරtize කරන එක ඒ වගේම තව මනුස්සයෙක්ම තේරුම් ගැනීමේ හැකියාව ඒකත් එක්ක පුළුවන් තරම් ප්රශ්න අහන්ද
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.27it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.27it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.03it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.03it/s]
+step 17100 loss 0.747 gn 2.90 lr 3.5e-06 1.171s/step 129x realtime vram 8.6G
+step 17200 loss 0.722 gn 7.05 lr 3.3e-06 1.165s/step 129x realtime vram 8.6G
+step 17300 loss 0.749 gn 2.61 lr 3.2e-06 1.163s/step 129x realtime vram 8.6G
+step 17400 loss 0.723 gn 3.51 lr 3.0e-06 1.179s/step 130x realtime vram 8.6G
+step 17500 loss 0.750 gn 6.81 lr 2.9e-06 1.158s/step 130x realtime vram 8.6G
+step 17600 loss 0.750 gn 9.27 lr 2.7e-06 1.161s/step 130x realtime vram 8.6G
+step 17700 loss 0.706 gn 12.71 lr 2.6e-06 1.145s/step 134x realtime vram 8.6G
+step 17800 loss 0.730 gn 3.31 lr 2.4e-06 1.167s/step 131x realtime vram 8.6G
+step 17900 loss 0.737 gn 3.18 lr 2.3e-06 1.034s/step 147x realtime vram 8.6G
+step 18000 loss 0.769 gn 5.00 lr 2.2e-06 1.152s/step 130x realtime vram 8.6G
+EVAL 18000 19.41 {"cs": {"cer": 3.93, "wer": 14.89, "skel": 3.81, "latin": 79.0}, "parl": {"cer": 17.84, "wer": 47.48, "skel": 15.24, "latin": 0.0}, "pod": {"cer": 10.06, "wer": 29.67, "skel": 5.94, "latin": 65.8}, "slr": {"cer": 11.04, "wer": 42.25, "skel": 5.74, "latin": 57.1}, "yt": {"cer": 13.9, "wer": 38.77, "skel": 9.57, "latin": 62.3}}
+   R පුද්ගලයකු 
+   H පුද්ගලයෙකු
+   R තම ගමට පැමිණෙන විට පිළිගැනීමේ 
+   H තම ගමට පැමිණෙන විට පිළිගැනීමෙන්
+   R සහ empathize කරන එක ඒ වගේම තව පනුසෙක් එක්වා තේරුම් ගැනීමේ හැකියාව ඒකත් එක්ක පුලුවන් තරම් ප්රශ්න අහන්ද 
+   H සහ empරtize කරන එක ඒ වගේම තව මනුස්සයෙක්ම තේරුම් ගැනීමේ හැකියාව ඒකත් එක්ක පුළුවන් තරම් ප්රශ්න අහන්ද
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.28it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.28it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.19it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.19it/s]
+step 18100 loss 0.748 gn 3.22 lr 2.1e-06 1.171s/step 131x realtime vram 8.6G
+step 18200 loss 0.753 gn 5.34 lr 2.0e-06 1.177s/step 130x realtime vram 8.6G
+step 18300 loss 0.743 gn 5.85 lr 1.9e-06 1.168s/step 131x realtime vram 8.6G
+step 18400 loss 0.701 gn 15.79 lr 1.8e-06 1.182s/step 129x realtime vram 8.6G
+step 18500 loss 0.726 gn 6.08 lr 1.7e-06 1.173s/step 130x realtime vram 8.6G
+step 18600 loss 0.747 gn 13.98 lr 1.6e-06 1.180s/step 128x realtime vram 8.6G
+step 18700 loss 0.718 gn 8.98 lr 1.5e-06 1.185s/step 128x realtime vram 8.6G
+step 18800 loss 0.708 gn 3.76 lr 1.4e-06 1.168s/step 129x realtime vram 8.6G
+step 18900 loss 0.747 gn 12.07 lr 1.4e-06 1.175s/step 129x realtime vram 8.6G
+step 19000 loss 0.728 gn 3.43 lr 1.3e-06 1.171s/step 129x realtime vram 8.6G
+EVAL 19000 19.42 {"cs": {"cer": 3.99, "wer": 15.0, "skel": 3.95, "latin": 79.0}, "parl": {"cer": 17.87, "wer": 47.3, "skel": 15.27, "latin": 0.0}, "pod": {"cer": 10.04, "wer": 29.93, "skel": 5.9, "latin": 67.3}, "slr": {"cer": 10.97, "wer": 42.62, "skel": 5.7, "latin": 57.1}, "yt": {"cer": 13.97, "wer": 38.89, "skel": 9.44, "latin": 62.7}}
+   R පුද්ගලයකු 
+   H පුද්ගලයෙකු
+   R තම ගමට පැමිණෙන විට පිළිගැනීමේ 
+   H තම ගමට පැමිණෙන විට පිළිගැනීමේ
+   R සහ empathize කරන එක ඒ වගේම තව පනුසෙක් එක්වා තේරුම් ගැනීමේ හැකියාව ඒකත් එක්ක පුලුවන් තරම් ප්රශ්න අහන්ද 
+   H සහ empරthize කරන එක ඒ වගේම තව මනුස්සයෙක්ම තේරුම් ගැනීමේ හැකියාව ඒකත් එක්ක පුළුවන් තරම් ප්රශ්න අහන්ද
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.16it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.16it/s]
+step 19100 loss 0.740 gn 3.71 lr 1.2e-06 1.173s/step 131x realtime vram 8.6G
+step 19200 loss 0.731 gn 4.69 lr 1.2e-06 1.182s/step 129x realtime vram 8.6G
+step 19300 loss 0.758 gn 2.47 lr 1.1e-06 1.158s/step 130x realtime vram 8.6G
+step 19400 loss 0.729 gn 4.24 lr 1.1e-06 1.185s/step 127x realtime vram 8.6G
+step 19500 loss 0.708 gn 4.95 lr 1.1e-06 1.186s/step 128x realtime vram 8.6G
+step 19600 loss 0.735 gn 3.80 lr 1.0e-06 1.187s/step 129x realtime vram 8.6G
+step 19700 loss 0.748 gn 4.29 lr 1.0e-06 1.174s/step 129x realtime vram 8.6G
+step 19800 loss 0.723 gn 24.23 lr 1.0e-06 1.170s/step 130x realtime vram 8.6G
+step 19900 loss 0.747 gn 6.00 lr 1.0e-06 1.189s/step 128x realtime vram 8.6G
+step 20000 loss 0.716 gn 4.52 lr 1.0e-06 1.185s/step 128x realtime vram 8.6G
+EVAL 20000 19.42 {"cs": {"cer": 3.97, "wer": 15.0, "skel": 4.09, "latin": 79.2}, "parl": {"cer": 17.85, "wer": 47.14, "skel": 15.27, "latin": 0.0}, "pod": {"cer": 9.97, "wer": 29.44, "skel": 5.99, "latin": 69.9}, "slr": {"cer": 11.02, "wer": 42.25, "skel": 5.66, "latin": 53.6}, "yt": {"cer": 13.87, "wer": 38.61, "skel": 9.41, "latin": 63.7}}
+   R පුද්ගලයකු 
+   H පුද්ගලයෙකු
+   R තම ගමට පැමිණෙන විට පිළිගැනීමේ 
+   H තම ගමට පැමිණෙන විට පිළිගැනීමේ
+   R සහ empathize කරන එක ඒ වගේම තව පනුසෙක් එක්වා තේරුම් ගැනීමේ හැකියාව ඒකත් එක්ක පුලුවන් තරම් ප්රශ්න අහන්ද 
+   H සහ empathize කරන එක ඒ වගේම තව මනුස්සයෙක්ම තේරුම් ගැනීමේ හැකියාව ඒකත් එක්ක පුළුවන් තරම් ප්රශ්න අහන්ද
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.16it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.16it/s]
+TRAINDONE best 19.413999999999998

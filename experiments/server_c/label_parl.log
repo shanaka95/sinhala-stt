@@ -1,0 +1,28 @@
+Loading weights:   0%|          | 0/422 [00:00<?, ?it/s]Loading weights: 100%|██████████| 422/422 [00:00<00:00, 7960.05it/s]
+test-00000.parquet 800
+train-00000.parquet 1602
+train-00001.parquet 2402
+train-00002.parquet 3202
+train-00002.parquet 4002
+train-00003.parquet 4802
+train-00004.parquet 5602
+train-00005.parquet 6402
+train-00006.parquet 7202
+train-00006.parquet 8002
+train-00007.parquet 8802
+train-00008.parquet 9602
+train-00009.parquet 10402
+train-00010.parquet 11202
+train-00010.parquet 12002
+train-00011.parquet 12802
+train-00012.parquet 13602
+train-00013.parquet 14402
+train-00014.parquet 15202
+train-00014.parquet 16002
+train-00015.parquet 16802
+train-00016.parquet 17602
+train-00017.parquet 18402
+train-00018.parquet 19202
+train-00018.parquet 20002
+train-00019.parquet 20802
+PARLDONE 20981

@@ -1,0 +1,60 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+data/read-00000-of-00002.parquet 4646
+data/read-00001-of-00002.parquet 9292
+data/test-00000-of-00001.parquet 9697
+data/test-00000-of-00001.parquet 9759
+data/sin_Sinh/test-00000-of-00001.parquet 9870
+Note: Illegal Audio-MPEG-Header 0x00000000 at offset 44629.
+Note: Trying to resync...
+Note: Hit end of (available) data during resync.
+/workspace/stt/build_pub.py:22: FutureWarning: PySoundFile failed. Trying audioread instead.
+	Audioread support is deprecated in librosa 0.10.0 and will be removed in version 1.0.
+  if not r["dur"]: r["dur"] = librosa.get_duration(path=r["path"])
+[src/libmpg123/parse.c:skip_junk():1260] error: Giving up searching valid MPEG header after 65536 bytes of junk.
+/workspace/stt/build_pub.py:22: FutureWarning: PySoundFile failed. Trying audioread instead.
+	Audioread support is deprecated in librosa 0.10.0 and will be removed in version 1.0.
+  if not r["dur"]: r["dur"] = librosa.get_duration(path=r["path"])
+Note: Illegal Audio-MPEG-Header 0x00000000 at offset 46302.
+Note: Trying to resync...
+Note: Hit end of (available) data during resync.
+/workspace/stt/build_pub.py:22: FutureWarning: PySoundFile failed. Trying audioread instead.
+	Audioread support is deprecated in librosa 0.10.0 and will be removed in version 1.0.
+  if not r["dur"]: r["dur"] = librosa.get_duration(path=r["path"])
+[src/libmpg123/parse.c:skip_junk():1260] error: Giving up searching valid MPEG header after 65536 bytes of junk.
+/workspace/stt/build_pub.py:22: FutureWarning: PySoundFile failed. Trying audioread instead.
+	Audioread support is deprecated in librosa 0.10.0 and will be removed in version 1.0.
+  if not r["dur"]: r["dur"] = librosa.get_duration(path=r["path"])
+[src/libmpg123/parse.c:skip_junk():1260] error: Giving up searching valid MPEG header after 65536 bytes of junk.
+/workspace/stt/build_pub.py:22: FutureWarning: PySoundFile failed. Trying audioread instead.
+	Audioread support is deprecated in librosa 0.10.0 and will be removed in version 1.0.
+  if not r["dur"]: r["dur"] = librosa.get_duration(path=r["path"])
+[src/libmpg123/parse.c:skip_junk():1260] error: Giving up searching valid MPEG header after 65536 bytes of junk.
+/workspace/stt/build_pub.py:22: FutureWarning: PySoundFile failed. Trying audioread instead.
+	Audioread support is deprecated in librosa 0.10.0 and will be removed in version 1.0.
+  if not r["dur"]: r["dur"] = librosa.get_duration(path=r["path"])
+Note: Illegal Audio-MPEG-Header 0x00000000 at offset 65013.
+Note: Trying to resync...
+Note: Hit end of (available) data during resync.
+/workspace/stt/build_pub.py:22: FutureWarning: PySoundFile failed. Trying audioread instead.
+	Audioread support is deprecated in librosa 0.10.0 and will be removed in version 1.0.
+  if not r["dur"]: r["dur"] = librosa.get_duration(path=r["path"])
+Note: Illegal Audio-MPEG-Header 0x00000000 at offset 56188.
+Note: Trying to resync...
+Note: Hit end of (available) data during resync.
+/workspace/stt/build_pub.py:22: FutureWarning: PySoundFile failed. Trying audioread instead.
+	Audioread support is deprecated in librosa 0.10.0 and will be removed in version 1.0.
+  if not r["dur"]: r["dur"] = librosa.get_duration(path=r["path"])
+[src/libmpg123/parse.c:skip_junk():1260] error: Giving up searching valid MPEG header after 65536 bytes of junk.
+/workspace/stt/build_pub.py:22: FutureWarning: PySoundFile failed. Trying audioread instead.
+	Audioread support is deprecated in librosa 0.10.0 and will be removed in version 1.0.
+  if not r["dur"]: r["dur"] = librosa.get_duration(path=r["path"])
+Note: Illegal Audio-MPEG-Header 0xffe40007 at offset 29595.
+Note: Trying to resync...
+Note: Skipped 690 bytes in input.
+Note: Illegal Audio-MPEG-Header 0x00000000 at offset 63440.
+Note: Trying to resync...
+Note: Hit end of (available) data during resync.
+/workspace/stt/build_pub.py:22: FutureWarning: PySoundFile failed. Trying audioread instead.
+	Audioread support is deprecated in librosa 0.10.0 and will be removed in version 1.0.
+  if not r["dur"]: r["dur"] = librosa.get_duration(path=r["path"])
+{'sabench': (9292, 11.31), 'yt_clean': (390, 0.9), 'yt_noisy': (15, 0.03), 'cs': (62, 0.14), 'omni': (111, 1.92)}

@@ -1,0 +1,24 @@
+data ready
+self-check ok: real() mixes noise normally and is a no-op with --no_real
+TRAINDONE best 18.497999999999998
+TRAINDONE best 19.413999999999998
+TRAINDONE best 19.088
+## own-nonoise 315.6 M 804 MB
+   bank {'n': 100, 'wer': 30.6, 'cer': 7.1, 'cer_nospace': 7.0, 'skel_cer': 3.8, 'latin_recall': None, 'rtf': 0.0047, 'p95_s': 0.04}
+   svab {'n': 56, 'wer': 29.3, 'cer': 11.6, 'cer_nospace': 12.6, 'skel_cer': 7.0, 'latin_recall': 59.8, 'rtf': 0.0087, 'p95_s': 0.03}
+   siwild {'n': 82, 'wer': 37.4, 'cer': 12.3, 'cer_nospace': 12.6, 'skel_cer': 7.6, 'latin_recall': 38.3, 'rtf': 0.0027, 'p95_s': 0.04}
+## own-nonoise 315.6 M 746 MB
+own-nonoise+LM {'bank': {'cer': 4.4, 'wer': 17.2}, 'svab': {'cer': 8.6, 'wer': 16.6}, 'siwild': {'cer': 11.0, 'wer': 28.0}}
+## own-seed1 315.6 M 804 MB
+   bank {'n': 100, 'wer': 32.0, 'cer': 7.1, 'cer_nospace': 7.0, 'skel_cer': 3.7, 'latin_recall': None, 'rtf': 0.0046, 'p95_s': 0.04}
+   svab {'n': 56, 'wer': 34.0, 'cer': 11.5, 'cer_nospace': 11.9, 'skel_cer': 8.3, 'latin_recall': 52.3, 'rtf': 0.0086, 'p95_s': 0.03}
+   siwild {'n': 82, 'wer': 38.2, 'cer': 12.6, 'cer_nospace': 12.8, 'skel_cer': 8.1, 'latin_recall': 36.5, 'rtf': 0.0027, 'p95_s': 0.04}
+## own-seed1 315.6 M 746 MB
+own-seed1+LM {'bank': {'cer': 3.9, 'wer': 16.8}, 'svab': {'cer': 9.3, 'wer': 18.0}, 'siwild': {'cer': 11.5, 'wer': 28.9}}
+## own-seed2 315.6 M 804 MB
+   bank {'n': 100, 'wer': 32.7, 'cer': 7.2, 'cer_nospace': 7.2, 'skel_cer': 3.4, 'latin_recall': None, 'rtf': 0.0046, 'p95_s': 0.04}
+   svab {'n': 56, 'wer': 31.6, 'cer': 11.1, 'cer_nospace': 11.8, 'skel_cer': 7.3, 'latin_recall': 56.8, 'rtf': 0.0086, 'p95_s': 0.03}
+   siwild {'n': 82, 'wer': 38.3, 'cer': 12.5, 'cer_nospace': 12.8, 'skel_cer': 7.9, 'latin_recall': 39.1, 'rtf': 0.0027, 'p95_s': 0.04}
+## own-seed2 315.6 M 746 MB
+own-seed2+LM {'bank': {'cer': 3.7, 'wer': 16.3}, 'svab': {'cer': 8.3, 'wer': 17.1}, 'siwild': {'cer': 11.8, 'wer': 28.7}}
+SEEDS_DONE

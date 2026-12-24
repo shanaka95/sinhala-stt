@@ -1,0 +1,27 @@
+>> own runs/teacher24/best own-teacher24
+## own-teacher24 315.6 M 961 MB
+   noise10 {'n': 239, 'wer': 44.9, 'cer': 14.3, 'cer_nospace': 14.8, 'skel_cer': 11.1, 'latin_recall': 56.2, 'rtf': 0.0043, 'p95_s': 0.27}
+   music10 {'n': 239, 'wer': 45.0, 'cer': 14.8, 'cer_nospace': 15.2, 'skel_cer': 11.4, 'latin_recall': 56.2, 'rtf': 0.0039, 'p95_s': 0.27}
+   babble10 {'n': 239, 'wer': 55.5, 'cer': 22.1, 'cer_nospace': 22.7, 'skel_cer': 18.6, 'latin_recall': 49.9, 'rtf': 0.0039, 'p95_s': 0.27}
+   room {'n': 239, 'wer': 52.3, 'cer': 18.7, 'cer_nospace': 19.7, 'skel_cer': 15.5, 'latin_recall': 48.3, 'rtf': 0.0039, 'p95_s': 0.27}
+   webcam {'n': 239, 'wer': 46.0, 'cer': 14.9, 'cer_nospace': 15.5, 'skel_cer': 11.7, 'latin_recall': 54.5, 'rtf': 0.004, 'p95_s': 0.27}
+   phone {'n': 239, 'wer': 46.7, 'cer': 15.2, 'cer_nospace': 15.9, 'skel_cer': 12.7, 'latin_recall': 48.9, 'rtf': 0.0039, 'p95_s': 0.27}
+>> own_int8 runs/si12int8 own-si12-int8-cpu
+## own-si12-int8-cpu 0.0 M 0 MB
+   noise10 {'n': 239, 'wer': 47.8, 'cer': 16.1, 'cer_nospace': 16.8, 'skel_cer': 13.7, 'latin_recall': 44.5, 'rtf': 0.0634, 'p95_s': 5.12}
+   music10 {'n': 239, 'wer': 47.5, 'cer': 16.4, 'cer_nospace': 17.0, 'skel_cer': 13.6, 'latin_recall': 42.7, 'rtf': 0.0636, 'p95_s': 5.14}
+   babble10 {'n': 239, 'wer': 67.2, 'cer': 29.2, 'cer_nospace': 29.7, 'skel_cer': 25.6, 'latin_recall': 29.0, 'rtf': 0.0634, 'p95_s': 4.93}
+   room {'n': 239, 'wer': 57.0, 'cer': 23.7, 'cer_nospace': 25.0, 'skel_cer': 21.8, 'latin_recall': 33.3, 'rtf': 0.0643, 'p95_s': 5.28}
+   webcam {'n': 239, 'wer': 49.2, 'cer': 16.9, 'cer_nospace': 17.7, 'skel_cer': 14.6, 'latin_recall': 41.4, 'rtf': 0.0628, 'p95_s': 4.85}
+   phone {'n': 239, 'wer': 48.0, 'cer': 16.0, 'cer_nospace': 16.8, 'skel_cer': 14.0, 'latin_recall': 39.4, 'rtf': 0.0632, 'p95_s': 4.83}
+>> whisper_lora SPEAK-ASR/whisper-si-exp-10-medium-all
+    module._apply(fn)
+  [Previous line repeated 2 more times]
+  File "/workspace/tts/env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 955, in _apply
+    param_applied = fn(param)
+                    ^^^^^^^^^
+  File "/workspace/tts/env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1355, in convert
+    return t.to(
+           ^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 15.60 GiB of which 9.44 MiB is free. Process 2085522 has 11.39 GiB memory in use. Process 2279581 has 3.80 GiB memory in use. Process 2284485 has 382.00 MiB memory in use. Of the allocated memory 217.61 MiB is allocated by PyTorch, and 4.39 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+BENCHDONE

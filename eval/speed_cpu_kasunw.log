@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+RuntimeError: No position encodings are defined for positions >= 448, but got position 448
+Traceback (most recent call last):
+NameError: name 'H' is not defined
+kasunw, PyTorch fp32 RTF 2.865 median 27.40s p90 43.84s
+Ours 24-layer, PyTorch fp32 RTF 0.048 median 0.50s p90 0.65s
+SPEAK-ASR, faster-whisper int8           RTF 1.527  CER   9.9  WER  25.4  outputs >2x reference length: 0
+janiduchamika, ONNX int8                 RTF 0.048  CER  21.4  WER  54.1  outputs >2x reference length: 0
+SPEAK-ASR, PyTorch fp32                  RTF 0.907  CER   8.7  WER  21.9  outputs >2x reference length: 0
+janiduchamika, PyTorch fp32              RTF 0.047  CER  20.7  WER  51.9  outputs >2x reference length: 0
+TriLinSL, PyTorch fp32                   RTF 0.081  CER  20.5  WER  54.6  outputs >2x reference length: 0
+omniASR-CTC-300M (base), PyTorch fp32    RTF 0.049  CER  23.6  WER  61.5  outputs >2x reference length: 0
+omniASR-CTC-1B, PyTorch fp32             RTF 0.112  CER  19.8  WER  50.0  outputs >2x reference length: 0
+kasunw, PyTorch fp32                     RTF 2.865  CER  23.2  WER  54.1  outputs >2x reference length: 0
+Ours 24-layer, PyTorch fp32              RTF 0.048  CER  12.8  WER  37.9  outputs >2x reference length: 0
+KASUNW_DONE

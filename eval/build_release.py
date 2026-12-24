@@ -25,7 +25,8 @@ for c in cand:
     rows.append(dict(id=k, video_id=v, url=f"https://www.youtube.com/watch?v={v}&t={int(c['start'])}s", start_s=c["start"], end_s=c["end"], duration_s=c["dur"],
                      channel=info[v]["channel"].strip(), title=info[v]["title"], upload_date=info[v].get("upload_date"),
                      licence="CC BY (Creative Commons Attribution, as marked on YouTube)" if cc else "standard YouTube licence: audio not redistributed",
-                     in_test_set=usable, audio=audio, genre=GEN.get(v), level_range_db=level_range_db(f"ytnoisy/clips/{k}.wav"), draft_speak_asr=drafts.get(k), pass1_status=s1, pass1_text=p1[k].get("text") if s1 != "unusable" else None,
+                     in_test_set=usable, audio_file=audio,   # not 'audio': the Hub viewer would load it as an audio column and fail on the clips without audio
+                     genre=GEN.get(v), level_range_db=level_range_db(f"ytnoisy/clips/{k}.wav"), draft_speak_asr=drafts.get(k), pass1_status=s1, pass1_text=p1[k].get("text") if s1 != "unusable" else None,
                      pass1_reason=p1[k].get("reason") or None, pass2_status=p2.get(k, {}).get("status"), pass2_text=p2.get(k, {}).get("text"),
                      text=(p2.get(k, {}).get("text") or p1[k].get("text")) if usable else None))
     rows[-1]["has_english"] = bool(rows[-1]["text"] and re.search("[A-Za-z]", rows[-1]["text"]))
@@ -35,11 +36,11 @@ with open(f"{OUT}/siwild.jsonl", "w", encoding="utf8") as f:
     for r in rows: f.write(json.dumps(r, ensure_ascii=False) + "\n")
 with open(f"{OUT}/audio/metadata.jsonl", "w", encoding="utf8") as f:   # Hugging Face audiofolder: playable clips with their reference
     for r in rows:
-        if r["audio"]: f.write(json.dumps(dict(file_name=os.path.basename(r["audio"]), text=r["text"], id=r["id"], video_id=r["video_id"], channel=r["channel"], url=r["url"],
+        if r["audio_file"]: f.write(json.dumps(dict(file_name=os.path.basename(r["audio_file"]), text=r["text"], id=r["id"], video_id=r["video_id"], channel=r["channel"], url=r["url"],
                                                genre=r["genre"], duration_s=r["duration_s"], has_english=r["has_english"], level_range_db=r["level_range_db"],
                                                reference_pass=r["reference_pass"]), ensure_ascii=False) + "\n")
 os.makedirs(f"{OUT}/noise_curve", exist_ok=True)   # recipe for the held-out noise test: script + list of held-out noise files (audio not redistributed: MUSAN music tracks carry mixed licences)
 for src in ("noise_curve/make_curve.py", "noise_curve/noise_test_split.json"): shutil.copyfile(src, f"{OUT}/{src}")
-assert n["usable"] == sum(r["in_test_set"] for r in rows) and all(os.path.exists(f"{OUT}/{r['audio']}") for r in rows if r["audio"])
-assert not any(r["audio"] for r in rows if r["licence"].startswith("standard"))
+assert n["usable"] == sum(r["in_test_set"] for r in rows) and all(os.path.exists(f"{OUT}/{r['audio_file']}") for r in rows if r["audio_file"])
+assert not any(r["audio_file"] for r in rows if r["licence"].startswith("standard"))
 print(dict(n), "pass 2 present" if p2 else "pass 2 MISSING (pass-1 text only)")
