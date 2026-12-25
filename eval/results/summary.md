@@ -285,4 +285,10 @@ Word model on clips with no corpus overlap (ours+WM, all -> clean, n clean/n): s
 
 Without the two sung clips (80 clips): own-t2+LM 11.0; SPEAK-ASR/whisper-si-exp-10-medium-all 8.9; janiduchamika+LM 17.8; hf-audio/omniasr-ctc-300m-v2 23.4; SPEAK-ASR - ours -2.2 [-3.9, -0.6] p=0.006
 
-Holm over 200 paired comparisons; key claims: ablation:fine-tuned vs base (greedy):siwild p=0.0001 -> 0.02; boot:SPEAK-ASR/whisper-si-exp-10-medium-all:siwild p=0.001 -> 0.047; ablation:noise training (t2) vs before (teacher24):siwild p=0.0001 -> 0.02; babble:0:tri p=0.0001 -> 0.02; boot:janiduchamika+LM:bank p=0.0048 -> 0.182
+Exact sign-flip test over SiWild videos: speak p=0.0469; ft p=0.0625; stage2 p=0.0625; realnoise p=0.469; lm p=0.281; qwen p=0.0625; janidu p=0.0312
+
+Script-blind CER on SiWild clips without / with English: Ours + word model 6.8/9.6; Ours (greedy) 6.6/10.1; janiduchamika XLS-R + our word model 5.4/13.4; TriLinSL w2v-BERT 2.0 + our word model 6.4/13.2; SPEAK-ASR Whisper-medium 4.9/9.2; Base: omniASR-CTC-300M 9.0/15.6; omniASR-CTC-1B 7.5/11.8; Qwen3-ASR-0.6B Sinhala (MLX 8-bit) 8.6/14.7; kasunw Whisper-large-v3 9.1/14.8
+
+With the two loanword respellings reverted: Ours + word model 11.7; SPEAK-ASR Whisper-medium 8.7; janiduchamika XLS-R + our word model 18.3; SPEAK-ASR - ours -2.96
+
+Holm over 15 paired comparisons; key claims: ablation:fine-tuned vs base (greedy):siwild p=5e-06 -> 7.5e-05; boot:SPEAK-ASR/whisper-si-exp-10-medium-all:siwild p=0.00097 -> 0.0097; ablation:noise training (t2) vs before (teacher24):siwild p=5e-05 -> 0.00065; babble:0:tri p=0.0001 -> 0.0012; boot:janiduchamika+LM:bank p=0.00677 -> 0.0609

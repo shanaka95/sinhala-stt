@@ -140,8 +140,9 @@ def boot_video(a, b, ks, n=10000, seed=0):
     d = 100 * (Av[i, 0].sum(1) / Av[i, 1].sum(1) - Bv[i, 0].sum(1) / Bv[i, 1].sum(1)); obs = 100 * (Av[:, 0].sum() / Av[:, 1].sum() - Bv[:, 0].sum() / Bv[:, 1].sum())
     return obs, np.percentile(d, 2.5), np.percentile(d, 97.5), max(min(1., 2 * min((d <= 0).mean(), (d >= 0).mean())), 1 / n)
 out["vboot"] = {}
-for a_, b_, why in [("SPEAK-ASR/whisper-si-exp-10-medium-all", OURS, "speak"), ("own-t2", "hf-audio/omniasr-ctc-300m-v2", "ft"), ("own-t2", "own-teacher24", "stage2"),
-                    ("own-t2", "own-nonoise", "realnoise"), (OURS, "own-t2", "lm"), ("qwen3-si-8bit", OURS, "qwen"), ("janiduchamika+LM", OURS, "janidu")]:
+VPAIRS = [("SPEAK-ASR/whisper-si-exp-10-medium-all", OURS, "speak"), ("own-t2", "hf-audio/omniasr-ctc-300m-v2", "ft"), ("own-t2", "own-teacher24", "stage2"),
+                    ("own-t2", "own-nonoise", "realnoise"), (OURS, "own-t2", "lm"), ("qwen3-si-8bit", OURS, "qwen"), ("janiduchamika+LM", OURS, "janidu")]
+for a_, b_, why in VPAIRS:
     if has(a_, ORDER["siwild"]) and has(b_, ORDER["siwild"]):
         out["vboot"][why] = boot_video(a_, b_, ORDER["siwild"])
 P("\nVideo-level bootstrap on SiWild (resampling the 7 videos): " + "; ".join(f"{k} {d:+.1f} [{lo:+.1f}, {hi:+.1f}] p={p:.3g}" for k, (d, lo, hi, p) in out["vboot"].items()))
@@ -279,7 +280,7 @@ P("\nSiWild per-video sign test (a better in k of n videos, p): " + "; ".join(f"
 EN = [k for k in ORDER["siwild"] if re.search("[a-z]", norm(REF[k]))]; NOEN = [k for k in ORDER["siwild"] if k not in EN]
 split_sys = [s for s in [OURS, "own-t2", JL, TL, SP, BASE, "hf-audio/omniasr-ctc-1b-v2", "qwen3-si-8bit", "kasunw/whisper-large-v3-sinhala"] if has(s, ORDER["siwild"])]
 out["enssplit"] = {"n_en": len(EN), "n_noen": len(NOEN), "cer": {s: {"noen": score(s, NOEN)[0], "en": score(s, EN)[0]} for s in split_sys},
-                   "boot_janidu_noen": boot(JL, OURS, NOEN), "boot_tri_noen": boot(TL, OURS, NOEN), "boot_ft_noen": boot("own-t2", BASE, NOEN)}
+                   "boot_janidu_noen": boot(JL, OURS, NOEN), "boot_janidu_en": boot(JL, OURS, EN), "boot_tri_noen": boot(TL, OURS, NOEN), "boot_ft_noen": boot("own-t2", BASE, NOEN)}
 P(f"\nSiWild without English ({len(NOEN)} clips) / with English ({len(EN)}): " + "; ".join(f"{nm(s)} {v['noen']:.1f}/{v['en']:.1f}" for s, v in out["enssplit"]["cer"].items()))
 P("  janiduchamika+WM minus ours on the clips without English: %+.1f [%+.1f, %+.1f] p=%.3g" % out["enssplit"]["boot_janidu_noen"])
 # held-out babble at 0 and 5 dB on bank: paired bootstrap over the 100 utterances, each with its 3 noise draws (draws of one utterance are not independent)
@@ -333,6 +334,43 @@ _ns = {s_: score(s_, _ks)[0] for s_ in [OURS, SP, JL, "hf-audio/omniasr-ctc-300m
 _b = boot(SP, OURS, _ks)
 out["nosong"] = {"n": len(_ks), "cer": _ns, "speak_d": _b[0], "speak_lo": _b[1], "speak_hi": _b[2], "speak_p": _b[3]}
 P(f"\nWithout the two sung clips ({len(_ks)} clips): " + "; ".join(f"{k_} {v:.1f}" for k_, v in _ns.items()) + f"; SPEAK-ASR - ours {_b[0]:.1f} [{_b[1]:.1f}, {_b[2]:.1f}] p={_b[3]:.3g}")
+# ---------- 2026-12-25 publish review: exact video-level test, script-blind split by English, respelling sensitivity, primary Holm family ----------
+from itertools import product
+def signflip(a, b, ks):
+    """Exact two-sided sign-flip test over videos (all 2^G patterns); statistic = summed edit difference (same references, so it orders like the CER difference).
+    A percentile bootstrap over only 7 videos is anti-conservative; with G videos the smallest possible p is 2/2^G."""
+    vids = sorted(set(VIDEO[k] for k in ks))
+    dv = np.array([sum(clip_stats(a, k)[0] - clip_stats(b, k)[0] for k in ks if VIDEO[k] == v) for v in vids], float)
+    T = np.array([abs((np.array(sg) * dv).sum()) for sg in product([1, -1], repeat=len(vids))])
+    return float((T >= abs(dv.sum()) - 1e-9).mean())
+assert signflip(OURS, OURS, ORDER["siwild"]) == 1.0
+out["vexact"] = {w: signflip(a_, b_, ORDER["siwild"]) for a_, b_, w in VPAIRS if has(a_, ORDER["siwild"]) and has(b_, ORDER["siwild"])}
+out["vexact_min"] = 2 / 2 ** len(set(VIDEO[k] for k in ORDER["siwild"]))
+P("\nExact sign-flip test over SiWild videos: " + "; ".join(f"{k_} p={v:.3g}" for k_, v in out["vexact"].items()))
+def bootf(fa, fb, ks, n=10000, seed=0, chunk=20000):
+    """Paired bootstrap of a pooled error-rate difference for any per-clip (edits, length) functions; chunked so n can be large."""
+    A = np.array([fa(k) for k in ks], float); B = np.array([fb(k) for k in ks], float); rng = np.random.default_rng(seed); ds = []
+    for j in range(0, n, chunk):
+        i = rng.integers(0, len(ks), (min(chunk, n - j), len(ks))); ds.append(100 * (A[i, 0].sum(1) / A[i, 1].sum(1) - B[i, 0].sum(1) / B[i, 1].sum(1)))
+    d = np.concatenate(ds); obs = 100 * (A[:, 0].sum() / A[:, 1].sum() - B[:, 0].sum() / B[:, 1].sum())
+    return obs, np.percentile(d, 2.5), np.percentile(d, 97.5), max(min(1., 2 * min((d <= 0).mean(), (d >= 0).mean())), 1 / n)
+cs_ = lambda s: (lambda k: clip_stats(s, k)[:2])
+sk_ = lambda s: (lambda k: (L.distance(skel(REF[k]), skel(H[s][k])), len(skel(REF[k]))))
+_b0 = bootf(cs_(OURS), cs_(SP), ORDER["siwild"]); _b1 = boot(OURS, SP, ORDER["siwild"]); assert abs(_b0[0] - _b1[0]) < 1e-9   # same statistic as boot()
+skr = lambda s, ks: 100 * sum(sk_(s)(k)[0] for k in ks) / sum(sk_(s)(k)[1] for k in ks)
+out["enssplit"]["skel"] = {s: {"noen": skr(s, NOEN), "en": skr(s, EN)} for s in out["enssplit"]["cer"] if has(s, ORDER["siwild"])}
+for o_, nm_ in [(JL, "janidu"), (TL, "tri"), (SP, "speak")]:
+    out["enssplit"][f"skelboot_{nm_}_en"] = bootf(sk_(o_), sk_(OURS), EN)
+    out["enssplit"][f"skelboot_{nm_}_all"] = bootf(sk_(o_), sk_(OURS), ORDER["siwild"])
+P("\nScript-blind CER on SiWild clips without / with English: " + "; ".join(f"{nm(s)} {v['noen']:.1f}/{v['en']:.1f}" for s, v in out["enssplit"]["skel"].items()))
+# pass 2 respelt two loanwords said the Sinhala way as English (spicy, taste), against the stated rule; sensitivity with the Sinhala spellings restored
+RESP = {"spicy": "ඉස්පයිසි", "taste": "ටේස්ට්"}
+REF_R = {k: " ".join(RESP.get(w, w) for w in REF[k].split()) if any(w in REF[k] for w in RESP) else REF[k] for k in ORDER["siwild"]}
+assert sum(REF_R[k] != REF[k] for k in ORDER["siwild"]) == 2
+rs_ = lambda s: (lambda k: (L.distance(norm(REF_R[k]), norm(H[s].get(k, ""))), len(norm(REF_R[k]))))
+out["respell"] = {"cer": {s: 100 * sum(rs_(s)(k)[0] for k in ORDER["siwild"]) / sum(rs_(s)(k)[1] for k in ORDER["siwild"]) for s in [OURS, SP, JL] if has(s, ORDER["siwild"])},
+                  "speak": bootf(rs_(SP), rs_(OURS), ORDER["siwild"])}
+P(f"\nWith the two loanword respellings reverted: " + "; ".join(f"{nm(s)} {v:.1f}" for s, v in out["respell"]["cer"].items()) + f"; SPEAK-ASR - ours {out['respell']['speak'][0]:+.2f}")
 # family of all paired comparisons reported (Tables III, VI, IX and the checks above), Holm-adjusted
 fam = []
 for s_, row in out["boot"].items():
@@ -346,8 +384,27 @@ for snr, v in out["babble_boot"].items(): fam.append((f"babble:{snr}:tri", v["tr
 fam.append(("enssplit:janidu_noen", out["enssplit"]["boot_janidu_noen"][3]))
 srt = sorted(fam, key=lambda t: t[1]); M = len(srt); adjp, run = {}, 0.
 for i, (k_, pv) in enumerate(srt): run = max(run, min(1., (M - i) * pv)); adjp[k_] = run
-out["holm"] = {"m": M, "adj": adjp, "raw": dict(fam)}
+out["holm_all"] = {"m": M, "adj": adjp, "raw": dict(fam)}
 assert all(adjp[k_] >= pv for k_, pv in fam)
+# primary family (2026-12-25): only the comparisons a claim in the abstract, discussion or conclusion rests on. Clip rows: bootstrap with 200,000
+# resamples (Monte-Carlo error near the threshold matters); video rows: exact sign-flip test. All other p-values are exploratory and unadjusted.
+NB = 200000; SI = ORDER["siwild"]
+prim = [("ablation:fine-tuned vs base (greedy):siwild", bootf(cs_("own-t2"), cs_(BASE), SI, NB)[3]),
+        ("ablation:noise training (t2) vs before (teacher24):siwild", bootf(cs_("own-t2"), cs_("own-teacher24"), SI, NB)[3]),
+        ("ablation:real-noise module: t2 vs same stage 2 without it (greedy):siwild", bootf(cs_("own-t2"), cs_("own-nonoise"), SI, NB)[3]),
+        (f"boot:{SP}:siwild", bootf(cs_(SP), cs_(OURS), SI, NB)[3]),
+        ("enssplit:janidu_noen", bootf(cs_(JL), cs_(OURS), NOEN, NB)[3]),
+        ("enssplit:janidu_en", bootf(cs_(JL), cs_(OURS), EN, NB)[3]),
+        ("enssplit:skel_janidu_en", bootf(sk_(JL), sk_(OURS), EN, NB)[3]),
+        ("enssplit:skel_speak_en", bootf(sk_(SP), sk_(OURS), EN, NB)[3]),
+        (f"boot:{JL}:bank", bootf(cs_(JL), cs_(OURS), ORDER["bank"], NB)[3]),
+        ("babble:0:tri", out["babble_boot"]["0"]["tri"][3]), ("babble:5:tri", out["babble_boot"]["5"]["tri"][3])]
+prim += [(f"vboot:{w}", out["vexact"][w]) for w in ("ft", "stage2", "speak", "lm") if w in out["vexact"]]
+srt = sorted(prim, key=lambda t: t[1]); M = len(srt); adjp, run = {}, 0.
+for i, (k_, pv) in enumerate(srt): run = max(run, min(1., (M - i) * pv)); adjp[k_] = run
+out["holm"] = {"m": M, "adj": adjp, "raw": dict(prim), "nboot": NB}
+assert all(adjp[k_] >= pv for k_, pv in prim)
+fam = prim
 P(f"\nHolm over {M} paired comparisons; key claims: " + "; ".join(f"{k_} p={dict(fam)[k_]:.3g} -> {adjp[k_]:.3g}" for k_ in ["ablation:fine-tuned vs base (greedy):siwild", f"boot:{SP}:siwild",
     "ablation:noise training (t2) vs before (teacher24):siwild", "babble:0:tri", f"boot:{JL}:bank"] if k_ in adjp))
 

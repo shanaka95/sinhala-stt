@@ -4123,6 +4123,12 @@
    1.4976233312931946,
    0.927
   ],
+  "boot_janidu_en": [
+   16.01652134006425,
+   12.761818334064714,
+   19.425147792728296,
+   0.0001
+  ],
   "boot_tri_noen": [
    1.6635545747750808,
    -0.5135085943439409,
@@ -4134,6 +4140,80 @@
    -6.243214387731472,
    -3.627326375488457,
    0.0001
+  ],
+  "skel": {
+   "own-t2+LM": {
+    "noen": 6.8097399917457695,
+    "en": 9.6
+   },
+   "own-t2": {
+    "noen": 6.644655385885266,
+    "en": 10.092307692307692
+   },
+   "janiduchamika+LM": {
+    "noen": 5.40652084193149,
+    "en": 13.415384615384616
+   },
+   "TriLinSL+LM": {
+    "noen": 6.438299628559637,
+    "en": 13.169230769230769
+   },
+   "SPEAK-ASR/whisper-si-exp-10-medium-all": {
+    "noen": 4.869995872884854,
+    "en": 9.169230769230769
+   },
+   "hf-audio/omniasr-ctc-300m-v2": {
+    "noen": 9.038382170862567,
+    "en": 15.63076923076923
+   },
+   "hf-audio/omniasr-ctc-1b-v2": {
+    "noen": 7.470078415187784,
+    "en": 11.753846153846155
+   },
+   "qwen3-si-8bit": {
+    "noen": 8.584399504746182,
+    "en": 14.707692307692307
+   },
+   "kasunw/whisper-large-v3-sinhala": {
+    "noen": 9.079653322327692,
+    "en": 14.76923076923077
+   }
+  },
+  "skelboot_janidu_en": [
+   3.815384615384615,
+   1.8408035534019793,
+   5.803319030373046,
+   0.0002
+  ],
+  "skelboot_janidu_all": [
+   0.6916996047430832,
+   -0.7617415484258176,
+   2.1282152302244026,
+   0.3426
+  ],
+  "skelboot_tri_en": [
+   3.569230769230769,
+   1.4123730891934858,
+   5.719370433505615,
+   0.0008
+  ],
+  "skelboot_tri_all": [
+   1.2104743083003953,
+   -0.37119882473687166,
+   2.792324237684377,
+   0.1398
+  ],
+  "skelboot_speak_en": [
+   -0.4307692307692304,
+   -3.0443750902854534,
+   1.897055917802803,
+   0.7408
+  ],
+  "skelboot_speak_all": [
+   -1.3339920948616606,
+   -2.9326275537228215,
+   0.12940713842633958,
+   0.0802
   ]
  },
  "babble_boot": {
@@ -4274,7 +4354,30 @@
   "speak_hi": -0.6217740852253408,
   "speak_p": 0.006
  },
- "holm": {
+ "vexact": {
+  "speak": 0.046875,
+  "ft": 0.0625,
+  "stage2": 0.0625,
+  "realnoise": 0.46875,
+  "lm": 0.28125,
+  "qwen": 0.0625,
+  "janidu": 0.03125
+ },
+ "vexact_min": 0.015625,
+ "respell": {
+  "cer": {
+   "own-t2+LM": 11.70389154393836,
+   "SPEAK-ASR/whisper-si-exp-10-medium-all": 8.748658929093924,
+   "janiduchamika+LM": 18.345849995123377
+  },
+  "speak": [
+   -2.955232614844436,
+   -4.941872839630338,
+   -1.1800910709349848,
+   0.0004
+  ]
+ },
+ "holm_all": {
   "m": 200,
   "adj": {
    "boot:own-t2:bank": 0.02,
@@ -4680,5 +4783,43 @@
    "babble:5:tri": 0.2712,
    "enssplit:janidu_noen": 0.927
   }
+ },
+ "holm": {
+  "m": 15,
+  "adj": {
+   "ablation:fine-tuned vs base (greedy):siwild": 7.500000000000001e-05,
+   "enssplit:janidu_en": 7.500000000000001e-05,
+   "ablation:noise training (t2) vs before (teacher24):siwild": 0.0006500000000000001,
+   "babble:0:tri": 0.0012000000000000001,
+   "enssplit:skel_janidu_en": 0.00154,
+   "boot:SPEAK-ASR/whisper-si-exp-10-medium-all:siwild": 0.0097,
+   "boot:janiduchamika+LM:bank": 0.06093,
+   "vboot:speak": 0.375,
+   "vboot:ft": 0.4375,
+   "vboot:stage2": 0.4375,
+   "babble:5:tri": 1.0,
+   "vboot:lm": 1.0,
+   "ablation:real-noise module: t2 vs same stage 2 without it (greedy):siwild": 1.0,
+   "enssplit:skel_speak_en": 1.0,
+   "enssplit:janidu_noen": 1.0
+  },
+  "raw": {
+   "ablation:fine-tuned vs base (greedy):siwild": 5e-06,
+   "ablation:noise training (t2) vs before (teacher24):siwild": 5e-05,
+   "ablation:real-noise module: t2 vs same stage 2 without it (greedy):siwild": 0.37836,
+   "boot:SPEAK-ASR/whisper-si-exp-10-medium-all:siwild": 0.00097,
+   "enssplit:janidu_noen": 0.92644,
+   "enssplit:janidu_en": 5e-06,
+   "enssplit:skel_janidu_en": 0.00014,
+   "enssplit:skel_speak_en": 0.75644,
+   "boot:janiduchamika+LM:bank": 0.00677,
+   "babble:0:tri": 0.0001,
+   "babble:5:tri": 0.2712,
+   "vboot:ft": 0.0625,
+   "vboot:stage2": 0.0625,
+   "vboot:speak": 0.046875,
+   "vboot:lm": 0.28125
+  },
+  "nboot": 200000
  }
 }

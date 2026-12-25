@@ -1,14 +1,14 @@
 \begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Code-switching. Script-blind CER \% counts an English word written in Sinhala letters as correct. EN recall \%: share of the reference's English words spelled identically in Latin script (116 in \siwild, 132 in SVAB; only words of two or more Latin letters count). \siwild{} by clip: CER on the clips whose reference has no English word and on those that have one. Without the career-talk video, which holds 17 of the English clips, \siwild{} EN recall is 33 for ours and 71 for SPEAK-ASR (58 words).}\label{tab:cs}
-\begin{tabular}{l cc cc cc cc}\toprule & \multicolumn{2}{c}{CER} & \multicolumn{2}{c}{\siwild{} CER by clip} & \multicolumn{2}{c}{Script-blind} & \multicolumn{2}{c}{EN recall} \\ \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
-System & \siwild & SVAB & no EN (48) & EN (34) & \siwild & SVAB & \siwild & SVAB \\ \midrule
-Ours + word model & 11.7 & 8.8 & 9.0 & 15.4 & 7.9 & 6.5 & 50 & 75 \\
-Ours, greedy & 12.6 & 11.3 & 10.4 & 15.6 & 8.0 & 7.4 & 40 & 57 \\
-omniASR-CTC-300M (base) & 23.6 & 37.8 & 15.3 & 34.7 & 11.7 & 6.5 & 4 & 7 \\
-omniASR-CTC-1B & 19.8 & 41.0 & 12.4 & 29.9 & 9.2 & 12.0 & 4 & 1 \\
-SPEAK-ASR Whisper-medium & 8.8 & 21.9 & 5.8 & 12.9 & 6.6 & 4.6 & 74 & 46 \\
-kasunw Whisper-large-v3 & 23.3 & 28.5 & 14.3 & 35.4 & 11.4 & 4.5 & 3 & 36 \\
-Qwen3-ASR-0.6B Sinhala & 18.8 & 11.2 & 13.8 & 25.5 & 11.0 & 6.4 & 49 & 77 \\
-janiduchamika XLS-R + WM & 18.5 & 41.3 & 8.9 & 31.4 & 8.6 & 8.6 & 0 & 0 \\
-TriLinSL w2v-BERT 2.0 + WM & 19.6 & 39.4 & 10.6 & 31.6 & 9.1 & 12.4 & 1 & 0 \\
+\caption{Code-switching. Script-blind CER \% counts an English word written in Sinhala letters as correct. EN recall \%: share of the reference's English words spelled identically in Latin script (116 in \siwild, 132 in SVAB; only words of two or more Latin letters count). \siwild{} no EN / EN: the 48 clips whose reference has no English word and the 34 that have one. Script-blind CER (consonant skeleton, not on the CER scale) on SVAB: Ours + word model 6.5, Ours, greedy 7.4, omniASR-CTC-300M (base) 6.5, omniASR-CTC-1B 12.0, SPEAK-ASR Whisper-medium 4.6, kasunw Whisper-large-v3 4.5, Qwen3-ASR-0.6B Sinhala 6.4, janiduchamika XLS-R + WM 8.6, TriLinSL w2v-BERT 2.0 + WM 12.4. Without the career-talk video, which holds 17 of the English clips, \siwild{} EN recall is 33 for ours and 71 for SPEAK-ASR (58 words).}\label{tab:cs}
+\begin{tabular}{l cc cc cc cc}\toprule & \multicolumn{2}{c}{CER} & \multicolumn{2}{c}{\siwild{} CER} & \multicolumn{2}{c}{\siwild{} script-blind} & \multicolumn{2}{c}{EN recall} \\ \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+System & \siwild & SVAB & no EN & EN & no EN & EN & \siwild & SVAB \\ \midrule
+Ours + word model & 11.7 & 8.8 & 9.0 & 15.4 & 6.8 & 9.6 & 50 & 75 \\
+Ours, greedy & 12.6 & 11.3 & 10.4 & 15.6 & 6.6 & 10.1 & 40 & 57 \\
+omniASR-CTC-300M (base) & 23.6 & 37.8 & 15.3 & 34.7 & 9.0 & 15.6 & 4 & 7 \\
+omniASR-CTC-1B & 19.8 & 41.0 & 12.4 & 29.9 & 7.5 & 11.8 & 4 & 1 \\
+SPEAK-ASR Whisper-medium & 8.8 & 21.9 & 5.8 & 12.9 & 4.9 & 9.2 & 74 & 46 \\
+kasunw Whisper-large-v3 & 23.3 & 28.5 & 14.3 & 35.4 & 9.1 & 14.8 & 3 & 36 \\
+Qwen3-ASR-0.6B Sinhala & 18.8 & 11.2 & 13.8 & 25.5 & 8.6 & 14.7 & 49 & 77 \\
+janiduchamika XLS-R + WM & 18.5 & 41.3 & 8.9 & 31.4 & 5.4 & 13.4 & 0 & 0 \\
+TriLinSL w2v-BERT 2.0 + WM & 19.6 & 39.4 & 10.6 & 31.6 & 6.4 & 13.2 & 1 & 0 \\
 \bottomrule\end{tabular}\end{table}

@@ -1,16 +1,16 @@
 \begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{4.5pt}
-\caption{CER \% pooled over clips; best per column in bold. Left: sets no system is known to have trained on. Right: full public test splits; $^\dagger$: trained, by its card or by us, on that set's speakers and sentences (SA-B) or other clips of its videos (YouTube); $^\ddagger$: private training data, overlap likely. SA-B clean: the 7,810 clips sharing no five-word run with our word-model corpus. WM: our word model; --: not run. Qwen3 on Omni: 28\,s pieces like all systems (whole clips: 35.0\%). WER and the beam-search runs are in \suppl.}\label{tab:main}
+\caption{CER \% pooled over clips; best per column in bold. Left: sets no system is known to have trained on. Right: full public test splits; $^\dagger$: trained, by its card or by us, on that set's speakers and sentences (SA-B) or other clips of its videos (YouTube); $^\ddagger$: training data private or not disclosed, overlap possible; $^\S$: trained on the same corpus's train split, test speakers and sentences disjoint. SA-B clean: the 7,810 clips sharing no five-word run with our word-model corpus. WM: our word model; --: not run. Qwen3 on Omni: 28\,s pieces like all systems (whole clips: 35.0\%). WER and the beam-search runs are in \suppl.}\label{tab:main}
 \begin{tabular}{lr ccc ccccc}\toprule
  & & \multicolumn{3}{c}{Independent} & \multicolumn{5}{c}{Public test splits} \\ \cmidrule(lr){3-5}\cmidrule(lr){6-10}
 System & Params (M) & \siwild & Bank & SVAB & SA-B & SA-B clean & YouTube & CS & Omni \\ \midrule
-Ours + word model & 316 & 11.7 & 4.3 & 8.8 & 4.4 & 4.6 & 11.9$^\dagger$ & \textbf{3.2} & 9.6 \\
-Ours, greedy & 316 & 12.6 & 7.6 & 11.3 & 6.6 & 6.6 & 13.2$^\dagger$ & 4.3 & \textbf{8.5} \\
+Ours + word model & 316 & 11.7 & 4.3 & 8.8 & 4.4$^\S$ & 4.6$^\S$ & 11.9$^\dagger$ & \textbf{3.2}$^\S$ & 9.6$^\S$ \\
+Ours, greedy & 316 & 12.6 & 7.6 & 11.3 & 6.6$^\S$ & 6.6$^\S$ & 13.2$^\dagger$ & 4.3$^\S$ & \textbf{8.5}$^\S$ \\
 Ours int8 CPU + WM & 316 & 11.4 & 4.3 & \textbf{8.6} & -- & -- & -- & -- & -- \\
 Ours 12-layer int8 + WM & 164 & 16.6 & 6.4 & 12.9 & -- & -- & -- & -- & -- \\
-Ours, stage 1 only & 316 & 15.5 & 9.9 & 14.4 & 8.9 & 9.0 & 17.7$^\dagger$ & 7.2 & 10.6 \\ \midrule
-omniASR-CTC-300M (base) & 326 & 23.6 & 11.1 & 37.8 & 75.8 & 79.2 & 34.4 & 58.5 & 12.6 \\
-omniASR-CTC-1B & 976 & 19.8 & 8.9 & 41.0 & 48.9 & 52.3 & 29.4 & 54.1 & 9.2 \\
-omniASR-LLM-300M & 1638 & 22.9 & 6.5 & 43.9 & 15.4 & 16.3 & 31.3 & 67.3 & 8.9 \\ \midrule
+Ours, stage 1 only & 316 & 15.5 & 9.9 & 14.4 & 8.9$^\S$ & 9.0$^\S$ & 17.7$^\dagger$ & 7.2$^\S$ & 10.6$^\S$ \\ \midrule
+omniASR-CTC-300M (base) & 326 & 23.6 & 11.1 & 37.8 & 75.8 & 79.2 & 34.4 & 58.5 & 12.6$^\S$ \\
+omniASR-CTC-1B & 976 & 19.8 & 8.9 & 41.0 & 48.9 & 52.3 & 29.4 & 54.1 & 9.2$^\S$ \\
+omniASR-LLM-300M & 1638 & 22.9 & 6.5 & 43.9 & 15.4 & 16.3 & 31.3 & 67.3 & 8.9$^\S$ \\ \midrule
 SPEAK-ASR Whisper-medium & 764 & \textbf{8.8} & 6.0 & 21.9 & \textbf{2.6}$^\dagger$ & \textbf{2.7}$^\dagger$ & 12.5$^\dagger$ & 21.1 & 15.5 \\
 kasunw Whisper-large-v3 & 1544 & 23.3 & 7.4 & 28.5 & 6.7$^\dagger$ & 6.7$^\dagger$ & 33.2 & 55.0 & 21.0 \\
 SinhaSpeech Whisper-small & 242 & 25.3 & 6.6 & 37.7 & 5.6$^\dagger$ & 6.4$^\dagger$ & \textbf{5.8}$^\ddagger$ & 52.8 & 15.9 \\
@@ -18,7 +18,7 @@ heymeowcat Whisper-small & 242 & 34.1 & 6.9 & 41.7 & 3.6$^\dagger$ & 3.7$^\dagge
 Lingalingeswaran Whisper-small & 242 & 49.5 & 11.2 & 36.9 & 9.2 & 9.3 & 48.8 & 67.4 & 46.9 \\ \midrule
 janiduchamika XLS-R & 316 & 20.8 & 6.0 & 42.6 & 6.5$^\dagger$ & 7.2$^\dagger$ & 30.3 & 65.5 & 12.9 \\
 janiduchamika XLS-R + WM & 316 & 18.5 & \textbf{3.2} & 41.3 & 5.8$^\dagger$ & 6.6$^\dagger$ & 28.7 & 65.3 & 11.4 \\
-TriLinSL w2v-BERT 2.0 & 606 & 20.7 & 6.0 & 39.7 & 5.3 & 5.4 & 30.7 & 61.7 & 12.4 \\
-TriLinSL w2v-BERT 2.0 + WM & 606 & 19.6 & 3.7 & 39.4 & 4.0 & 4.2 & 30.1 & 61.3 & 12.2 \\ \midrule
-Qwen3-ASR-0.6B Sinhala & 782 & 18.8 & 6.7 & 11.2 & 4.6 & 4.7 & 16.2$^\dagger$ & 10.0 & 13.0 \\
+TriLinSL w2v-BERT 2.0 & 606 & 20.7 & 6.0 & 39.7 & 5.3$^\ddagger$ & 5.4$^\ddagger$ & 30.7 & 61.7 & 12.4 \\
+TriLinSL w2v-BERT 2.0 + WM & 606 & 19.6 & 3.7 & 39.4 & 4.0$^\ddagger$ & 4.2$^\ddagger$ & 30.1 & 61.3 & 12.2 \\ \midrule
+Qwen3-ASR-0.6B Sinhala & 782 & 18.8 & 6.7 & 11.2 & 4.6$^\ddagger$ & 4.7$^\ddagger$ & 16.2$^\dagger$ & 10.0 & 13.0 \\
 \bottomrule\end{tabular}\end{table*}
